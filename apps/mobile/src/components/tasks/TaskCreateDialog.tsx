@@ -163,6 +163,7 @@ export function TaskCreateDialog({
             <OptionalDatePickerField
               value={dueDate}
               onChange={setDueDate}
+              placeholder={t("create.placeholder.dueDate")}
               label={t(
                 isRecurring ? "create.label.endDate" : "create.label.dueDate",
               )}

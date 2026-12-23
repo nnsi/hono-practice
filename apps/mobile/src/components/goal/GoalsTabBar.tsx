@@ -25,7 +25,7 @@ export function GoalsTabBar({
         }`}
         accessibilityRole="tab"
         accessibilityState={{ selected: activeTab === "active" }}
-        accessibilityLabel="アクティブ"
+        accessibilityLabel={t("tabActive")}
         testID={mobileTestIds.goals.activeTab}
       >
         <Text
@@ -35,7 +35,7 @@ export function GoalsTabBar({
               : "text-gray-400 dark:text-gray-500"
           }`}
         >
-          アクティブ
+          {t("tabActive")}
         </Text>
       </TouchableOpacity>
       <TouchableOpacity

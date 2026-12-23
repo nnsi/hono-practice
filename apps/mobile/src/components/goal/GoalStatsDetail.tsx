@@ -6,6 +6,7 @@ import {
   generateDailyRecords,
 } from "@packages/domain/goal/goalStats";
 import { getToday } from "@packages/frontend-shared/utils/dateUtils";
+import { useTranslation } from "@packages/i18n";
 import dayjs from "dayjs";
 import {
   BarChart3,
@@ -38,6 +39,7 @@ export function GoalStatsDetail({
   goal: GoalForCard;
   activity: ActivityRecord | null;
 }) {
+  const { t } = useTranslation("goal");
   const today = getToday();
   const endDate = goal.endDate || today;
   const actualEndDate = endDate < today ? endDate : today;
@@ -65,7 +67,7 @@ export function GoalStatsDetail({
       <View className="px-4 pb-4 py-6 flex-row items-center justify-center">
         <Loader2 size={16} color="#9ca3af" />
         <Text className="ml-2 text-xs text-gray-400 dark:text-gray-500">
-          統計を読み込み中...
+          {t("loadingStats")}
         </Text>
       </View>
     );
@@ -81,29 +83,29 @@ export function GoalStatsDetail({
       <View className="flex-row flex-wrap gap-2 mt-3">
         <StatCard
           icon={<Calendar size={14} color="#6b7280" />}
-          label="活動日数"
-          value={`${statsData.stats.activeDays}日`}
-          sub={`/ ${totalDays}日`}
+          label={t("activeDaysLabel")}
+          value={`${statsData.stats.activeDays}${t("daysLabel")}`}
+          sub={`/ ${totalDays}${t("daysLabel")}`}
         />
         <StatCard
           icon={<Trophy size={14} color="#6b7280" />}
-          label="達成日数"
-          value={`${statsData.stats.achievedDays}日`}
+          label={t("achievedDaysLabel")}
+          value={`${statsData.stats.achievedDays}${t("daysLabel")}`}
           sub={`${achieveRate.toFixed(0)}%`}
         />
         <StatCard
           icon={<Flame size={14} color="#6b7280" />}
-          label="最大連続日数"
-          value={`${statsData.stats.maxConsecutiveDays}日`}
+          label={t("maxConsecutiveDaysLabel")}
+          value={`${statsData.stats.maxConsecutiveDays}${t("daysLabel")}`}
         />
         <StatCard
           icon={<TrendingUp size={14} color="#6b7280" />}
-          label="平均活動量"
+          label={t("averageActivityLabel")}
           value={`${statsData.stats.average}${unit}`}
         />
         <StatCard
           icon={<BarChart3 size={14} color="#6b7280" />}
-          label="最大活動量"
+          label={t("maxActivityLabel")}
           value={`${statsData.stats.max}${unit}`}
         />
       </View>
@@ -112,7 +114,7 @@ export function GoalStatsDetail({
       {statsData.dailyRecords.length > 0 && (
         <View className="mt-3">
           <Text className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5">
-            直近の記録
+            {t("recentRecordsLabel")}
           </Text>
           <View className="flex-row gap-1">
             {statsData.dailyRecords.slice(-14).map((record) => (
@@ -143,19 +145,19 @@ export function GoalStatsDetail({
             <View className="flex-row items-center gap-1">
               <View className="w-2 h-2 rounded-sm bg-green-400" />
               <Text className="text-xs text-gray-400 dark:text-gray-500">
-                達成
+                {t("achievedStatus")}
               </Text>
             </View>
             <View className="flex-row items-center gap-1">
               <View className="w-2 h-2 rounded-sm bg-yellow-300" />
               <Text className="text-xs text-gray-400 dark:text-gray-500">
-                活動あり
+                {t("activeStatus")}
               </Text>
             </View>
             <View className="flex-row items-center gap-1">
               <View className="w-2 h-2 rounded-sm bg-gray-200 dark:bg-gray-700" />
               <Text className="text-xs text-gray-400 dark:text-gray-500">
-                未活動
+                {t("inactiveStatus")}
               </Text>
             </View>
           </View>

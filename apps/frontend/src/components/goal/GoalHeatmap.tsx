@@ -31,6 +31,15 @@ export function GoalHeatmap() {
   const { t } = useTranslation("goal");
   const { grid, isLoading } = useGoalHeatmap();
   const achievedLabel = t("heatmapAchieved");
+  const dayLabels = [
+    t("dayMon"),
+    t("dayTue"),
+    t("dayWed"),
+    t("dayThu"),
+    t("dayFri"),
+    t("daySat"),
+    t("daySun"),
+  ];
 
   if (isLoading) {
     return (
@@ -47,7 +56,7 @@ export function GoalHeatmap() {
         <div className="flex gap-[3px] sm:gap-1">
           {/* 曜日ラベル列 */}
           <div className="flex flex-col gap-[3px] sm:gap-1 mr-0.5">
-            {grid.dayLabels.map((label, i) => (
+            {dayLabels.map((label, i) => (
               <div
                 key={label}
                 className="h-[13px] sm:h-4 md:h-[18px] flex items-center justify-end"

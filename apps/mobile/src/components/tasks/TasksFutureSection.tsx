@@ -41,7 +41,9 @@ export function TasksFutureSection({
         className="flex-row items-center gap-1"
         accessibilityRole="button"
         accessibilityLabel={
-          showFuture ? "未来のタスクを隠す" : `未来のタスク (${futureCount})`
+          showFuture
+            ? t("page.toggle.futureHide")
+            : t("page.toggle.futureShow", { count: futureCount })
         }
       >
         {showFuture ? (
@@ -50,7 +52,9 @@ export function TasksFutureSection({
           <ChevronRight size={16} color="#6b7280" />
         )}
         <Text className="text-sm text-gray-500 dark:text-gray-400">
-          {showFuture ? "未来のタスクを隠す" : `未来のタスク (${futureCount})`}
+          {showFuture
+            ? t("page.toggle.futureHide")
+            : t("page.toggle.futureShow", { count: futureCount })}
         </Text>
       </TouchableOpacity>
       {showFuture && (

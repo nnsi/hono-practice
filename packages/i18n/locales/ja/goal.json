@@ -70,6 +70,7 @@
   "cardRecord": "活動を記録",
   "cardDeactivate": "終了する",
   "cardDelete": "削除",
+  "cardDeleteGoal": "目標を削除",
   "cardCancel": "取消",
   "statusEnded": "終了",
   "statusInDebt": "負債あり",

@@ -94,7 +94,7 @@ export function TaskEditDialog({
       <View className="gap-4 pb-4">
         {isArchived && (
           <Text className="text-xs text-gray-500 dark:text-gray-400">
-            アーカイブ済みタスクはメモの編集と削除のみ可能です
+            {t("edit.warning")}
           </Text>
         )}
 
@@ -128,9 +128,11 @@ export function TaskEditDialog({
         {activityId && (
           <View>
             <Text className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              数量（任意）
+              {t("create.label.quantityOptional")}
               {selectedActivity?.quantityUnit
-                ? `（${selectedActivity.quantityUnit}）`
+                ? t("create.label.quantityUnit", {
+                    unit: selectedActivity.quantityUnit,
+                  })
                 : ""}
             </Text>
             <FormInput
@@ -157,7 +159,9 @@ export function TaskEditDialog({
                   {t("create.label.startDate")}
                 </Text>
                 <Text className="text-sm text-gray-400 dark:text-gray-500 px-3 py-2">
-                  {startDate ? dayjs(startDate).format("YYYY/MM/DD") : "未設定"}
+                  {startDate
+                    ? dayjs(startDate).format("YYYY/MM/DD")
+                    : t("create.placeholder.dueDate")}
                 </Text>
               </View>
             ) : (
@@ -172,6 +176,7 @@ export function TaskEditDialog({
             <OptionalDatePickerField
               value={dueDate}
               onChange={setDueDate}
+              placeholder={t("create.placeholder.dueDate")}
               label={t("create.label.dueDate")}
               disabled={isArchived}
             />

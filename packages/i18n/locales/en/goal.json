@@ -70,6 +70,7 @@
   "cardRecord": "Record Activity",
   "cardDeactivate": "End",
   "cardDelete": "Delete",
+  "cardDeleteGoal": "Delete Goal",
   "cardCancel": "Cancel",
   "statusEnded": "Ended",
   "statusInDebt": "In Debt",

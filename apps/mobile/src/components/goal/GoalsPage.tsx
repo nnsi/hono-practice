@@ -85,7 +85,7 @@ export function GoalsPage() {
             {currentGoals.length === 0 && (
               <View className="items-center py-8">
                 <Text className="text-sm text-gray-400 dark:text-gray-500">
-                  アクティブな目標がありません
+                  {t("noActiveGoals")}
                 </Text>
               </View>
             )}
@@ -125,12 +125,12 @@ export function GoalsPage() {
               onPress={() => setCreateDialogOpen(true)}
               activeOpacity={0.7}
               accessibilityRole="button"
-              accessibilityLabel="新規目標を追加"
+              accessibilityLabel={t("addNewGoal")}
               testID={mobileTestIds.goals.createButton}
             >
               <Plus size={20} color="#9ca3af" />
               <Text className="text-sm text-gray-500 dark:text-gray-400">
-                新規目標を追加
+                {t("addNewGoal")}
               </Text>
             </TouchableOpacity>
           </View>

@@ -18,7 +18,9 @@ export function TaskQuantityField({
     <View>
       <Text className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
         {t("create.label.quantityOptional")}
-        {quantityUnit ? `（${quantityUnit}）` : ""}
+        {quantityUnit
+          ? t("create.label.quantityUnit", { unit: quantityUnit })
+          : ""}
       </Text>
       <FormInput
         value={quantity !== null ? String(quantity) : ""}

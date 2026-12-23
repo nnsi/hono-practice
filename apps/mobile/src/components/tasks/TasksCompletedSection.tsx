@@ -38,8 +38,8 @@ export function TasksCompletedSection({
         accessibilityRole="button"
         accessibilityLabel={
           showCompleted
-            ? "完了済みを隠す"
-            : `完了済みを表示 (${completedCount})`
+            ? t("page.toggle.completedHide")
+            : t("page.toggle.completedShow", { count: completedCount })
         }
       >
         {showCompleted ? (
@@ -49,8 +49,8 @@ export function TasksCompletedSection({
         )}
         <Text className="text-sm text-gray-500 dark:text-gray-400">
           {showCompleted
-            ? "完了済みを隠す"
-            : `完了済みを表示 (${completedCount})`}
+            ? t("page.toggle.completedHide")
+            : t("page.toggle.completedShow", { count: completedCount })}
         </Text>
       </TouchableOpacity>
       {showCompleted && completed.length > 0 && (
