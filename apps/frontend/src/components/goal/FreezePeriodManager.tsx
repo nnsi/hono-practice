@@ -1,3 +1,4 @@
+import { isFreezePeriodActive } from "@packages/frontend-shared/hooks/useFreezePeriodManager";
 import { useTranslation } from "@packages/i18n";
 import dayjs from "dayjs";
 import { Pause, Play, Trash2 } from "lucide-react";
@@ -14,6 +15,7 @@ export function FreezePeriodManager({ goalId }: FreezePeriodManagerProps) {
   const { t } = useTranslation("goal");
   const {
     today,
+    busy,
     sorted,
     activePeriod,
     deletingId,
@@ -42,8 +44,9 @@ export function FreezePeriodManager({ goalId }: FreezePeriodManagerProps) {
         {activePeriod ? (
           <button
             type="button"
-            onClick={() => handleResume(activePeriod.id)}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-green-700 bg-green-100 rounded-lg hover:bg-green-200 transition-colors"
+            onClick={handleResume}
+            disabled={busy}
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-green-700 bg-green-100 rounded-lg hover:bg-green-200 transition-colors disabled:opacity-50"
           >
             <Play size={12} />
             {t("resumeButton")}
@@ -53,7 +56,8 @@ export function FreezePeriodManager({ goalId }: FreezePeriodManagerProps) {
             <button
               type="button"
               onClick={handleFreezeToday}
-              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-blue-700 bg-blue-100 rounded-lg hover:bg-blue-200 transition-colors"
+              disabled={busy}
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-blue-700 bg-blue-100 rounded-lg hover:bg-blue-200 transition-colors disabled:opacity-50"
             >
               <Pause size={12} />
               {t("freezeTodayButton")}
@@ -82,8 +86,8 @@ export function FreezePeriodManager({ goalId }: FreezePeriodManagerProps) {
               {t("endDateLabel")}
             </label>
             <DatePickerField
-              value={endDate}
-              onChange={setEndDate}
+              value={endDate ?? ""}
+              onChange={(date) => setEndDate(date || null)}
               placeholder={t("freezeEndDatePlaceholder")}
               allowClear
             />
@@ -99,6 +103,7 @@ export function FreezePeriodManager({ goalId }: FreezePeriodManagerProps) {
               variant="primary"
               label={t("freezeConfirmButton")}
               onClick={handleFreezeWithDates}
+              disabled={busy}
               className="px-4"
             />
           </div>
@@ -112,9 +117,7 @@ export function FreezePeriodManager({ goalId }: FreezePeriodManagerProps) {
       {sorted.length > 0 && (
         <ul className="space-y-1">
           {sorted.map((fp) => {
-            const isActive =
-              fp.startDate <= today &&
-              (fp.endDate == null || fp.endDate >= today);
+            const isActive = isFreezePeriodActive(fp, today);
             return (
               <li
                 key={fp.id}
@@ -134,7 +137,8 @@ export function FreezePeriodManager({ goalId }: FreezePeriodManagerProps) {
                     <button
                       type="button"
                       onClick={() => handleDelete(fp.id)}
-                      className="px-2 py-0.5 text-[11px] bg-red-500 text-white rounded hover:bg-red-600"
+                      disabled={busy}
+                      className="px-2 py-0.5 text-[11px] bg-red-500 text-white rounded hover:bg-red-600 disabled:opacity-50"
                     >
                       {t("deleteButton")}
                     </button>

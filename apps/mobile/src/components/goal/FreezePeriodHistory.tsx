@@ -1,16 +1,15 @@
+import {
+  type FreezePeriodRow,
+  isFreezePeriodActive,
+} from "@packages/frontend-shared/hooks/useFreezePeriodManager";
 import { useTranslation } from "@packages/i18n";
 import dayjs from "dayjs";
 import { Trash2 } from "lucide-react-native";
 import { Text, TouchableOpacity, View } from "react-native";
 
-type FreezePeriodRow = {
-  id: string;
-  startDate: string;
-  endDate: string | null;
-};
-
 type FreezePeriodHistoryProps = {
   rows: FreezePeriodRow[];
+  busy: boolean;
   today: string;
   deletingId: string | null;
   onDeleteRequest: (id: string) => void;
@@ -20,6 +19,7 @@ type FreezePeriodHistoryProps = {
 
 export function FreezePeriodHistory({
   rows,
+  busy,
   today,
   deletingId,
   onDeleteRequest,
@@ -33,8 +33,7 @@ export function FreezePeriodHistory({
   return (
     <View className="gap-1">
       {rows.map((fp) => {
-        const isActive =
-          fp.startDate <= today && (fp.endDate == null || fp.endDate >= today);
+        const isActive = isFreezePeriodActive(fp, today);
         return (
           <View
             key={fp.id}
@@ -55,8 +54,10 @@ export function FreezePeriodHistory({
                   <TouchableOpacity
                     className="px-2 py-1 bg-red-50 dark:bg-red-900/200 rounded"
                     onPress={() => onDeleteConfirm(fp.id)}
+                    disabled={busy}
                     accessibilityRole="button"
                     accessibilityLabel={t("freezeDeleteButton")}
+                    accessibilityState={{ disabled: busy }}
                   >
                     <Text className="text-xs text-white">
                       {t("freezeDeleteButton")}
