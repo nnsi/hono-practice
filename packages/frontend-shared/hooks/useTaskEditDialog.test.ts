@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import type { TaskItem } from "@packages/domain/task/types";
 import type { VirtualScheduledTask } from "@packages/domain/taskSchedule";
 import { act, renderHook } from "@testing-library/react";
@@ -48,7 +46,6 @@ describe("useTaskEditDialog", () => {
   const onSuccess = vi.fn();
 
   const useTaskEditDialog = createUseTaskEditDialog({
-    react: { useState },
     taskRepository: { updateTask, createTask, getTasksByScheduledDate },
     syncEngine: { syncTasks },
   });

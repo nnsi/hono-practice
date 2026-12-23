@@ -1,11 +1,11 @@
+import { useMemo } from "react";
+
 import type { TaskItem } from "@packages/domain/task/types";
 import {
   type TaskScheduleRecord,
   type VirtualScheduledTask,
   resolveTodayScheduledTasks,
 } from "@packages/domain/taskSchedule";
-
-import type { ReactHooks } from "./types";
 
 export type ScheduledTaskSourceDeps = {
   /** アクティブ（削除済みでなく isActive）なスケジュール。useLiveQuery で購読する */
@@ -16,10 +16,6 @@ export type ScheduledTaskSourceDeps = {
   };
 };
 
-type UseTodayScheduledTasksDeps = ScheduledTaskSourceDeps & {
-  react: Pick<ReactHooks, "useMemo">;
-};
-
 const EMPTY: VirtualScheduledTask[] = [];
 
 /**
@@ -27,12 +23,8 @@ const EMPTY: VirtualScheduledTask[] = [];
  * `enabled` が false のとき（デイリーで今日以外を見ているとき等）は空配列を返す。
  * hooks の呼び出し順を固定するため、enabled に関わらず購読 hook は常に呼ぶ。
  */
-export function createUseTodayScheduledTasks(deps: UseTodayScheduledTasksDeps) {
-  const {
-    react: { useMemo },
-    useActiveTaskSchedules,
-    useTasksOnScheduledDate,
-  } = deps;
+export function createUseTodayScheduledTasks(deps: ScheduledTaskSourceDeps) {
+  const { useActiveTaskSchedules, useTasksOnScheduledDate } = deps;
 
   return function useTodayScheduledTasks(
     date: string,

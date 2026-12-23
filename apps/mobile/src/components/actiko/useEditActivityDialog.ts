@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import type { RecordingMode } from "@packages/domain/activity/recordingMode";
-import { createUseActivityKindEntries } from "@packages/frontend-shared/hooks/useActivityKindEntries";
+import { useActivityKindEntries } from "@packages/frontend-shared/hooks/useActivityKindEntries";
 import { useTranslation } from "@packages/i18n";
 
 import { useActivityKinds } from "../../hooks/useActivityKinds";
@@ -19,10 +19,6 @@ type Activity = {
   recordingMode?: RecordingMode;
   recordingModeConfig?: string | null;
 };
-
-const useActivityKindEntries = createUseActivityKindEntries({
-  react: { useState, useCallback },
-});
 
 export function useEditActivityDialog(
   activity: Activity | null,

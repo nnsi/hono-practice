@@ -1,4 +1,4 @@
-import type { ReactHooks } from "./types";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export type TimerPersistData = {
   activityId: string;
@@ -28,17 +28,11 @@ export function getTimerStorageKey(activityId: string): string {
 export { STORAGE_PREFIX as TIMER_STORAGE_PREFIX };
 
 type UseTimerDeps = {
-  react: Pick<ReactHooks, "useState" | "useCallback" | "useEffect" | "useMemo">;
-  useRef: <T>(initial: T) => { current: T };
   storage: TimerStorageAdapter;
 };
 
 export function createUseTimer(deps: UseTimerDeps) {
-  const {
-    react: { useState, useCallback, useEffect },
-    useRef,
-    storage,
-  } = deps;
+  const { storage } = deps;
 
   return function useTimer(activityId: string) {
     const [isRunning, setIsRunning] = useState(false);

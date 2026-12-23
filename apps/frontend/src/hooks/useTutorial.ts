@@ -1,5 +1,3 @@
-import { useCallback } from "react";
-
 import {
   type TutorialAdapter,
   createUseTutorial,
@@ -21,6 +19,5 @@ const dexieAdapter: TutorialAdapter = {
 };
 
 export const useTutorial = createUseTutorial({
-  react: { useCallback },
   adapter: dexieAdapter,
 });

@@ -1,4 +1,4 @@
-import type { ReactHooks } from "./types";
+import { useCallback } from "react";
 
 export type TutorialStatus = "pending" | "done" | null;
 
@@ -24,15 +24,11 @@ export const TUTORIAL_STEPS = [
 export type TutorialStep = (typeof TUTORIAL_STEPS)[number];
 
 type CreateUseTutorialDeps = {
-  react: Pick<ReactHooks, "useCallback">;
   adapter: TutorialAdapter;
 };
 
 export function createUseTutorial(deps: CreateUseTutorialDeps) {
-  const {
-    react: { useCallback },
-    adapter,
-  } = deps;
+  const { adapter } = deps;
 
   return function useTutorial(): UseTutorialReturn {
     const status = adapter.useStatus();

@@ -1,5 +1,3 @@
-import { useMemo, useState } from "react";
-
 import type { TaskScheduleRecord } from "@packages/domain/taskSchedule";
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -89,7 +87,6 @@ describe("useTaskSchedulesTab", () => {
   let schedules: TaskScheduleRecord[] = [];
 
   const useTaskSchedulesTab = createUseTaskSchedulesTab({
-    react: { useState, useMemo },
     useAllTaskSchedules: () => ({ schedules }),
     taskScheduleRepository: { updateTaskSchedule, softDeleteTaskSchedule },
     syncEngine: { syncTaskSchedules },

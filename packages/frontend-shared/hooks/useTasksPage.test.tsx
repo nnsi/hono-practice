@@ -1,5 +1,3 @@
-import { useMemo, useState } from "react";
-
 import type { TaskItem } from "@packages/domain/task/types";
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -35,7 +33,6 @@ describe("useTasksPage handleToggleDone", () => {
   let activeTasks: TaskItem[] = [];
 
   const useTasksPage = createUseTasksPage({
-    react: { useState, useMemo },
     useActiveTasks: () => ({ tasks: activeTasks }),
     useArchivedTasks: () => ({ tasks: [] }),
     useActiveTaskSchedules: () => ({ schedules: [] }),

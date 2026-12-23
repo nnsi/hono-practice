@@ -1,7 +1,7 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 
 import type { RecordingMode } from "@packages/domain/activity/recordingMode";
-import { createUseActivityKindEntries } from "@packages/frontend-shared/hooks/useActivityKindEntries";
+import { useActivityKindEntries } from "@packages/frontend-shared/hooks/useActivityKindEntries";
 import { useTranslation } from "@packages/i18n";
 import { EncodingType, readAsStringAsync } from "expo-file-system/legacy";
 import * as ImageManipulator from "expo-image-manipulator";
@@ -9,10 +9,6 @@ import * as ImagePicker from "expo-image-picker";
 
 import { activityRepository } from "../../repositories/activityRepository";
 import { syncEngine } from "../../sync/syncEngine";
-
-const useActivityKindEntries = createUseActivityKindEntries({
-  react: { useState, useCallback },
-});
 
 export function useCreateActivityDialog(
   onCreated: () => void,

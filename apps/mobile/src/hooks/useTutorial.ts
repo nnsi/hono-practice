@@ -1,5 +1,3 @@
-import { useCallback } from "react";
-
 import {
   type TutorialAdapter,
   type TutorialStatus,
@@ -27,6 +25,5 @@ const tutorialAdapter: TutorialAdapter = {
 };
 
 export const useTutorial = createUseTutorial({
-  react: { useCallback },
   adapter: tutorialAdapter,
 });

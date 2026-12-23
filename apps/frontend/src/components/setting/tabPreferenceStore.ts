@@ -1,5 +1,3 @@
-import { useEffect, useSyncExternalStore } from "react";
-
 import {
   type LocalTabPreference,
   coerceLocalTabPreference,
@@ -28,8 +26,6 @@ function readSyncInitial(): LocalTabPreference {
 }
 
 const store = createTabPreferenceStore({
-  react: { useEffect },
-  useSyncExternalStore,
   storage: {
     getItem: (key) =>
       typeof window === "undefined" ? null : window.localStorage.getItem(key),

@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import type { TaskItem } from "@packages/domain/task/types";
 
 import {
@@ -5,7 +7,6 @@ import {
   isVirtualScheduledTask,
   materializeScheduledTask,
 } from "./materializeScheduledTask";
-import type { ReactHooks } from "./types";
 import { isValidTaskTitle } from "./useTaskCreateDialog";
 
 type TaskEditFields = {
@@ -19,7 +20,6 @@ type TaskEditFields = {
 };
 
 type UseTaskEditDialogDeps = {
-  react: Pick<ReactHooks, "useState">;
   /** 仮想タスク（スケジュール由来）は保存時に `materializeScheduledTask` で実 Task 行を確保してから更新する */
   taskRepository: MaterializeTaskRepository & {
     updateTask: (id: string, data: TaskEditFields) => Promise<unknown>;
@@ -28,11 +28,7 @@ type UseTaskEditDialogDeps = {
 };
 
 export function createUseTaskEditDialog(deps: UseTaskEditDialogDeps) {
-  const {
-    react: { useState },
-    taskRepository,
-    syncEngine,
-  } = deps;
+  const { taskRepository, syncEngine } = deps;
 
   return function useTaskEditDialog(task: TaskItem, onSuccess: () => void) {
     const [title, setTitle] = useState(task.title);

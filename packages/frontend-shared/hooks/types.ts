@@ -1,31 +1,6 @@
 import type { SyncStatus } from "@packages/domain/sync/syncableRecord";
 
 /**
- * React hooks DI型（Metro + pnpm 環境で packages/ から react を
- * 直接 import すると CJS 初期化問題が起きるため）。
- */
-export type ReactHooks = {
-  useState: {
-    <T>(
-      initialState: T | (() => T),
-    ): [T, (value: T | ((prev: T) => T)) => void];
-    <T = undefined>(): [
-      T | undefined,
-      (value: T | undefined | ((prev: T | undefined) => T | undefined)) => void,
-    ];
-  };
-  // biome-ignore lint/suspicious/noExplicitAny: React.useMemo deps type
-  useMemo: <T>(factory: () => T, deps: readonly any[]) => T;
-  useCallback: <T extends (...args: never[]) => unknown>(
-    callback: T,
-    // biome-ignore lint/suspicious/noExplicitAny: React.useCallback deps type
-    deps: readonly any[],
-  ) => T;
-  // biome-ignore lint/suspicious/noExplicitAny: React.useEffect deps type
-  useEffect: (effect: () => void | (() => void), deps?: readonly any[]) => void;
-};
-
-/**
  * Activity最小型（DexieActivity / ActivityRecord の両方が満たす）
  */
 export type ActivityBase = {

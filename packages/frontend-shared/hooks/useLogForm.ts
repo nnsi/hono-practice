@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import {
   convertSecondsToUnit,
   generateTimeMemo,
@@ -6,10 +8,9 @@ import {
 } from "@packages/domain/time/timeUtils";
 
 import type { TimerReturn } from "../recording-modes/types";
-import type { ActivityBase, ReactHooks } from "./types";
+import type { ActivityBase } from "./types";
 
 type UseLogFormDeps = {
-  react: Pick<ReactHooks, "useState">;
   useActivityKinds: (activityId: string) => {
     kinds: { id: string; name: string; color: string | null }[];
   };
@@ -29,13 +30,8 @@ type UseLogFormDeps = {
 };
 
 export function createUseLogForm(deps: UseLogFormDeps) {
-  const {
-    react: { useState },
-    useActivityKinds,
-    useTimer,
-    activityLogRepository,
-    syncEngine,
-  } = deps;
+  const { useActivityKinds, useTimer, activityLogRepository, syncEngine } =
+    deps;
 
   return function useLogForm(
     activity: ActivityBase,

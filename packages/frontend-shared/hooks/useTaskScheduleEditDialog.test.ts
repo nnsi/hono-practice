@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import type { TaskScheduleRecord } from "@packages/domain/taskSchedule";
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -31,7 +29,6 @@ describe("useTaskScheduleEditDialog", () => {
   const onSuccess = vi.fn();
 
   const useTaskScheduleEditDialog = createUseTaskScheduleEditDialog({
-    react: { useState },
     taskScheduleRepository: { updateTaskSchedule },
     syncEngine: { syncTaskSchedules },
   });

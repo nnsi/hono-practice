@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import type { TaskScheduleRecord } from "@packages/domain/taskSchedule";
 import { createUseTaskScheduleEditDialog } from "@packages/frontend-shared/hooks/useTaskScheduleEditDialog";
 
@@ -7,7 +5,6 @@ import { taskScheduleRepository } from "../../db/taskScheduleRepository";
 import { syncEngine } from "../../sync/syncEngine";
 
 const useTaskScheduleEditDialogBase = createUseTaskScheduleEditDialog({
-  react: { useState },
   taskScheduleRepository,
   syncEngine,
 });

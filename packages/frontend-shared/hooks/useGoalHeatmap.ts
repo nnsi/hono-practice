@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import {
   type HeatmapCell,
   generateHeatmapData,
@@ -5,10 +7,9 @@ import {
 import dayjs from "dayjs";
 
 import { addDays, getToday } from "../utils/dateUtils";
-import type { ActivityLogBase, Goal, ReactHooks } from "./types";
+import type { ActivityLogBase, Goal } from "./types";
 
 type UseGoalHeatmapDeps = {
-  react: Pick<ReactHooks, "useMemo">;
   useGoals: () => { goals: Goal[] };
   useActivityLogsBetween: (
     activityIds: string[],
@@ -97,11 +98,7 @@ function buildGrid(cells: HeatmapCell[], today: string): HeatmapGrid {
 }
 
 export function createUseGoalHeatmap(deps: UseGoalHeatmapDeps) {
-  const {
-    react: { useMemo },
-    useGoals,
-    useActivityLogsBetween,
-  } = deps;
+  const { useGoals, useActivityLogsBetween } = deps;
 
   return function useGoalHeatmap(): GoalHeatmapViewModel {
     const today = getToday();

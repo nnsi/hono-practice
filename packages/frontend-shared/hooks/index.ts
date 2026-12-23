@@ -37,12 +37,11 @@ export type {
   DailyTask,
   Goal,
   IconBlobBase,
-  ReactHooks,
   UpdateGoalPayload,
 } from "./types";
 export { createUseActikoPage } from "./useActikoPage";
 export type { KindEntry } from "./useActivityKindEntries";
-export { createUseActivityKindEntries } from "./useActivityKindEntries";
+export { useActivityKindEntries } from "./useActivityKindEntries";
 export type { ApiKeyMutationOptions, UseApiKeysOptions } from "./useApiKeys";
 export {
   createUseApiKeys,
@@ -50,7 +49,7 @@ export {
   createUseDeleteApiKey,
 } from "./useApiKeys";
 export { useContactForm } from "./useContactForm";
-export { createUseCreateGoalDialog } from "./useCreateGoalDialog";
+export { useCreateGoalDialog } from "./useCreateGoalDialog";
 export { createUseDailyPage } from "./useDailyPage";
 export { createUseEditLogDialog } from "./useEditLogDialog";
 export type {
@@ -86,7 +85,7 @@ export type { UseStatsPageDeps } from "./useStatsPage";
 export { createUseStatsPage } from "./useStatsPage";
 export type { UseSubscriptionOptions } from "./useSubscription";
 export { createUseSubscription } from "./useSubscription";
-export { createUseSyncEngine } from "./useSyncEngine";
+export { useSyncEngine } from "./useSyncEngine";
 export { createUseTaskCreateDialog } from "./useTaskCreateDialog";
 export { createUseTaskEditDialog } from "./useTaskEditDialog";
 export {

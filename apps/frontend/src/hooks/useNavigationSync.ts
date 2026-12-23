@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-
 import { createUseNavigationSync } from "@packages/frontend-shared";
 import { useRouterState } from "@tanstack/react-router";
 
@@ -9,7 +7,6 @@ import { reportError } from "../utils/errorReporter";
 
 export const { useNavigationSync, getNavigationSync, discardNavigationSync } =
   createUseNavigationSync({
-    react: { useEffect },
     usePathname: () => useRouterState({ select: (s) => s.location.pathname }),
     syncAll: () => syncEngine.syncAll(),
     pullSync: (uid) => performInitialSync(uid),

@@ -1,5 +1,3 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-
 import {
   TIMER_STORAGE_PREFIX,
   type TimerPersistData,
@@ -69,8 +67,6 @@ const asyncStorageAdapter: TimerStorageAdapter = {
 };
 
 export const useTimer = createUseTimer({
-  react: { useState, useCallback, useEffect, useMemo },
-  useRef,
   storage: asyncStorageAdapter,
 });
 

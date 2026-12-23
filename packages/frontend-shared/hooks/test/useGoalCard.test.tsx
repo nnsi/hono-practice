@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import { renderHook } from "@testing-library/react";
 import dayjs from "dayjs";
 import { describe, expect, it, vi } from "vitest";
@@ -167,7 +165,6 @@ function makeUseGoalCard(
   } = {},
 ) {
   return createUseGoalCard({
-    react: { useMemo },
     useTranslation: vi.fn(() => ({ t: (key: string) => key })),
     dayjs,
     useTodayLogCount: overrides.useTodayLogCount ?? vi.fn(() => 0),

@@ -1,3 +1,5 @@
+import { useEffect, useSyncExternalStore } from "react";
+
 import {
   type LocalTabPreference,
   type TabKey,
@@ -21,8 +23,6 @@ const FLUSH_RETRY_MS = 30_000;
 
 export function createTabPreferenceStore(deps: CreateTabPreferenceStoreDeps) {
   const {
-    react: { useEffect },
-    useSyncExternalStore,
     storage,
     transport,
     settingsKey,

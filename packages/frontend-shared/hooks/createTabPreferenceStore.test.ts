@@ -1,5 +1,3 @@
-import { useEffect, useSyncExternalStore } from "react";
-
 import {
   DEFAULT_TAB_KEYS,
   type LocalTabPreference,
@@ -63,8 +61,6 @@ function baseDeps(over: {
   readSyncInitial?: () => LocalTabPreference;
 }) {
   return {
-    react: { useEffect },
-    useSyncExternalStore,
     storage: over.storage,
     transport: over.transport,
     settingsKey: SETTINGS_KEY,
@@ -252,8 +248,6 @@ describe("createTabPreferenceStore", () => {
       const storage = createMemoryStorage();
       const triggerRef: { current: (() => void) | null } = { current: null };
       const store = createTabPreferenceStore({
-        react: { useEffect },
-        useSyncExternalStore,
         storage,
         transport: echoTransport(),
         settingsKey: SETTINGS_KEY,
