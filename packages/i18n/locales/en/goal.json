@@ -65,6 +65,8 @@
   "perDay": "/day",
   "dateRange": "–",
   "debtCapped": "(capped)",
+  "cardExpand": "Expand",
+  "cardCollapse": "Collapse",
   "cardRecord": "Record Activity",
   "cardDeactivate": "End",
   "cardDelete": "Delete",

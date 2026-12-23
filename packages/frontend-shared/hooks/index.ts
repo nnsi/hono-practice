@@ -60,8 +60,18 @@ export {
   isFreezePeriodActive,
   useFreezePeriodManager,
 } from "./useFreezePeriodManager";
-export type { GoalCardResult, GoalForCard, StatusBadge } from "./useGoalCard";
-export { createUseGoalCard, getStatusBadge } from "./useGoalCard";
+export type {
+  BalanceSign,
+  GoalCardResult,
+  GoalForCard,
+  GoalStatus,
+  StatusBadge,
+} from "./useGoalCard";
+export {
+  createUseGoalCard,
+  getBalanceSign,
+  getStatusBadge,
+} from "./useGoalCard";
 export { createUseGoalHeatmap } from "./useGoalHeatmap";
 export { createUseGoalsPage } from "./useGoalsPage";
 export { createUseLogForm } from "./useLogForm";
