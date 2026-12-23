@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import type { RecordingMode } from "@packages/domain/activity/recordingMode";
 import { createUseActivityKindEntries } from "@packages/frontend-shared/hooks/useActivityKindEntries";
+import { useTranslation } from "@packages/i18n";
 
 import { useActivityKinds } from "../../hooks/useActivityKinds";
 import { activityRepository } from "../../repositories/activityRepository";
@@ -28,6 +29,7 @@ export function useEditActivityDialog(
   onUpdated: () => void,
   onClose: () => void,
 ) {
+  const { t } = useTranslation("actiko");
   const { kinds: existingKinds } = useActivityKinds(activity?.id);
   const [name, setName] = useState(() => activity?.name ?? "");
   const [emoji, setEmoji] = useState(() => activity?.emoji ?? "");
@@ -72,7 +74,7 @@ export function useEditActivityDialog(
   const handleSave = async () => {
     if (!activity) return;
     if (!name.trim()) {
-      setError("名前を入力してください");
+      setError(t("nameRequired"));
       return;
     }
     setIsSubmitting(true);
@@ -101,7 +103,7 @@ export function useEditActivityDialog(
       onUpdated();
       onClose();
     } catch {
-      setError("更新に失敗しました");
+      setError(t("updateError"));
     } finally {
       setIsSubmitting(false);
     }
@@ -116,7 +118,7 @@ export function useEditActivityDialog(
       onUpdated();
       onClose();
     } catch {
-      setError("削除に失敗しました");
+      setError(t("deleteError"));
     } finally {
       setIsSubmitting(false);
     }

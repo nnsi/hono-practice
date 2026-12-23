@@ -19,5 +19,7 @@
   "today": "Today:",
   "recorded": "Recorded ✓",
   "selectItem": "Please select an item",
-  "tapToRecord": "Tap to record"
+  "tapToRecord": "Tap to record",
+  "widget.selectKind": "Select a kind",
+  "widget.missingId": "Widget identifier is missing"
 }

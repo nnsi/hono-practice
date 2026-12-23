@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+import { useTranslation } from "@packages/i18n";
+
 declare global {
   interface Window {
     AppleID: {
@@ -59,6 +61,7 @@ export function AppleSignInButton({
   onError,
   text = "signin",
 }: AppleSignInButtonProps) {
+  const { t } = useTranslation("common");
   const callbackRef = useRef({ onSuccess, onError });
   callbackRef.current = { onSuccess, onError };
   const initializedRef = useRef(false);
@@ -105,7 +108,8 @@ export function AppleSignInButton({
     }
   };
 
-  const label = text === "signup" ? "Appleで登録" : "Appleでログイン";
+  const label =
+    text === "signup" ? t("auth.appleRegister") : t("auth.appleLogin");
 
   return (
     <button

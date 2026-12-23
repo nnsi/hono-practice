@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 
+import { useTranslation } from "@packages/i18n";
+
 declare global {
   interface Window {
     google: {
@@ -65,6 +67,7 @@ export function GoogleSignInButton({
   onError,
   text = "signin_with",
 }: GoogleSignInButtonProps) {
+  const { t } = useTranslation("common");
   const gisRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const callbackRef = useRef({ onSuccess, onError });
@@ -104,7 +107,8 @@ export function GoogleSignInButton({
 
   if (!GOOGLE_CLIENT_ID) return null;
 
-  const label = text === "signup_with" ? "Googleで登録" : "Googleでログイン";
+  const label =
+    text === "signup_with" ? t("auth.googleRegister") : t("auth.googleLogin");
 
   return (
     <div ref={containerRef} className="relative h-10 w-full cursor-pointer">

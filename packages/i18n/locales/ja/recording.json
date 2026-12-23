@@ -19,5 +19,7 @@
   "today": "今日:",
   "recorded": "記録済み ✓",
   "selectItem": "項目を選択してください",
-  "tapToRecord": "タップして記録"
+  "tapToRecord": "タップして記録",
+  "widget.selectKind": "種類を選択",
+  "widget.missingId": "Widget の識別情報が指定されていません"
 }

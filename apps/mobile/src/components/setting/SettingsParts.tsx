@@ -119,7 +119,7 @@ export function InlineConfirm({
           testID={confirmTestID}
         >
           <Text className="text-sm text-white font-medium">
-            {disabled ? "処理中..." : label}
+            {disabled ? t("processing") : label}
           </Text>
         </TouchableOpacity>
         <TouchableOpacity

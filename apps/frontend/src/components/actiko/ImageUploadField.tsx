@@ -48,7 +48,7 @@ export function ImageUploadField({
           title={t("testImageTitle")}
         >
           <FlaskConical size={14} />
-          テスト
+          {t("testImage")}
         </button>
       )}
       {preview && (

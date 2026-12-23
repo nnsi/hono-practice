@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 
+import { i18next } from "@packages/i18n";
 import type { Consents } from "@packages/types/request";
 import * as Google from "expo-auth-session/providers/google";
 import { Platform } from "react-native";
@@ -52,7 +53,9 @@ export function useGoogleSignIn({
       if (idToken) {
         onLogin(idToken, consents).catch((e: unknown) =>
           onError(
-            e instanceof Error ? e.message : "Googleログインに失敗しました",
+            e instanceof Error
+              ? e.message
+              : i18next.t("auth.googleLoginError", { ns: "common" }),
           ),
         );
       }
@@ -63,7 +66,7 @@ export function useGoogleSignIn({
     try {
       await googlePromptAsync();
     } catch {
-      onError("Googleログインに失敗しました");
+      onError(i18next.t("auth.googleLoginError", { ns: "common" }));
     }
   };
 

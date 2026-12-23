@@ -37,7 +37,7 @@ export function useCSVExport() {
         .sortBy("date");
 
       if (logs.length === 0) {
-        setError("指定期間に活動記録がありません");
+        setError(t("noLogsInRange"));
         setIsExporting(false);
         return;
       }
@@ -66,11 +66,11 @@ export function useCSVExport() {
 
       setResult({ count: logs.length });
     } catch {
-      setError("エクスポート中にエラーが発生しました");
+      setError(t("exportError"));
     } finally {
       setIsExporting(false);
     }
-  }, [startDate, endDate]);
+  }, [startDate, endDate, t]);
 
   return {
     startDate,
