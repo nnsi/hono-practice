@@ -46,7 +46,7 @@ export function TaskQuickAdd({ defaultDate }: { defaultDate?: string }) {
           onPress={handleSubmit}
           disabled={!canSubmit}
           testID={mobileTestIds.taskQuickAdd.submitButton}
-          className="px-4"
+          className="min-h-[44px] justify-center px-4"
         />
       </View>
       {hasError && (
