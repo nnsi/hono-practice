@@ -1,3 +1,5 @@
+export type { ActivityStatSummary } from "./activityStatCard";
+export { buildActivityStatCard, buildKindsChartData } from "./activityStatCard";
 export type { WeekDay, WeekEntry } from "./buildWeeks";
 export { buildWeeks } from "./buildWeeks";
 export {
@@ -50,4 +52,5 @@ export {
   parseNoteRichTextEditorMessage,
 } from "./noteRichText";
 export { formatQuantityWithUnit, roundQuantity } from "./statsFormatting";
+export { resolveTaskLinks, shouldShowMoveToToday } from "./taskCard";
 export { groupTasksByTimeline } from "./taskGrouping";

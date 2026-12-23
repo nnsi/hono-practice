@@ -3,12 +3,9 @@ import type {
   ActivityStat,
   GoalLine,
 } from "@packages/frontend-shared/types/stats";
+import { buildKindsChartData } from "@packages/frontend-shared/utils/activityStatCard";
 import { DEFAULT_BAR_COLOR } from "@packages/frontend-shared/utils/colorUtils";
-import {
-  formatQuantityWithUnit,
-  roundQuantity,
-} from "@packages/frontend-shared/utils/statsFormatting";
-import dayjs from "dayjs";
+import { formatQuantityWithUnit } from "@packages/frontend-shared/utils/statsFormatting";
 
 import { ActivityChart } from "./ActivityChart";
 import { SummarySection } from "./SummarySection";
@@ -98,19 +95,11 @@ export function ActivityStatCard({
           ) : (
             <div className="space-y-4">
               {visibleKinds.map((kind) => {
-                const kindData = allDates.map((date) => {
-                  const matchingLogs = kind.logs.filter(
-                    (l) => dayjs(l.date).format("YYYY-MM-DD") === date,
-                  );
-                  return {
-                    date: `${dayjs(date).date()}${t("dateLabel")}`,
-                    values: {
-                      [kind.name]: roundQuantity(
-                        matchingLogs.reduce((sum, l) => sum + l.quantity, 0),
-                      ),
-                    },
-                  };
-                });
+                const kindData = buildKindsChartData(
+                  [kind],
+                  allDates,
+                  t("dateLabel"),
+                );
                 return (
                   <div key={kind.id || kind.name}>
                     <h4 className="font-semibold text-sm mb-1 px-1">

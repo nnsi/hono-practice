@@ -29,8 +29,8 @@ export function SummaryTable({
   const { t } = useTranslation("stats");
   const [isExpanded, setIsExpanded] = useState(false);
   const weeks = useMemo(
-    () => buildWeeks(data, kinds, month),
-    [data, kinds, month],
+    () => buildWeeks(data, kinds, month, t("dateLabel")),
+    [data, kinds, month, t],
   );
   const hasMultipleKinds = kinds.length > 1;
 
