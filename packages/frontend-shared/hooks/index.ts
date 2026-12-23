@@ -65,6 +65,7 @@ export type { GoalCardResult, GoalForCard, StatusBadge } from "./useGoalCard";
 export { createUseGoalCard, getStatusBadge } from "./useGoalCard";
 export { createUseGoalHeatmap } from "./useGoalHeatmap";
 export { createUseGoalsPage } from "./useGoalsPage";
+export { createUseInactiveDates } from "./useInactiveDates";
 export { createUseLogForm } from "./useLogForm";
 export { createUseNavigationSync } from "./useNavigationSync";
 export type { NoteSaveState, UseNoteDetailOptions } from "./useNoteDetail";

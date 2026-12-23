@@ -1,10 +1,7 @@
 import { useMemo } from "react";
 
 import type { FreezePeriod } from "@packages/domain/goal/goalBalance";
-import {
-  type GoalForCard,
-  createUseGoalCard,
-} from "@packages/frontend-shared/hooks/useGoalCard";
+import { createUseGoalCard } from "@packages/frontend-shared/hooks/useGoalCard";
 import { useTranslation } from "@packages/i18n";
 import dayjs from "dayjs";
 
@@ -47,10 +44,6 @@ function useFreezePeriods(goalId: string) {
   }, [goalId]);
 }
 
-function useInactiveDatesAdapter(goal: GoalForCard, today: string) {
-  return useInactiveDates(goal, today);
-}
-
 export const useGoalCard = createUseGoalCard({
   react: { useMemo },
   useTranslation,
@@ -58,5 +51,5 @@ export const useGoalCard = createUseGoalCard({
   useTodayLogCount,
   usePeriodLogs,
   useFreezePeriods,
-  useInactiveDates: useInactiveDatesAdapter,
+  useInactiveDates,
 });
