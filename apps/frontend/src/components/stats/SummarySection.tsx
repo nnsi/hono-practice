@@ -23,7 +23,7 @@ export function SummarySection({
             {t("summaryTotal")}
           </div>
           <div className="text-xs font-bold leading-tight break-all">
-            {formatQuantityWithUnit(summary.totalQuantity, quantityUnit)}
+            {formatQuantityWithUnit(summary.totalQuantity, quantityUnit, t)}
           </div>
         </div>
         <div className="bg-white rounded-lg p-3 border text-center min-w-0">
@@ -31,7 +31,7 @@ export function SummarySection({
             {t("summaryDailyAverage")}
           </div>
           <div className="text-xs font-bold leading-tight break-all">
-            {formatQuantityWithUnit(summary.avgPerDay, quantityUnit)}
+            {formatQuantityWithUnit(summary.avgPerDay, quantityUnit, t)}
           </div>
         </div>
         <div className="bg-white rounded-lg p-3 border text-center min-w-0">

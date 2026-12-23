@@ -3,6 +3,7 @@ import {
   type DebtFeedbackDataSource,
   computeDebtFeedbackForActivity,
 } from "@packages/frontend-shared/hooks/computeDebtFeedback";
+import { i18next } from "@packages/i18n";
 
 import { activityLogRepository } from "../../repositories/activityLogRepository";
 import { goalFreezePeriodRepository } from "../../repositories/goalFreezePeriodRepository";
@@ -48,5 +49,6 @@ export async function computeDebtFeedbackForAllGoals(
     quantityRecorded,
     date,
     sqliteDataSource,
+    i18next.t,
   );
 }

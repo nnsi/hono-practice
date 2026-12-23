@@ -76,7 +76,7 @@ export function ActivityChartSection({
               <Text className="text-gray-400 dark:text-gray-500 font-normal">
                 {" "}
                 ({t("kindTotalLabel")}{" "}
-                {formatQuantityWithUnit(kind.total, stat.quantityUnit)})
+                {formatQuantityWithUnit(kind.total, stat.quantityUnit, t)})
               </Text>
             </Text>
             <ActivityChart

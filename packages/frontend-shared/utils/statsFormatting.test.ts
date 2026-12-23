@@ -1,6 +1,20 @@
-import { describe, expect, it } from "vitest";
+import { i18next, initI18n } from "@packages/i18n";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 
-import { formatQuantityWithUnit, roundQuantity } from "./statsFormatting";
+import {
+  formatQuantityWithUnit as formatWithT,
+  roundQuantity,
+} from "./statsFormatting";
+
+const formatQuantityWithUnit = (quantity: number, unit: string) =>
+  formatWithT(quantity, unit, i18next.t);
+
+beforeAll(async () => {
+  await initI18n({ lng: "ja" });
+});
+afterEach(async () => {
+  await i18next.changeLanguage("ja");
+});
 
 describe("roundQuantity", () => {
   it("小数点第1位で四捨五入する", () => {
@@ -154,5 +168,19 @@ describe("formatQuantityWithUnit", () => {
     it("非常に小さい小数", () => {
       expect(formatQuantityWithUnit(0.01, "時間")).toBe("1分");
     });
+  });
+});
+
+describe("formatQuantityWithUnit の英語表示", () => {
+  it("時間と分の出力に日本語が残らない", async () => {
+    await i18next.changeLanguage("en");
+    expect(formatQuantityWithUnit(1.5, "時間")).toBe("1h 30m");
+    expect(formatQuantityWithUnit(2, "hours")).toBe("2h");
+    expect(formatQuantityWithUnit(45, "分")).toBe("45m");
+  });
+
+  it("時間・分以外の単位はユーザーが入力した単位のまま出す", async () => {
+    await i18next.changeLanguage("en");
+    expect(formatQuantityWithUnit(5, "回")).toBe("5回");
   });
 });

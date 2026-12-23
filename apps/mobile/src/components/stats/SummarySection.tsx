@@ -23,7 +23,7 @@ export function SummarySection({ summary, quantityUnit }: SummarySectionProps) {
             {t("summaryTotal")}
           </Text>
           <Text className="text-xs font-bold text-gray-900 dark:text-gray-100">
-            {formatQuantityWithUnit(summary.totalQuantity, quantityUnit)}
+            {formatQuantityWithUnit(summary.totalQuantity, quantityUnit, t)}
           </Text>
         </View>
         <View className="flex-1 bg-white dark:bg-gray-800 rounded-lg p-3 border border-gray-200 dark:border-gray-700 items-center">
@@ -31,7 +31,7 @@ export function SummarySection({ summary, quantityUnit }: SummarySectionProps) {
             {t("summaryDailyAverage")}
           </Text>
           <Text className="text-xs font-bold text-gray-900 dark:text-gray-100">
-            {formatQuantityWithUnit(summary.avgPerDay, quantityUnit)}
+            {formatQuantityWithUnit(summary.avgPerDay, quantityUnit, t)}
           </Text>
         </View>
         <View className="flex-1 bg-white dark:bg-gray-800 rounded-lg p-3 border border-gray-200 dark:border-gray-700 items-center">

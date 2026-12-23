@@ -173,27 +173,38 @@ export function parseCSVText(text: string): CSVParseResult {
 
 // --- Validation ---
 
-export function validateDate(dateStr: string): string | null {
-  if (!dateStr) return "日付は必須です";
+// 画面に出す文言は呼び出し側が csv:rowError.<code> で訳す。
+// domain は表示言語を知らないので、ここでは理由のコードだけを返す。
+export type CsvDateErrorCode = "dateRequired" | "dateInvalid" | "dateInFuture";
+
+export type CsvQuantityErrorCode =
+  | "quantityRequired"
+  | "quantityNotNumber"
+  | "quantityNegative"
+  | "quantityTooLarge";
+
+export type CsvRowErrorCode = CsvDateErrorCode | CsvQuantityErrorCode;
+
+export function validateDate(dateStr: string): CsvDateErrorCode | null {
+  if (!dateStr) return "dateRequired";
   const d = dayjs(dateStr);
-  if (!d.isValid()) return "日付の形式が不正です";
+  if (!d.isValid()) return "dateInvalid";
   // 暦日単位で比較する。new Date("YYYY-MM-DD") は UTC 深夜として解釈される一方、
   // new Date() はローカル現在時刻のため、JST 00:00〜09:00 に「今日」が未来扱いで
   // 誤拒否されていた。dayjs の day granularity 比較でこのズレを解消する。
-  if (d.isAfter(dayjs(), "day")) return "未来の日付は指定できません";
+  if (d.isAfter(dayjs(), "day")) return "dateInFuture";
   return null;
 }
 
 export function validateQuantity(str: string): {
   value: number;
-  error: string | null;
+  error: CsvQuantityErrorCode | null;
 } {
-  if (str === "" || str == null) return { value: 0, error: "数量は必須です" };
+  if (str === "" || str == null) return { value: 0, error: "quantityRequired" };
   const num = Number(str);
-  if (Number.isNaN(num))
-    return { value: 0, error: "数量は数値で入力してください" };
-  if (num < 0) return { value: 0, error: "数量は0以上で入力してください" };
-  if (num > 999999) return { value: 0, error: "数量が大きすぎます" };
+  if (Number.isNaN(num)) return { value: 0, error: "quantityNotNumber" };
+  if (num < 0) return { value: 0, error: "quantityNegative" };
+  if (num > 999999) return { value: 0, error: "quantityTooLarge" };
   return { value: num, error: null };
 }
 

@@ -17,6 +17,9 @@ type DayjsLike = {
 
 type DayjsFn = (date: string) => DayjsLike;
 
+// biome-ignore lint: i18next TFunction has complex overloads
+type TFunc = (...args: any[]) => string;
+
 /**
  * 指定アクティビティに関連するゴールラインを生成する純粋関数。
  * dayjs を DI で受け取ることで、パッケージ側の dayjs 依存を避ける。
@@ -27,8 +30,9 @@ export function generateGoalLines(params: {
   month: string;
   quantityUnit: string;
   dayjs: DayjsFn;
+  t: TFunc;
 }): GoalLine[] {
-  const { activityId, goals, month, quantityUnit, dayjs } = params;
+  const { activityId, goals, month, quantityUnit, dayjs, t } = params;
 
   if (goals.length === 0) return [];
 
@@ -47,7 +51,17 @@ export function generateGoalLines(params: {
   return relevant.map((goal, i) => ({
     id: goal.id,
     value: goal.dailyTargetQuantity,
-    label: `目標${relevant.length > 1 ? i + 1 : ""}: ${goal.dailyTargetQuantity}${quantityUnit}`,
+    label:
+      relevant.length > 1
+        ? t("stats:goalLineLabelNumbered", {
+            index: i + 1,
+            value: goal.dailyTargetQuantity,
+            unit: quantityUnit,
+          })
+        : t("stats:goalLineLabel", {
+            value: goal.dailyTargetQuantity,
+            unit: quantityUnit,
+          }),
     color: "#ff6b6b",
   }));
 }

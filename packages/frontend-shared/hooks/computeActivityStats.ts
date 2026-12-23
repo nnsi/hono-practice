@@ -31,6 +31,8 @@ export function computeActivityStats<
   activities: TActivity[],
   allKinds: TKind[],
   monthLogs: TLog[],
+  /** 種別が無いログをまとめる行の名前 (stats:defaultKind の訳) */
+  defaultKindName: string,
 ): ActivityStat[] {
   const logsByActivity = new Map<string, TLog[]>();
   for (const log of monthLogs) {
@@ -85,7 +87,7 @@ export function computeActivityStats<
         );
         kinds.push({
           id: null,
-          name: "未指定",
+          name: defaultKindName,
           color: null,
           total: roundQuantity(total),
           logs: unspecifiedLogs.map((l) => ({

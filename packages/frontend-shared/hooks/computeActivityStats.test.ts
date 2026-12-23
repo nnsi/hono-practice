@@ -112,7 +112,7 @@ describe("computeActivityStats", () => {
         }),
       ];
 
-      const result = computeActivityStats(activities, kinds, logs);
+      const result = computeActivityStats(activities, kinds, logs, "未指定");
 
       expect(result).toHaveLength(2);
 
@@ -166,7 +166,7 @@ describe("computeActivityStats", () => {
         makeLog({ activityId: "a1", activityKindId: null, quantity: 3 }),
       ];
 
-      const result = computeActivityStats(activities, kinds, logs);
+      const result = computeActivityStats(activities, kinds, logs, "未指定");
 
       expect(result).toHaveLength(1);
       const stat = result[0];
@@ -192,7 +192,7 @@ describe("computeActivityStats", () => {
       const kinds: TestKind[] = [];
       const logs: TestLog[] = [makeLog({ activityId: "a1", quantity: 5 })];
 
-      const result = computeActivityStats(activities, kinds, logs);
+      const result = computeActivityStats(activities, kinds, logs, "未指定");
 
       expect(result).toHaveLength(1);
       expect(result[0].id).toBe("a1");
@@ -215,7 +215,7 @@ describe("computeActivityStats", () => {
         makeLog({ activityId: "a2", quantity: 7 }),
       ];
 
-      const result = computeActivityStats(activities, kinds, logs);
+      const result = computeActivityStats(activities, kinds, logs, "未指定");
 
       expect(result).toHaveLength(2);
 
@@ -255,7 +255,7 @@ describe("computeActivityStats", () => {
         makeLog({ activityId: "a1", activityKindId: "k2", quantity: 9 }),
       ];
 
-      const result = computeActivityStats(activities, kinds, logs);
+      const result = computeActivityStats(activities, kinds, logs, "未指定");
 
       expect(result).toHaveLength(1);
       const stat = result[0];
@@ -287,7 +287,7 @@ describe("computeActivityStats", () => {
         makeLog({ activityId: "a1", activityKindId: "k2", quantity: 3 }),
       ];
 
-      const result = computeActivityStats(activities, kinds, logs);
+      const result = computeActivityStats(activities, kinds, logs, "未指定");
 
       expect(result).toHaveLength(1);
       const stat = result[0];
@@ -312,7 +312,7 @@ describe("computeActivityStats", () => {
       ];
       const logs: TestLog[] = [];
 
-      const result = computeActivityStats(activities, kinds, logs);
+      const result = computeActivityStats(activities, kinds, logs, "未指定");
 
       expect(result).toHaveLength(0);
     });
@@ -330,7 +330,7 @@ describe("computeActivityStats", () => {
         makeLog({ activityId: "a1", activityKindId: "k2", quantity: 6 }),
       ];
 
-      const result = computeActivityStats(activities, kinds, logs);
+      const result = computeActivityStats(activities, kinds, logs, "未指定");
 
       expect(result[0].total).toBe(10);
     });
@@ -350,7 +350,7 @@ describe("computeActivityStats", () => {
         makeLog({ activityId: "a1", activityKindId: "k1", quantity: 5 }),
       ];
 
-      const result = computeActivityStats(activities, kinds, logs);
+      const result = computeActivityStats(activities, kinds, logs, "未指定");
 
       expect(result[0].total).toBeNull();
     });

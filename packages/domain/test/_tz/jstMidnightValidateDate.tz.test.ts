@@ -35,6 +35,6 @@ describe("validateDate at JST early morning (Asia/Tokyo)", () => {
   });
 
   it("明日(JST) の日付は拒否する（境界の決定論性）", () => {
-    expect(validateDate("2025-06-16")).toBe("未来の日付は指定できません");
+    expect(validateDate("2025-06-16")).toBe("dateInFuture");
   });
 });

@@ -1,4 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
+import { i18next, initI18n } from "@packages/i18n";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 import type { DebtFeedbackDataSource } from "../computeDebtFeedback";
 import { computeDebtFeedbackForActivity } from "../computeDebtFeedback";
@@ -7,6 +8,13 @@ import { computeDebtFeedbackForActivity } from "../computeDebtFeedback";
 vi.mock("../../utils/dateUtils", () => ({
   getToday: () => "2026-03-05",
 }));
+
+beforeAll(async () => {
+  await initI18n({ lng: "ja" });
+});
+afterEach(async () => {
+  await i18next.changeLanguage("ja");
+});
 
 const makeDataSource = (
   overrides: Partial<DebtFeedbackDataSource> = {},
@@ -41,6 +49,7 @@ describe("computeDebtFeedbackForActivity", () => {
         0,
         "2026-03-05",
         dataSource,
+        i18next.t,
       );
 
       // Assert
@@ -58,6 +67,7 @@ describe("computeDebtFeedbackForActivity", () => {
         -5,
         "2026-03-05",
         dataSource,
+        i18next.t,
       );
 
       // Assert
@@ -79,6 +89,7 @@ describe("computeDebtFeedbackForActivity", () => {
         5,
         "2026-03-05",
         dataSource,
+        i18next.t,
       );
 
       // Assert
@@ -104,6 +115,7 @@ describe("computeDebtFeedbackForActivity", () => {
         5,
         "2026-03-05", // startDate より前
         dataSource,
+        i18next.t,
       );
 
       // Assert
@@ -128,6 +140,7 @@ describe("computeDebtFeedbackForActivity", () => {
         5,
         "2026-03-05", // endDate より後
         dataSource,
+        i18next.t,
       );
 
       // Assert
@@ -151,6 +164,7 @@ describe("computeDebtFeedbackForActivity", () => {
         10,
         "2026-03-05",
         dataSource,
+        i18next.t,
       );
 
       // Assert
@@ -185,6 +199,7 @@ describe("computeDebtFeedbackForActivity", () => {
         5,
         "2026-03-03", // endDate 当日
         dataSource,
+        i18next.t,
       );
 
       // Assert
@@ -225,6 +240,7 @@ describe("computeDebtFeedbackForActivity", () => {
         5,
         "2026-03-05",
         dataSource,
+        i18next.t,
       );
 
       // Assert
@@ -259,6 +275,7 @@ describe("computeDebtFeedbackForActivity", () => {
         5,
         "2026-03-05",
         dataSource,
+        i18next.t,
       );
 
       // Assert
@@ -281,11 +298,37 @@ describe("computeDebtFeedbackForActivity", () => {
         5,
         "2026-03-05",
         dataSource,
+        i18next.t,
       );
 
       // Assert
       expect(result).toHaveLength(1);
       expect(result[0].goalLabel).toBeNull();
     });
+  });
+});
+
+describe("computeDebtFeedbackForActivity の英語表示", () => {
+  it("説明の無い目標の代わりのラベルに日本語が残らない", async () => {
+    await i18next.changeLanguage("en");
+    const dataSource = makeDataSource({
+      getActiveGoalsForActivity: vi.fn().mockResolvedValue([
+        { ...baseGoal, id: "goal-1", dailyTargetQuantity: 5 },
+        { ...baseGoal, id: "goal-2", dailyTargetQuantity: 10 },
+      ]),
+    });
+
+    const result = await computeDebtFeedbackForActivity(
+      "activity-1",
+      5,
+      "2026-03-05",
+      dataSource,
+      i18next.t,
+    );
+
+    expect(result.map((r) => r.goalLabel)).toEqual([
+      "Goal 5/day",
+      "Goal 10/day",
+    ]);
   });
 });

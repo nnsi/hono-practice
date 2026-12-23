@@ -5,6 +5,9 @@ import {
 
 import { getToday } from "../utils/dateUtils";
 
+// biome-ignore lint: i18next TFunction has complex overloads
+type TFunc = (...args: any[]) => string;
+
 type GoalForFeedback = {
   id: string;
   activityId: string;
@@ -35,6 +38,7 @@ export async function computeDebtFeedbackForActivity(
   quantityRecorded: number,
   date: string,
   dataSource: DebtFeedbackDataSource,
+  t: TFunc,
 ): Promise<DebtFeedbackResult[]> {
   if (quantityRecorded <= 0) return [];
 
@@ -74,7 +78,10 @@ export async function computeDebtFeedbackForActivity(
 
     result.goalLabel =
       goals.length > 1
-        ? goal.description || `目標${goal.dailyTargetQuantity}/日`
+        ? goal.description ||
+          t("feedback:goalLabelFallback", {
+            target: goal.dailyTargetQuantity,
+          })
         : null;
 
     results.push(result);

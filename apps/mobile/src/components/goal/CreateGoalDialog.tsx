@@ -50,7 +50,7 @@ export function CreateGoalDialog({
     selectedActivity,
     resetForm: resetFormBase,
     handleSubmit,
-  } = useCreateGoalDialog(activities, onCreateWithDebtCap);
+  } = useCreateGoalDialog(activities, onCreateWithDebtCap, t);
 
   const resetForm = () => {
     resetFormBase();

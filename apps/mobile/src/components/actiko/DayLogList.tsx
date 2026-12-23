@@ -61,7 +61,11 @@ export function DayLogList({
         const name = activity?.name ?? t("log.unknownActivity");
         const quantityLabel =
           log.quantity !== null
-            ? formatQuantityWithUnit(log.quantity, activity?.quantityUnit ?? "")
+            ? formatQuantityWithUnit(
+                log.quantity,
+                activity?.quantityUnit ?? "",
+                t,
+              )
             : "-";
         return (
           <Swipeable

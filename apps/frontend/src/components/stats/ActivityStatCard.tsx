@@ -36,7 +36,7 @@ export function ActivityStatCard({
           {stat.showCombinedStats && stat.total != null && (
             <span className="text-sm font-normal text-gray-500 ml-2">
               {t("kindTotalLabel")}{" "}
-              {formatQuantityWithUnit(stat.total, stat.quantityUnit)}
+              {formatQuantityWithUnit(stat.total, stat.quantityUnit, t)}
             </span>
           )}
         </h2>
@@ -58,7 +58,7 @@ export function ActivityStatCard({
                   className="text-sm font-bold leading-tight break-all"
                   style={{ color: kindColors[kind.name] }}
                 >
-                  {formatQuantityWithUnit(kind.total, stat.quantityUnit)}
+                  {formatQuantityWithUnit(kind.total, stat.quantityUnit, t)}
                 </div>
               </div>
             ))}
@@ -106,7 +106,12 @@ export function ActivityStatCard({
                       {kind.name}
                       <span className="text-gray-400 font-normal ml-1">
                         ({t("kindTotalLabel")}{" "}
-                        {formatQuantityWithUnit(kind.total, stat.quantityUnit)})
+                        {formatQuantityWithUnit(
+                          kind.total,
+                          stat.quantityUnit,
+                          t,
+                        )}
+                        )
                       </span>
                     </h4>
                     <ActivityChart
