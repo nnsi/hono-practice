@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import type { BalanceSign } from "@packages/frontend-shared/hooks/useGoalCard";
 import { useTranslation } from "@packages/i18n";
 import dayjs from "dayjs";
 
@@ -8,16 +9,15 @@ import { EditGoalForm } from "./EditGoalForm";
 import { FreezePeriodManager } from "./FreezePeriodManager";
 import { GoalCardHeader } from "./GoalCardHeader";
 import { GoalStatsDetail } from "./GoalStatsDetail";
+import { BALANCE_TINT_COLORS } from "./goalCardColors";
 import type { Goal, UpdateGoalPayload } from "./types";
 import { useGoalCard } from "./useGoalCard";
 
-function progressGradient(completionPercent: number, balance: number): string {
-  const color =
-    balance > 0
-      ? "rgba(34, 197, 94, 0.2)"
-      : balance < 0
-        ? "rgba(239, 68, 68, 0.2)"
-        : "rgba(156, 163, 175, 0.2)";
+function progressGradient(
+  completionPercent: number,
+  balanceSign: BalanceSign,
+): string {
+  const color = BALANCE_TINT_COLORS[balanceSign];
   return `linear-gradient(to right, ${color} ${completionPercent}%, white ${completionPercent}%)`;
 }
 
@@ -62,7 +62,7 @@ export function GoalCard({
     showInactiveDatesEnabled,
     inactiveDates,
     statusBadge,
-    balanceColor,
+    balanceSign,
   } = useGoalCard(goal);
 
   const handleDelete = async () => {
@@ -89,7 +89,7 @@ export function GoalCard({
 
   const cardBg = isPast
     ? undefined
-    : { background: progressGradient(completionPercent, localBalance) };
+    : { background: progressGradient(completionPercent, balanceSign) };
 
   return (
     <div
@@ -103,7 +103,7 @@ export function GoalCard({
         isPast={isPast}
         localBalance={localBalance}
         debtCapped={balance.debtCapped}
-        balanceColor={balanceColor}
+        balanceSign={balanceSign}
         statusBadge={statusBadge}
         isCurrentlyFrozen={isCurrentlyFrozen}
         showDeleteConfirm={showDeleteConfirm}

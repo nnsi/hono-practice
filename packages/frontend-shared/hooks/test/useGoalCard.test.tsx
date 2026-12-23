@@ -5,7 +5,11 @@ import dayjs from "dayjs";
 import { describe, expect, it, vi } from "vitest";
 
 import type { GoalForCard } from "../useGoalCard";
-import { createUseGoalCard, getStatusBadge } from "../useGoalCard";
+import {
+  createUseGoalCard,
+  getBalanceSign,
+  getStatusBadge,
+} from "../useGoalCard";
 
 // getToday を固定値でモック
 vi.mock("../../utils/dateUtils", () => ({
@@ -40,9 +44,7 @@ describe("getStatusBadge", () => {
       const badge = getStatusBadge(goal, false, 0, t);
 
       // Assert
-      expect(badge.label).toBe("statusEnded");
-      expect(badge.bgClass).toBe("bg-gray-200");
-      expect(badge.textClass).toBe("text-gray-600");
+      expect(badge).toEqual({ status: "ended", label: "statusEnded" });
     });
 
     it("isActive=false の場合、balance や hasTodayLog に関わらず statusEnded を返す", () => {
@@ -53,7 +55,7 @@ describe("getStatusBadge", () => {
       const badge = getStatusBadge(goal, true, 100, t);
 
       // Assert
-      expect(badge.label).toBe("statusEnded");
+      expect(badge).toEqual({ status: "ended", label: "statusEnded" });
     });
   });
 
@@ -66,9 +68,7 @@ describe("getStatusBadge", () => {
       const badge = getStatusBadge(goal, false, -5, t);
 
       // Assert
-      expect(badge.label).toBe("statusInDebt");
-      expect(badge.bgClass).toBe("bg-red-100");
-      expect(badge.textClass).toBe("text-red-700");
+      expect(badge).toEqual({ status: "inDebt", label: "statusInDebt" });
     });
 
     it("残高が -1 の場合も負債バッジを返す", () => {
@@ -79,7 +79,7 @@ describe("getStatusBadge", () => {
       const badge = getStatusBadge(goal, true, -1, t);
 
       // Assert
-      expect(badge.label).toBe("statusInDebt");
+      expect(badge).toEqual({ status: "inDebt", label: "statusInDebt" });
     });
   });
 
@@ -92,9 +92,7 @@ describe("getStatusBadge", () => {
       const badge = getStatusBadge(goal, true, 0, t);
 
       // Assert
-      expect(badge.label).toBe("statusOnTrack");
-      expect(badge.bgClass).toBe("bg-green-100");
-      expect(badge.textClass).toBe("text-green-700");
+      expect(badge).toEqual({ status: "onTrack", label: "statusOnTrack" });
     });
 
     it("今日のログがあり残高が正の場合も statusOnTrack を返す", () => {
@@ -105,7 +103,7 @@ describe("getStatusBadge", () => {
       const badge = getStatusBadge(goal, true, 50, t);
 
       // Assert
-      expect(badge.label).toBe("statusOnTrack");
+      expect(badge).toEqual({ status: "onTrack", label: "statusOnTrack" });
     });
   });
 
@@ -118,9 +116,7 @@ describe("getStatusBadge", () => {
       const badge = getStatusBadge(goal, false, 0, t);
 
       // Assert
-      expect(badge.label).toBe("statusOnPace");
-      expect(badge.bgClass).toBe("bg-green-50");
-      expect(badge.textClass).toBe("text-green-600");
+      expect(badge).toEqual({ status: "onPace", label: "statusOnPace" });
     });
 
     it("アクティブ・残高プラス・今日のログなし → 達成ペースバッジを返す", () => {
@@ -131,10 +127,18 @@ describe("getStatusBadge", () => {
       const badge = getStatusBadge(goal, false, 10, t);
 
       // Assert
-      expect(badge.label).toBe("statusOnPace");
-      expect(badge.bgClass).toBe("bg-green-50");
-      expect(badge.textClass).toBe("text-green-600");
+      expect(badge).toEqual({ status: "onPace", label: "statusOnPace" });
     });
+  });
+});
+
+describe("getBalanceSign", () => {
+  it.each([
+    { balance: 0.5, expected: "positive" },
+    { balance: 0, expected: "zero" },
+    { balance: -0.5, expected: "negative" },
+  ])("残高 $balance は $expected を返す", ({ balance, expected }) => {
+    expect(getBalanceSign(balance)).toBe(expected);
   });
 });
 
@@ -216,7 +220,10 @@ describe("createUseGoalCard (renderHook)", () => {
       const { result } = renderHook(() => useGoalCard(todayGoal));
 
       // Assert
-      expect(result.current.statusBadge.label).toBe("statusOnTrack");
+      expect(result.current.statusBadge).toEqual({
+        status: "onTrack",
+        label: "statusOnTrack",
+      });
     });
   });
 
@@ -321,7 +328,35 @@ describe("createUseGoalCard (renderHook)", () => {
       const { result } = renderHook(() => useGoalCard(inactiveGoal));
 
       // Assert
-      expect(result.current.statusBadge.label).toBe("statusEnded");
+      expect(result.current.statusBadge).toEqual({
+        status: "ended",
+        label: "statusEnded",
+      });
+    });
+  });
+
+  // ─── 6. 収支の符号 ───────────────────────────────────────
+  describe("収支の符号: 目標 10 の初日", () => {
+    it.each([
+      { quantity: 15, expected: "positive" },
+      { quantity: 10, expected: "zero" },
+      { quantity: 5, expected: "negative" },
+    ])("実績 $quantity なら balanceSign は $expected", ({
+      quantity,
+      expected,
+    }) => {
+      // Arrange
+      const useGoalCard = makeUseGoalCard({
+        usePeriodLogs: vi.fn(() => [{ date: TODAY, quantity }]),
+      });
+
+      // Act
+      const { result } = renderHook(() =>
+        useGoalCard({ ...baseGoal, startDate: TODAY }),
+      );
+
+      // Assert
+      expect(result.current.balanceSign).toBe(expected);
     });
   });
 });

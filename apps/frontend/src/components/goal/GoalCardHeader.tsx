@@ -1,3 +1,7 @@
+import type {
+  BalanceSign,
+  StatusBadge,
+} from "@packages/frontend-shared/hooks/useGoalCard";
 import { useTranslation } from "@packages/i18n";
 import dayjs from "dayjs";
 import { ChevronDown, ChevronUp, Pause } from "lucide-react";
@@ -5,6 +9,7 @@ import { ChevronDown, ChevronUp, Pause } from "lucide-react";
 import type { DexieActivity } from "../../db/schema";
 import { getActivityIcon } from "./activityHelpers";
 import { GoalCardActions } from "./GoalCardActions";
+import { BALANCE_TEXT_CLASSES, STATUS_BADGE_CLASSES } from "./goalCardColors";
 import type { Goal } from "./types";
 import { useGoalInlineEdit } from "./useGoalInlineEdit";
 
@@ -15,7 +20,7 @@ export function GoalCardHeader({
   isPast,
   localBalance,
   debtCapped,
-  balanceColor,
+  balanceSign,
   statusBadge,
   isCurrentlyFrozen,
   showDeleteConfirm,
@@ -34,8 +39,8 @@ export function GoalCardHeader({
   isPast: boolean;
   localBalance: number;
   debtCapped: boolean;
-  balanceColor: string;
-  statusBadge: { label: string; bgClass: string; textClass: string };
+  balanceSign: BalanceSign;
+  statusBadge: StatusBadge;
   isCurrentlyFrozen: boolean;
   showDeleteConfirm: boolean;
   deleting: boolean;
@@ -48,6 +53,7 @@ export function GoalCardHeader({
   onHandleDelete: () => void;
 }) {
   const { t } = useTranslation("goal");
+  const badgeClasses = STATUS_BADGE_CLASSES[statusBadge.status];
   const {
     inlineEditing,
     inlineValue,
@@ -78,7 +84,7 @@ export function GoalCardHeader({
             </span>
             <div className="flex items-center gap-1 flex-shrink-0">
               <span
-                className={`text-[11px] font-medium whitespace-nowrap ${balanceColor}`}
+                className={`text-[11px] font-medium whitespace-nowrap ${BALANCE_TEXT_CLASSES[balanceSign]}`}
               >
                 {localBalance < 0 ? "-" : "+"}
                 {Math.abs(localBalance).toLocaleString()}
@@ -102,7 +108,7 @@ export function GoalCardHeader({
           {/* 行2: バッジ + メタ情報 + アクションボタン */}
           <div className="flex items-center gap-1.5 mt-1 flex-wrap">
             <span
-              className={`rounded-full px-2 py-0.5 text-[10px] font-medium whitespace-nowrap flex-shrink-0 ${statusBadge.bgClass} ${statusBadge.textClass}`}
+              className={`rounded-full px-2 py-0.5 text-[10px] font-medium whitespace-nowrap flex-shrink-0 ${badgeClasses.bg} ${badgeClasses.text}`}
             >
               {statusBadge.label}
             </span>

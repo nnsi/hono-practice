@@ -23,11 +23,22 @@ export type GoalForCard = {
   debtCap?: number | null;
 };
 
+/** 目標の状態。色への対応は各アプリが持つ */
+export type GoalStatus = "ended" | "inDebt" | "onTrack" | "onPace";
+
+/** 収支の符号。色への対応は各アプリが持つ */
+export type BalanceSign = "positive" | "negative" | "zero";
+
 export type StatusBadge = {
+  status: GoalStatus;
   label: string;
-  bgClass: string;
-  textClass: string;
 };
+
+export function getBalanceSign(balance: number): BalanceSign {
+  if (balance > 0) return "positive";
+  if (balance < 0) return "negative";
+  return "zero";
+}
 
 export function getStatusBadge(
   goal: GoalForCard,
@@ -36,31 +47,15 @@ export function getStatusBadge(
   t: TFunc,
 ): StatusBadge {
   if (!goal.isActive) {
-    return {
-      label: t("statusEnded"),
-      bgClass: "bg-gray-200",
-      textClass: "text-gray-600",
-    };
+    return { status: "ended", label: t("statusEnded") };
   }
   if (balance < 0) {
-    return {
-      label: t("statusInDebt"),
-      bgClass: "bg-red-100",
-      textClass: "text-red-700",
-    };
+    return { status: "inDebt", label: t("statusInDebt") };
   }
   if (hasTodayLog) {
-    return {
-      label: t("statusOnTrack"),
-      bgClass: "bg-green-100",
-      textClass: "text-green-700",
-    };
+    return { status: "onTrack", label: t("statusOnTrack") };
   }
-  return {
-    label: t("statusOnPace"),
-    bgClass: "bg-green-50",
-    textClass: "text-green-600",
-  };
+  return { status: "onPace", label: t("statusOnPace") };
 }
 
 export type GoalCardResult = {
@@ -75,7 +70,7 @@ export type GoalCardResult = {
   showInactiveDatesEnabled: boolean;
   inactiveDates: string[];
   statusBadge: StatusBadge;
-  balanceColor: string;
+  balanceSign: BalanceSign;
 };
 
 type GoalCardDeps = {
@@ -173,7 +168,7 @@ export function createUseGoalCard(deps: GoalCardDeps) {
     );
 
     const statusBadge = getStatusBadge(goal, hasTodayLog, localBalance, t);
-    const balanceColor = localBalance < 0 ? "text-red-600" : "text-blue-600";
+    const balanceSign = getBalanceSign(localBalance);
 
     return {
       today,
@@ -187,7 +182,7 @@ export function createUseGoalCard(deps: GoalCardDeps) {
       showInactiveDatesEnabled,
       inactiveDates,
       statusBadge,
-      balanceColor,
+      balanceSign,
     };
   };
 }

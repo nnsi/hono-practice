@@ -1,4 +1,8 @@
 import type { ActivityRecord } from "@packages/domain/activity/activityRecord";
+import type {
+  BalanceSign,
+  StatusBadge,
+} from "@packages/frontend-shared/hooks/useGoalCard";
 import { useTranslation } from "@packages/i18n";
 import dayjs from "dayjs";
 import { ChevronDown, ChevronUp } from "lucide-react-native";
@@ -6,6 +10,7 @@ import { Text, TouchableOpacity, View } from "react-native";
 
 import { ActivityIcon } from "../common/ActivityIcon";
 import { GoalCardActions } from "./GoalCardActions";
+import { BALANCE_TEXT_CLASSES, STATUS_BADGE_CLASSES } from "./goalCardColors";
 
 type GoalForCard = {
   dailyTargetQuantity: number;
@@ -13,8 +18,6 @@ type GoalForCard = {
   endDate: string | null;
   isActive: boolean;
 };
-
-type StatusBadge = { label: string; bgClass: string; textClass: string };
 
 type IconBlob = {
   base64: string;
@@ -29,7 +32,7 @@ export function GoalCardHeader({
   isPast,
   localBalance,
   debtCapped,
-  balanceColor,
+  balanceSign,
   statusBadge,
   isCurrentlyFrozen,
   showDeleteConfirm,
@@ -50,7 +53,7 @@ export function GoalCardHeader({
   isPast: boolean;
   localBalance: number;
   debtCapped: boolean;
-  balanceColor: string;
+  balanceSign: BalanceSign;
   statusBadge: StatusBadge;
   isCurrentlyFrozen: boolean;
   showDeleteConfirm: boolean;
@@ -65,6 +68,8 @@ export function GoalCardHeader({
   onHandleDelete: () => void;
 }) {
   const { t } = useTranslation("goal");
+  const activityName = activity?.name ?? t("unknownActivity");
+  const badgeClasses = STATUS_BADGE_CLASSES[statusBadge.status];
   return (
     <TouchableOpacity
       className="w-full px-4 py-3"
@@ -72,7 +77,7 @@ export function GoalCardHeader({
       activeOpacity={0.7}
       accessibilityRole="button"
       accessibilityState={{ expanded: isExpanded }}
-      accessibilityLabel={`${activity?.name ?? "目標"} ${isExpanded ? "折りたたむ" : "展開する"}`}
+      accessibilityLabel={`${activityName} ${isExpanded ? t("cardCollapse") : t("cardExpand")}`}
     >
       <View className="flex-row gap-3 items-start">
         <ActivityIcon
@@ -88,15 +93,20 @@ export function GoalCardHeader({
               className="flex-1 font-semibold text-sm text-gray-900 dark:text-gray-100"
               style={{ minWidth: 80 }}
             >
-              {activity?.name ?? "不明なアクティビティ"}
+              {activityName}
             </Text>
             <View className="flex-row items-center gap-1 shrink-0">
-              <Text className={`text-xs font-medium ${balanceColor}`}>
+              <Text
+                className={`text-xs font-medium ${BALANCE_TEXT_CLASSES[balanceSign]}`}
+              >
                 {localBalance < 0 ? "-" : "+"}
                 {Math.abs(localBalance).toLocaleString()}
                 <Text className="text-xs"> {activity?.quantityUnit ?? ""}</Text>
                 {debtCapped && (
-                  <Text className="text-xs text-orange-500"> (上限)</Text>
+                  <Text className="text-xs text-orange-500">
+                    {" "}
+                    {t("debtCapped")}
+                  </Text>
                 )}
               </Text>
               {isExpanded ? (
@@ -108,26 +118,28 @@ export function GoalCardHeader({
           </View>
           <View className="flex-row items-center gap-1.5 mt-1 flex-wrap">
             <View
-              className={`rounded-full px-2 py-0.5 shrink-0 ${statusBadge.bgClass}`}
+              className={`rounded-full px-2 py-0.5 shrink-0 ${badgeClasses.bg}`}
             >
-              <Text className={`text-xs font-medium ${statusBadge.textClass}`}>
+              <Text className={`text-xs font-medium ${badgeClasses.text}`}>
                 {statusBadge.label}
               </Text>
             </View>
             {isCurrentlyFrozen && (
-              <View className="rounded-full px-2 py-0.5 shrink-0 bg-blue-100">
-                <Text className="text-xs font-medium text-blue-700">
-                  {"\u23F8"} 一時停止中
+              <View className="rounded-full px-2 py-0.5 shrink-0 bg-blue-100 dark:bg-blue-900/30">
+                <Text className="text-xs font-medium text-blue-700 dark:text-blue-400">
+                  {"\u23F8"} {t("frozenBadge")}
                 </Text>
               </View>
             )}
             <Text className="text-xs text-gray-500 dark:text-gray-400 shrink-0">
               {goal.dailyTargetQuantity.toLocaleString()}
-              {activity?.quantityUnit ?? ""}/日
+              {activity?.quantityUnit ?? ""}
+              {t("perDay")}
             </Text>
             <Text className="text-xs text-gray-300 shrink-0">|</Text>
             <Text className="text-xs text-gray-500 dark:text-gray-400 shrink-0">
-              {dayjs(goal.startDate).format("M/D")}〜
+              {dayjs(goal.startDate).format("M/D")}
+              {t("dateRange")}
               {goal.endDate ? dayjs(goal.endDate).format("M/D") : ""}
             </Text>
             <View className="flex-1" />

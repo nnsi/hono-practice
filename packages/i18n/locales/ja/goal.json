@@ -65,6 +65,8 @@
   "perDay": "/日",
   "dateRange": "〜",
   "debtCapped": "(上限)",
+  "cardExpand": "展開する",
+  "cardCollapse": "折りたたむ",
   "cardRecord": "活動を記録",
   "cardDeactivate": "終了する",
   "cardDelete": "削除",
