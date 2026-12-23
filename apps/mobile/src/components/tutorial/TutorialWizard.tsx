@@ -1,4 +1,7 @@
-import { TUTORIAL_STEPS } from "@packages/frontend-shared/hooks";
+import {
+  TUTORIAL_STEPS,
+  useTutorialWizard,
+} from "@packages/frontend-shared/hooks";
 import { useTranslation } from "@packages/i18n";
 import { Modal, Text, TouchableOpacity, View } from "react-native";
 
@@ -6,7 +9,6 @@ import { useThemeContext } from "../../contexts/ThemeContext";
 import { mobileTestIds } from "../../testing/testIds";
 import { CreateActivityDialog } from "../actiko/CreateActivityDialog";
 import { FormButton } from "../common/FormButton";
-import { useTutorialWizard } from "./useTutorialWizard";
 
 type TutorialWizardProps = {
   complete: () => Promise<void>;
@@ -21,14 +23,15 @@ export function TutorialWizard({ complete, skip }: TutorialWizardProps) {
     currentIndex,
     totalSteps,
     showSkip,
-    canGoBack,
-    isCreateActivityVisible,
+    createActivityOpen,
     back,
-    handleSkip,
+    skip: handleSkip,
     handlePrimary,
     onActivityCreated,
     closeCreateActivity,
-  } = useTutorialWizard({ complete, skip });
+  } = useTutorialWizard({ onComplete: complete, onSkip: skip });
+
+  const showBack = currentIndex > 0;
 
   const stepData = t(`steps.${currentStep}`, { returnObjects: true }) as {
     title: string;
@@ -119,7 +122,7 @@ export function TutorialWizard({ complete, skip }: TutorialWizardProps) {
                   <View />
                 )}
                 <View className="flex-row gap-2">
-                  {canGoBack && (
+                  {showBack && (
                     <TouchableOpacity
                       onPress={back}
                       activeOpacity={0.7}
@@ -141,7 +144,7 @@ export function TutorialWizard({ complete, skip }: TutorialWizardProps) {
       </Modal>
 
       <CreateActivityDialog
-        visible={isCreateActivityVisible}
+        visible={createActivityOpen}
         onClose={closeCreateActivity}
         onCreated={onActivityCreated}
       />

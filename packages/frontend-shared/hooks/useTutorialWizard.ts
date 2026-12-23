@@ -1,43 +1,39 @@
 import { useCallback, useState } from "react";
 
-import {
-  TUTORIAL_STEPS,
-  type TutorialStep,
-} from "@packages/frontend-shared/hooks";
+import { TUTORIAL_STEPS, type TutorialStep } from "./createUseTutorial";
 
 type UseTutorialWizardProps = {
-  complete: () => Promise<void>;
-  skip: () => Promise<void>;
+  onComplete: () => Promise<void>;
+  onSkip: () => Promise<void>;
 };
 
-type UseTutorialWizardReturn = {
+export type UseTutorialWizardReturn = {
   currentStep: TutorialStep;
   currentIndex: number;
   totalSteps: number;
   showSkip: boolean;
-  canGoBack: boolean;
-  isCreateActivityVisible: boolean;
+  createActivityOpen: boolean;
   next: () => void;
   back: () => void;
-  handleSkip: () => Promise<void>;
-  handleComplete: () => Promise<void>;
+  complete: () => Promise<void>;
+  skip: () => Promise<void>;
   handlePrimary: () => Promise<void>;
   openCreateActivity: () => void;
-  onActivityCreated: () => void;
   closeCreateActivity: () => void;
+  onActivityCreated: () => void;
 };
 
 export function useTutorialWizard({
-  complete,
-  skip,
+  onComplete,
+  onSkip,
 }: UseTutorialWizardProps): UseTutorialWizardReturn {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isCreateActivityVisible, setIsCreateActivityVisible] = useState(false);
+  const [createActivityOpen, setCreateActivityOpen] = useState(false);
 
-  const currentStep = TUTORIAL_STEPS[currentIndex];
   const totalSteps = TUTORIAL_STEPS.length;
+  const currentStep = TUTORIAL_STEPS[currentIndex];
+  // Show skip on all steps except the final "done" step
   const showSkip = currentIndex < totalSteps - 1;
-  const canGoBack = currentIndex > 0;
 
   const next = useCallback(() => {
     setCurrentIndex((i) => Math.min(i + 1, totalSteps - 1));
@@ -47,51 +43,50 @@ export function useTutorialWizard({
     setCurrentIndex((i) => Math.max(i - 1, 0));
   }, []);
 
-  const handleSkip = useCallback(async () => {
-    await skip();
-  }, [skip]);
+  const complete = useCallback(async () => {
+    await onComplete();
+  }, [onComplete]);
 
-  const handleComplete = useCallback(async () => {
-    await complete();
-  }, [complete]);
+  const skip = useCallback(async () => {
+    await onSkip();
+  }, [onSkip]);
 
   const openCreateActivity = useCallback(() => {
-    setIsCreateActivityVisible(true);
+    setCreateActivityOpen(true);
   }, []);
 
   const closeCreateActivity = useCallback(() => {
-    setIsCreateActivityVisible(false);
+    setCreateActivityOpen(false);
   }, []);
 
   const onActivityCreated = useCallback(() => {
-    setIsCreateActivityVisible(false);
+    setCreateActivityOpen(false);
     next();
   }, [next]);
 
   const handlePrimary = useCallback(async () => {
     if (currentStep === "done") {
-      await handleComplete();
+      await complete();
     } else if (currentStep === "createActivity") {
       openCreateActivity();
     } else {
       next();
     }
-  }, [currentStep, handleComplete, openCreateActivity, next]);
+  }, [currentStep, complete, openCreateActivity, next]);
 
   return {
     currentStep,
     currentIndex,
     totalSteps,
     showSkip,
-    canGoBack,
-    isCreateActivityVisible,
+    createActivityOpen,
     next,
     back,
-    handleSkip,
-    handleComplete,
+    complete,
+    skip,
     handlePrimary,
     openCreateActivity,
-    onActivityCreated,
     closeCreateActivity,
+    onActivityCreated,
   };
 }
