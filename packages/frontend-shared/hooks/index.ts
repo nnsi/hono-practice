@@ -49,6 +49,7 @@ export {
   createUseCreateApiKey,
   createUseDeleteApiKey,
 } from "./useApiKeys";
+export { useContactForm } from "./useContactForm";
 export { createUseCreateGoalDialog } from "./useCreateGoalDialog";
 export { createUseDailyPage } from "./useDailyPage";
 export { createUseEditLogDialog } from "./useEditLogDialog";
@@ -93,3 +94,4 @@ export {
   getTimerStorageKey,
 } from "./useTimer";
 export { createUseTodayScheduledTasks } from "./useTodayScheduledTasks";
+export { useTutorialWizard } from "./useTutorialWizard";
