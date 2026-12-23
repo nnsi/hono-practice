@@ -4,13 +4,10 @@ import type {
   ChartData,
   GoalLine,
 } from "@packages/frontend-shared/types/stats";
+import { buildKindsChartData } from "@packages/frontend-shared/utils/activityStatCard";
 import { DEFAULT_BAR_COLOR } from "@packages/frontend-shared/utils/colorUtils";
-import {
-  formatQuantityWithUnit,
-  roundQuantity,
-} from "@packages/frontend-shared/utils/statsFormatting";
+import { formatQuantityWithUnit } from "@packages/frontend-shared/utils/statsFormatting";
 import { useTranslation } from "@packages/i18n";
-import dayjs from "dayjs";
 import { Text, View } from "react-native";
 
 import { ActivityChart } from "./ActivityChart";
@@ -71,19 +68,7 @@ export function ActivityChartSection({
   return (
     <View className="gap-4">
       {visibleKinds.map((kind) => {
-        const kindData = allDates.map((date) => {
-          const matchingLogs = kind.logs.filter(
-            (l) => dayjs(l.date).format("YYYY-MM-DD") === date,
-          );
-          return {
-            date: `${dayjs(date).date()}${t("dateLabel")}`,
-            values: {
-              [kind.name]: roundQuantity(
-                matchingLogs.reduce((sum, l) => sum + l.quantity, 0),
-              ),
-            },
-          };
-        });
+        const kindData = buildKindsChartData([kind], allDates, t("dateLabel"));
         return (
           <View key={kind.id || kind.name}>
             <Text className="font-semibold text-sm mb-1 px-1 text-gray-900 dark:text-gray-100">

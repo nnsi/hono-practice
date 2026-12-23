@@ -1,4 +1,8 @@
 import { getToday } from "@packages/frontend-shared/utils/dateUtils";
+import {
+  resolveTaskLinks,
+  shouldShowMoveToToday,
+} from "@packages/frontend-shared/utils/taskCard";
 import { useTranslation } from "@packages/i18n";
 import dayjs from "dayjs";
 import {
@@ -37,20 +41,17 @@ export function TaskCard({
 }) {
   const { t } = useTranslation("task");
   const { activityMap, kindMap } = useTaskActivityData();
-  const linkedActivity = task.activityId
-    ? activityMap.get(task.activityId)
-    : undefined;
-  const rawKind = task.activityKindId
-    ? kindMap.get(task.activityKindId)
-    : undefined;
-  const linkedKind =
-    rawKind && !rawKind.deletedAt && rawKind.activityId === task.activityId
-      ? rawKind
-      : undefined;
-
-  const today = getToday();
-  const showMoveToToday =
-    !archived && !task.doneDate && task.startDate !== today && !!onMoveToToday;
+  const { linkedActivity, linkedKind } = resolveTaskLinks(
+    task,
+    activityMap,
+    kindMap,
+  );
+  const showMoveToToday = shouldShowMoveToToday({
+    task,
+    archived,
+    canMove: !!onMoveToToday,
+    today: getToday(),
+  });
   const isScheduled = task.scheduleId != null;
   return (
     <div
