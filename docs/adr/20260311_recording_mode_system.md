@@ -63,7 +63,7 @@ apps/mobile-v2/src/components/recording-modes/
 
 ### 設計原則
 
-- **ヘッドレスフック**: 各モードのロジック（状態管理、バリデーション、submit）を `createUseXxxMode(deps)` として共有。ファクトリ DI で `useState` 等を注入（Metro + pnpm 環境の CJS 初期化問題を回避、`createUseSyncEngine` と同じ理由）。
+- **ヘッドレスフック**: 各モードのロジック（状態管理、バリデーション、submit）を `createUseXxxMode(deps)` として共有。ファクトリ DI で `useState` 等を注入（Metro + pnpm 環境の CJS 初期化問題を回避、`createUseSyncEngine` と同じ理由）。**React の注入は置き換え済み**: 現在は `react` から直接 import し、タイマー以外の 5 モードは `useXxxMode` という普通のフックで共有する（[共有フックで React を直接 import する](20261224_shared_hooks_direct_react_import.md)）。
 - **薄いレンダラー**: プラットフォーム側は ViewModel を受け取って描画するだけ。ロジックは一切持たない。
 - **レジストリ**: `Record<RecordingMode, React.FC>` で全モードを静的に登録。TypeScript がモード追加漏れをコンパイル時に検出。
 

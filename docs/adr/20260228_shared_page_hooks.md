@@ -37,7 +37,8 @@ frontend-v2（Web）とmobile-v2（React Native）でページレベルのhooks�
 
 **DI方針:**
 - React hooks（useState, useMemo等）は`deps.react`で注入（Metro+pnpm環境のCJS初期化問題を回避。`createUseSyncEngine`と同じ理由）
-- リポジトリ・syncEngine・サブhooksはdepsで注入
+  - **この項目は置き換え済み**: 現在は`react`から直接importする。`deps.react`と`ReactHooks`型は無い。理由とMobileでの確認は [共有フックで React を直接 import する](20261224_shared_hooks_direct_react_import.md)
+- リポジトリ・syncEngine・サブhooksはdepsで注入（現在も有効）
 - `@packages/domain`の型・関数は共通hookから直接import可能
 
 **FormEvent対応:**
