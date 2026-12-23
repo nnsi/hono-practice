@@ -57,7 +57,7 @@ export function ActivityStatCard({
             <Text className="text-sm font-normal text-gray-500 dark:text-gray-400">
               {"  "}
               {t("kindTotalLabel")}{" "}
-              {formatQuantityWithUnit(stat.total, stat.quantityUnit)}
+              {formatQuantityWithUnit(stat.total, stat.quantityUnit, t)}
             </Text>
           )}
         </Text>
@@ -87,7 +87,7 @@ export function ActivityStatCard({
                   className="text-xs font-bold"
                   style={{ color: kindColors[kind.name] }}
                 >
-                  {formatQuantityWithUnit(kind.total, stat.quantityUnit)}
+                  {formatQuantityWithUnit(kind.total, stat.quantityUnit, t)}
                 </Text>
               </View>
             ))}

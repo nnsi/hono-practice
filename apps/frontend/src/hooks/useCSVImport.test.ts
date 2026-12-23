@@ -272,15 +272,15 @@ describe("validateDate", () => {
   });
 
   it("空文字 → 必須エラー", () => {
-    expect(validateDate("")).toBe("日付は必須です");
+    expect(validateDate("")).toBe("dateRequired");
   });
 
   it("不正な日付形式 → フォーマットエラー", () => {
-    expect(validateDate("abc")).toBe("日付の形式が不正です");
+    expect(validateDate("abc")).toBe("dateInvalid");
   });
 
   it("未来の日付 → 未来日付エラー", () => {
-    expect(validateDate("2099-01-01")).toBe("未来の日付は指定できません");
+    expect(validateDate("2099-01-01")).toBe("dateInFuture");
   });
 
   it("今日の日付 → エラーなし", () => {
@@ -307,27 +307,30 @@ describe("validateQuantity", () => {
   });
 
   it("空文字 → 必須エラー", () => {
-    expect(validateQuantity("")).toEqual({ value: 0, error: "数量は必須です" });
+    expect(validateQuantity("")).toEqual({
+      value: 0,
+      error: "quantityRequired",
+    });
   });
 
   it("非数値文字列 → NaNエラー", () => {
     expect(validateQuantity("abc")).toEqual({
       value: 0,
-      error: "数量は数値で入力してください",
+      error: "quantityNotNumber",
     });
   });
 
   it("負の数 → 負数エラー", () => {
     expect(validateQuantity("-1")).toEqual({
       value: 0,
-      error: "数量は0以上で入力してください",
+      error: "quantityNegative",
     });
   });
 
   it("上限超え → 上限エラー", () => {
     expect(validateQuantity("1000000")).toEqual({
       value: 0,
-      error: "数量が大きすぎます",
+      error: "quantityTooLarge",
     });
   });
 

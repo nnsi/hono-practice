@@ -11,5 +11,6 @@
   "debtAvoided": "部分達成: {{amount}}回分の負債を回避",
   "debtCapSavedPraise": "(上限により{{amount}}回分免除 🛡️)",
   "debtCapSaved": "(上限により{{amount}}回分免除)",
-  "savingsBonus": "貯金 +{{amount}}！余裕がある証拠 🏦"
+  "savingsBonus": "貯金 +{{amount}}！余裕がある証拠 🏦",
+  "goalLabelFallback": "目標{{target}}/日"
 }

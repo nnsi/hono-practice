@@ -3,8 +3,13 @@ import { buildDayTargets } from "@packages/domain/goal/dayTargets";
 import { getToday } from "../utils/dateUtils";
 import type { ActivityBase, CreateGoalPayload, ReactHooks } from "./types";
 
+// biome-ignore lint: i18next TFunction has complex overloads
+type TFunc = (...args: any[]) => string;
+
 type UseCreateGoalDialogDeps = {
   react: Pick<ReactHooks, "useState" | "useMemo">;
+  // biome-ignore lint: i18next useTranslation has complex overloads
+  useTranslation: (...args: any[]) => { t: TFunc };
 };
 
 export function createUseCreateGoalDialog<TActivity extends ActivityBase>(
@@ -12,12 +17,14 @@ export function createUseCreateGoalDialog<TActivity extends ActivityBase>(
 ) {
   const {
     react: { useState, useMemo },
+    useTranslation,
   } = deps;
 
   return function useCreateGoalDialog(
     activities: TActivity[],
     onCreate: (payload: CreateGoalPayload) => Promise<void>,
   ) {
+    const { t } = useTranslation("goal");
     const [activityId, setActivityId] = useState("");
     const [target, setTarget] = useState("1");
     const [startDate, setStartDate] = useState(getToday());
@@ -52,27 +59,27 @@ export function createUseCreateGoalDialog<TActivity extends ActivityBase>(
       setErrorMsg("");
 
       if (!activityId) {
-        setErrorMsg("アクティビティを選択してください");
+        setErrorMsg(t("errorActivityRequired"));
         return;
       }
       const parsedTarget = Number(target);
       if (!Number.isFinite(parsedTarget) || parsedTarget <= 0) {
-        setErrorMsg("日次目標は0より大きい数値を入力してください");
+        setErrorMsg(t("errorInvalidTarget"));
         return;
       }
       if (!startDate) {
-        setErrorMsg("開始日を入力してください");
+        setErrorMsg(t("errorStartDateRequired"));
         return;
       }
       if (endDate && endDate < startDate) {
-        setErrorMsg("終了日は開始日より後の日付にしてください");
+        setErrorMsg(t("errorInvalidEndDate"));
         return;
       }
 
       const parsedDebtCap = debtCapEnabled ? Number(debtCapValue) : null;
       if (debtCapEnabled) {
         if (!Number.isFinite(parsedDebtCap) || (parsedDebtCap as number) <= 0) {
-          setErrorMsg("負債上限は0より大きい数値を入力してください");
+          setErrorMsg(t("errorInvalidDebtCap"));
           return;
         }
       }
@@ -91,7 +98,7 @@ export function createUseCreateGoalDialog<TActivity extends ActivityBase>(
         });
         resetForm();
       } catch {
-        setErrorMsg("作成に失敗しました");
+        setErrorMsg(t("errorCreateFailed"));
       } finally {
         setSubmitting(false);
       }

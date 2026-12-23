@@ -1,12 +1,22 @@
+import { i18next, initI18n } from "@packages/i18n";
 import dayjs from "dayjs";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 
-import { generateGoalLines } from "./goalLineGeneration";
+import { generateGoalLines as generateWithT } from "./goalLineGeneration";
+
+const generateGoalLines = (
+  params: Omit<Parameters<typeof generateWithT>[0], "t">,
+) => generateWithT({ ...params, t: i18next.t });
+
+beforeAll(async () => {
+  await initI18n({ lng: "ja" });
+});
+afterEach(async () => {
+  await i18next.changeLanguage("ja");
+});
 
 const makeGoal = (
-  overrides: Partial<
-    Parameters<typeof generateGoalLines>[0]["goals"][number]
-  > = {},
+  overrides: Partial<Parameters<typeof generateWithT>[0]["goals"][number]> = {},
 ) => ({
   id: "goal-1",
   activityId: "act-1",
@@ -140,5 +150,34 @@ describe("generateGoalLines", () => {
     expect(result).toHaveLength(2);
     expect(result[0].label).toBe("目標1: 3回");
     expect(result[1].label).toBe("目標2: 5回");
+  });
+});
+
+describe("generateGoalLines の英語表示", () => {
+  it("ラベルに日本語が残らない", async () => {
+    await i18next.changeLanguage("en");
+    const single = generateGoalLines({
+      activityId: "act-1",
+      goals: [makeGoal({ dailyTargetQuantity: 5 })],
+      month: "2024-06",
+      quantityUnit: "km",
+      dayjs,
+    });
+    expect(single[0].label).toBe("Goal: 5km");
+
+    const multiple = generateGoalLines({
+      activityId: "act-1",
+      goals: [
+        makeGoal({ id: "g1", dailyTargetQuantity: 3 }),
+        makeGoal({ id: "g2", dailyTargetQuantity: 5 }),
+      ],
+      month: "2024-06",
+      quantityUnit: "km",
+      dayjs,
+    });
+    expect(multiple.map((line) => line.label)).toEqual([
+      "Goal 1: 3km",
+      "Goal 2: 5km",
+    ]);
   });
 });

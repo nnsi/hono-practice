@@ -16,5 +16,10 @@
   "tableDateHeader": "Date",
   "tableDailyTotalHeader": "Daily total",
   "tableWeeklyTotalHeader": "Weekly total",
-  "defaultKind": "Unspecified"
+  "defaultKind": "Unspecified",
+  "goalLineLabel": "Goal: {{value}}{{unit}}",
+  "goalLineLabelNumbered": "Goal {{index}}: {{value}}{{unit}}",
+  "durationHours": "{{hours}}h",
+  "durationMinutes": "{{minutes}}m",
+  "durationHoursMinutes": "{{hours}}h {{minutes}}m"
 }

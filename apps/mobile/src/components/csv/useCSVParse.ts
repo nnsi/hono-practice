@@ -16,10 +16,10 @@ export function validateRow(row: ParsedRow): string[] {
   const dateError = validateDate(
     row.date.includes("T") ? row.date.split("T")[0] : row.date,
   );
-  if (dateError) errors.push(dateError);
+  if (dateError) errors.push(i18next.t(`csv:rowError.${dateError}`));
   if (row.quantity) {
     const { error } = validateQuantity(row.quantity);
-    if (error) errors.push(error);
+    if (error) errors.push(i18next.t(`csv:rowError.${error}`));
   }
   return errors;
 }

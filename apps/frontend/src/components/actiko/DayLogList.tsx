@@ -87,6 +87,7 @@ export function DayLogList({
                 ? formatQuantityWithUnit(
                     log.quantity,
                     activity?.quantityUnit ?? "",
+                    t,
                   )
                 : "-"}
             </span>

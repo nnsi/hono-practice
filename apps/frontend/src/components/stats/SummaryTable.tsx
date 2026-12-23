@@ -86,7 +86,7 @@ export function SummaryTable({
                     </td>
                     <td className="px-3 py-1.5 whitespace-nowrap text-right font-medium">
                       {day.total > 0
-                        ? formatQuantityWithUnit(day.total, quantityUnit)
+                        ? formatQuantityWithUnit(day.total, quantityUnit, t)
                         : "-"}
                     </td>
                     {kinds.length > 1 &&
@@ -107,6 +107,7 @@ export function SummaryTable({
                         {formatQuantityWithUnit(
                           roundQuantity(week.weekTotal),
                           quantityUnit,
+                          t,
                         )}
                       </td>
                     )}

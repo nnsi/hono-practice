@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 
 import { createUseStatsPage } from "@packages/frontend-shared/hooks/useStatsPage";
+import { useTranslation } from "@packages/i18n";
 import dayjs from "dayjs";
 
 import { useLiveQuery } from "../../db/useLiveQuery";
@@ -30,6 +31,7 @@ const _useStatsPage = createUseStatsPage({
   useGoals() {
     return useLiveQuery("goals", () => goalRepository.getAllGoals());
   },
+  useTranslation,
   dayjs,
 });
 

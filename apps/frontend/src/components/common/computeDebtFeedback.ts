@@ -3,6 +3,7 @@ import {
   type DebtFeedbackDataSource,
   computeDebtFeedbackForActivity,
 } from "@packages/frontend-shared/hooks/computeDebtFeedback";
+import { i18next } from "@packages/i18n";
 
 import { db } from "../../db/schema";
 
@@ -44,5 +45,6 @@ export async function computeDebtFeedbackForAllGoals(
     quantityRecorded,
     date,
     dexieDataSource,
+    i18next.t,
   );
 }

@@ -44,6 +44,9 @@ type GoalBase = {
 // biome-ignore lint/suspicious/noExplicitAny: dayjs type compatibility across packages
 type DayjsFn = (...args: any[]) => any;
 
+// biome-ignore lint: i18next TFunction has complex overloads
+type TFunc = (...args: any[]) => string;
+
 export type UseStatsPageDeps<
   TActivity extends ActivityBase,
   TKind extends KindBase,
@@ -55,6 +58,8 @@ export type UseStatsPageDeps<
   useAllKinds: () => TKind[] | undefined;
   useMonthLogs: (startDate: string, endDate: string) => TLog[] | undefined;
   useGoals: () => TGoal[] | undefined;
+  // biome-ignore lint: i18next useTranslation has complex overloads
+  useTranslation: (...args: any[]) => { t: TFunc };
   dayjs: DayjsFn;
 };
 
@@ -70,10 +75,12 @@ export function createUseStatsPage<
     useAllKinds,
     useMonthLogs,
     useGoals,
+    useTranslation,
     dayjs,
   } = deps;
 
   return function useStatsPage() {
+    const { t } = useTranslation("stats");
     const [month, setMonth] = useState(() => getToday().slice(0, 7));
 
     const goToPrevMonth = useCallback(() => {
@@ -96,8 +103,13 @@ export function createUseStatsPage<
 
     const stats: ActivityStat[] | null = useMemo(() => {
       if (!activities || !allKinds || !monthLogs) return null;
-      return computeActivityStats(activities, allKinds, monthLogs);
-    }, [activities, allKinds, monthLogs]);
+      return computeActivityStats(
+        activities,
+        allKinds,
+        monthLogs,
+        t("defaultKind"),
+      );
+    }, [activities, allKinds, monthLogs, t]);
 
     const getGoalLinesForActivity = useCallback(
       (activityId: string): GoalLine[] => {
@@ -110,9 +122,10 @@ export function createUseStatsPage<
           month,
           quantityUnit: unit,
           dayjs,
+          t,
         });
       },
-      [goals, month, activities],
+      [goals, month, activities, t],
     );
 
     const allDates = useMemo(() => {

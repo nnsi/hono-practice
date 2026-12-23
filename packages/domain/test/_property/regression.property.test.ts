@@ -203,7 +203,7 @@ describe("7/17 validateDate boundary determinism (BUG-1)", () => {
     "明日以降（1〜10年後）の日付は常に拒否される",
     (daysAhead) => {
       const date = dayjs().add(daysAhead, "day").format("YYYY-MM-DD");
-      expect(validateDate(date)).toBe("未来の日付は指定できません");
+      expect(validateDate(date)).toBe("dateInFuture");
     },
   );
 
@@ -211,6 +211,6 @@ describe("7/17 validateDate boundary determinism (BUG-1)", () => {
     const today = dayjs().format("YYYY-MM-DD");
     const tomorrow = dayjs().add(1, "day").format("YYYY-MM-DD");
     expect(validateDate(today)).toBeNull();
-    expect(validateDate(tomorrow)).toBe("未来の日付は指定できません");
+    expect(validateDate(tomorrow)).toBe("dateInFuture");
   });
 });

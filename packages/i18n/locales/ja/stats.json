@@ -16,5 +16,10 @@
   "tableDateHeader": "日付",
   "tableDailyTotalHeader": "日合計",
   "tableWeeklyTotalHeader": "週合計",
-  "defaultKind": "未指定"
+  "defaultKind": "未指定",
+  "goalLineLabel": "目標: {{value}}{{unit}}",
+  "goalLineLabelNumbered": "目標{{index}}: {{value}}{{unit}}",
+  "durationHours": "{{hours}}時間",
+  "durationMinutes": "{{minutes}}分",
+  "durationHoursMinutes": "{{hours}}時間{{minutes}}分"
 }

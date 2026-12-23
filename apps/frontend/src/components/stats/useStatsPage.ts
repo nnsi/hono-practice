@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 
 import { createUseStatsPage } from "@packages/frontend-shared/hooks/useStatsPage";
+import { useTranslation } from "@packages/i18n";
 import dayjs from "dayjs";
 import { useLiveQuery } from "dexie-react-hooks";
 
@@ -28,6 +29,7 @@ const _useStatsPage = createUseStatsPage({
   useGoals() {
     return useLiveQuery(() => db.goals.filter((g) => !g.deletedAt).toArray());
   },
+  useTranslation,
   dayjs,
 });
 

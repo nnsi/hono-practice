@@ -11,5 +11,6 @@
   "debtAvoided": "Partial: avoided {{amount}} unit(s) of debt",
   "debtCapSavedPraise": "(Cap saved {{amount}} unit(s) 🛡️)",
   "debtCapSaved": "(Cap saved {{amount}} unit(s))",
-  "savingsBonus": "Savings +{{amount}}! You're ahead 🏦"
+  "savingsBonus": "Savings +{{amount}}! You're ahead 🏦",
+  "goalLabelFallback": "Goal {{target}}/day"
 }

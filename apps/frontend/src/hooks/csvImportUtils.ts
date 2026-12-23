@@ -183,7 +183,10 @@ function validateRowWithMapping(
 
   const dateError = validateDate(date);
   if (dateError) {
-    errors.push({ field: "date", message: dateError });
+    errors.push({
+      field: "date",
+      message: i18next.t(`csv:rowError.${dateError}`),
+    });
   }
 
   if (!isFixedActivity && !activityName) {
@@ -196,7 +199,10 @@ function validateRowWithMapping(
   const { value: quantity, error: quantityError } =
     validateQuantity(quantityStr);
   if (quantityError) {
-    errors.push({ field: "quantity", message: quantityError });
+    errors.push({
+      field: "quantity",
+      message: i18next.t(`csv:rowError.${quantityError}`),
+    });
   }
 
   let isNew = false;

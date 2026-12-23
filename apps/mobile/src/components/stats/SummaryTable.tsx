@@ -108,7 +108,7 @@ export function SummaryTable({
                   <View className="px-3 py-1.5 items-end" style={{ width: 64 }}>
                     <Text className="text-sm font-medium text-gray-900 dark:text-gray-100">
                       {day.total > 0
-                        ? formatQuantityWithUnit(day.total, quantityUnit)
+                        ? formatQuantityWithUnit(day.total, quantityUnit, t)
                         : "-"}
                     </Text>
                   </View>
@@ -127,6 +127,7 @@ export function SummaryTable({
                             ? formatQuantityWithUnit(
                                 day.breakdown[kind.name],
                                 quantityUnit,
+                                t,
                               )
                             : "-"}
                         </Text>
@@ -141,6 +142,7 @@ export function SummaryTable({
                         {formatQuantityWithUnit(
                           roundQuantity(week.weekTotal),
                           quantityUnit,
+                          t,
                         )}
                       </Text>
                     </View>

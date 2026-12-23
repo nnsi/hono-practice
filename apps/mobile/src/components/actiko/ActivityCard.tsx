@@ -5,6 +5,7 @@ import {
   formatActivityDaySummary,
 } from "@packages/frontend-shared/hooks/activityDaySummary";
 import { formatQuantityWithUnit } from "@packages/frontend-shared/utils/statsFormatting";
+import { useTranslation } from "@packages/i18n";
 import { Pencil } from "lucide-react-native";
 import { Text, TouchableOpacity, View } from "react-native";
 
@@ -53,9 +54,10 @@ export function ActivityCard({
   onEdit,
 }: ActivityCardProps) {
   const { colors } = useThemeContext();
+  const { t } = useTranslation("stats");
   // 記録済みならその日の合計、数量の無い記録だけなら件数。未記録なら null
   const doneLabel = formatActivityDaySummary(summary, (total) =>
-    formatQuantityWithUnit(total, activity.quantityUnit),
+    formatQuantityWithUnit(total, activity.quantityUnit, t),
   );
   const isDone = doneLabel !== null;
 
