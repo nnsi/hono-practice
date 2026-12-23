@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import {
   convertSecondsToUnit,
   formatElapsedTime,
@@ -6,14 +8,12 @@ import {
 } from "@packages/domain/time/timeUtils";
 
 import type {
-  ReactHooks,
   RecordingModeProps,
   TimerReturn,
   UseRecordingModeHook,
 } from "../types";
 
 type UseTimerModeDeps = {
-  react: Pick<ReactHooks, "useState">;
   useTimer: (activityId: string) => TimerReturn;
 };
 
@@ -51,14 +51,10 @@ export function createUseTimerMode(
 ): UseRecordingModeHook<"timer"> {
   return function useTimerMode(props: RecordingModeProps): TimerModeViewModel {
     const timer = deps.useTimer(props.activity.id);
-    const [activeTab, setActiveTab] = deps.react.useState<"manual" | "timer">(
-      "timer",
-    );
-    const [selectedKindId, setSelectedKindId] = deps.react.useState<
-      string | null
-    >(null);
-    const [quantity, setQuantity] = deps.react.useState("1");
-    const [memo, setMemo] = deps.react.useState("");
+    const [activeTab, setActiveTab] = useState<"manual" | "timer">("timer");
+    const [selectedKindId, setSelectedKindId] = useState<string | null>(null);
+    const [quantity, setQuantity] = useState("1");
+    const [memo, setMemo] = useState("");
     const timeUnitType = getTimeUnitType(props.activity.quantityUnit);
 
     // タイマー稼働中は強制的にタイマータブ

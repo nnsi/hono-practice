@@ -1,14 +1,10 @@
 // @vitest-environment jsdom
 
-import { useState } from "react";
-
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { RecordingModeProps } from "../types";
-import { createUseNumpadMode } from "./createUseNumpadMode";
-
-const useNumpadMode = createUseNumpadMode({ react: { useState } });
+import { useNumpadMode } from "./useNumpadMode";
 
 function makeProps(
   overrides: Partial<RecordingModeProps> = {},
@@ -31,7 +27,7 @@ function makeProps(
   };
 }
 
-describe("createUseNumpadMode", () => {
+describe("useNumpadMode", () => {
   it("initializes with empty display", () => {
     const { result } = renderHook(() => useNumpadMode(makeProps()));
     expect(result.current.display).toBe("");

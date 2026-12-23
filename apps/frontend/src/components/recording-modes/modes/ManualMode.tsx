@@ -1,3 +1,4 @@
+import { useManualMode } from "@packages/frontend-shared/recording-modes/modes/useManualMode";
 import type { RecordingModeProps } from "@packages/frontend-shared/recording-modes/types";
 import { useTranslation } from "@packages/i18n";
 
@@ -5,7 +6,6 @@ import { FormButton } from "../../common/FormButton";
 import { FormInput } from "../../common/FormInput";
 import { KindSelector } from "../parts/KindSelector";
 import { MemoInput } from "../parts/MemoInput";
-import { useManualMode } from "./useManualMode";
 
 export function ManualMode(props: RecordingModeProps) {
   const { t } = useTranslation("recording");

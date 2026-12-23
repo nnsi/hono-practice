@@ -1,14 +1,10 @@
 // @vitest-environment jsdom
 
-import { useState } from "react";
-
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { RecordingModeProps } from "../types";
-import { createUseCounterMode } from "./createUseCounterMode";
-
-const useCounterMode = createUseCounterMode({ react: { useState } });
+import { useCounterMode } from "./useCounterMode";
 
 function makeProps(
   overrides: Partial<RecordingModeProps> = {},
@@ -31,7 +27,7 @@ function makeProps(
   };
 }
 
-describe("createUseCounterMode", () => {
+describe("useCounterMode", () => {
   it("parses steps from activity config", () => {
     const { result } = renderHook(() => useCounterMode(makeProps()));
     expect(result.current.steps).toEqual([1, 5, 10]);

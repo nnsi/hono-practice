@@ -1,14 +1,10 @@
 // @vitest-environment jsdom
 
-import { useState } from "react";
-
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { RecordingModeProps } from "../types";
-import { createUseCheckMode } from "./createUseCheckMode";
-
-const useCheckMode = createUseCheckMode({ react: { useState } });
+import { useCheckMode } from "./useCheckMode";
 
 function makeProps(
   overrides: Partial<RecordingModeProps> = {},
@@ -32,7 +28,7 @@ function makeProps(
   };
 }
 
-describe("createUseCheckMode (no kinds)", () => {
+describe("useCheckMode (no kinds)", () => {
   it("isCheckedToday is false when no todayLogs", () => {
     const { result } = renderHook(() =>
       useCheckMode(makeProps({ todayLogs: [] })),
@@ -93,7 +89,7 @@ describe("createUseCheckMode (no kinds)", () => {
   });
 });
 
-describe("createUseCheckMode (with kinds)", () => {
+describe("useCheckMode (with kinds)", () => {
   const kinds = [
     { id: "k1", name: "廊下", color: null },
     { id: "k2", name: "階段", color: null },
