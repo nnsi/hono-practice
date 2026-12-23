@@ -12,7 +12,7 @@ export function CheckMode(props: RecordingModeProps) {
 
   const buttonColor =
     !vm.hasKinds && vm.isCheckedToday
-      ? "bg-green-50 dark:bg-green-900/200"
+      ? "bg-green-600"
       : vm.canCheck
         ? "bg-white dark:bg-gray-800 border-2 border-blue-500"
         : "bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600";
@@ -48,7 +48,7 @@ export function CheckMode(props: RecordingModeProps) {
                 kind.isCheckedToday
                   ? "bg-gray-100 dark:bg-gray-800"
                   : vm.selectedKindId === kind.id
-                    ? "bg-blue-50 dark:bg-blue-900/200"
+                    ? "bg-blue-600"
                     : "bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600"
               }`}
               accessibilityRole="button"

@@ -170,6 +170,9 @@ jobs:
       - name: Backend guard
         run: pnpm run guard:backend
 
+      - name: Color opacity guard
+        run: pnpm run guard:color-opacity
+
       - name: Lint
         run: pnpm run lint
 

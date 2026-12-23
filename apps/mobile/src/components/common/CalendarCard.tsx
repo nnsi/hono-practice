@@ -107,7 +107,7 @@ export function CalendarCard({
                 <Text
                   className={`text-xs ${
                     isSelected
-                      ? "text-white dark:text-gray-900 dark:text-gray-100 font-bold"
+                      ? "text-white dark:text-gray-900 font-bold"
                       : isToday
                         ? "text-amber-700 dark:text-amber-400 font-bold"
                         : cell.currentMonth

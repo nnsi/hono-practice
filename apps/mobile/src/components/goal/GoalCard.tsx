@@ -120,7 +120,7 @@ export function GoalCard({
       <View className="px-4 pb-2">
         <View className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
           <View
-            className="h-full rounded-full bg-blue-50 dark:bg-blue-900/200"
+            className="h-full rounded-full bg-blue-500"
             style={{ width: `${progressPercent}%` }}
           />
         </View>
