@@ -1,22 +1,15 @@
 import { useMemo } from "react";
 
-import { getInactiveDates } from "@packages/domain/goal/goalStats";
-import {
-  type GoalForCard,
-  createUseGoalCard,
-} from "@packages/frontend-shared/hooks/useGoalCard";
-import {
-  getEndOfMonth,
-  getStartOfMonth,
-} from "@packages/frontend-shared/utils/dateUtils";
+import { createUseGoalCard } from "@packages/frontend-shared/hooks/useGoalCard";
+import { createUseInactiveDates } from "@packages/frontend-shared/hooks/useInactiveDates";
 import { useTranslation } from "@packages/i18n";
 import dayjs from "dayjs";
 import { useLiveQuery } from "dexie-react-hooks";
 
 import { db } from "../../db/schema";
 
-function useInactiveDates(goal: GoalForCard, today: string) {
-  const showInactiveDatesEnabled = useMemo(() => {
+function useShowInactiveDatesEnabled() {
+  return useMemo(() => {
     try {
       const raw = localStorage.getItem("actiko-v2-settings");
       if (!raw) return false;
@@ -26,47 +19,28 @@ function useInactiveDates(goal: GoalForCard, today: string) {
       return false;
     }
   }, []);
+}
 
-  const monthStart = useMemo(() => getStartOfMonth(), []);
-  const monthEnd = useMemo(() => getEndOfMonth(), []);
-  const effectiveStart = useMemo(
-    () => (goal.startDate > monthStart ? goal.startDate : monthStart),
-    [goal.startDate, monthStart],
-  );
-  const effectiveEnd = useMemo(() => {
-    const end =
-      goal.endDate && goal.endDate < monthEnd ? goal.endDate : monthEnd;
-    return end > today ? today : end;
-  }, [goal.endDate, monthEnd, today]);
-
-  const monthLogs = useLiveQuery(() => {
-    if (!showInactiveDatesEnabled) return [];
+function useLogsInRange(
+  activityId: string,
+  startDate: string,
+  endDate: string,
+  enabled: boolean,
+) {
+  return useLiveQuery(() => {
+    if (!enabled) return [];
     return db.activityLogs
       .where("date")
-      .between(effectiveStart, effectiveEnd, true, true)
-      .filter((log) => log.activityId === goal.activityId && !log.deletedAt)
+      .between(startDate, endDate, true, true)
+      .filter((log) => log.activityId === activityId && !log.deletedAt)
       .toArray();
-  }, [goal.activityId, effectiveStart, effectiveEnd, showInactiveDatesEnabled]);
-
-  const inactiveDates = useMemo(() => {
-    if (!showInactiveDatesEnabled || !monthLogs) return [];
-    const monthGoal = {
-      ...goal,
-      startDate: effectiveStart,
-      endDate: effectiveEnd,
-    };
-    return getInactiveDates(monthGoal, monthLogs, today);
-  }, [
-    showInactiveDatesEnabled,
-    monthLogs,
-    effectiveStart,
-    effectiveEnd,
-    goal,
-    today,
-  ]);
-
-  return { showInactiveDatesEnabled, inactiveDates };
+  }, [activityId, startDate, endDate, enabled]);
 }
+
+const useInactiveDates = createUseInactiveDates({
+  useShowInactiveDatesEnabled,
+  useLogsInRange,
+});
 
 function useTodayLogCount(activityId: string, today: string) {
   return useLiveQuery(
