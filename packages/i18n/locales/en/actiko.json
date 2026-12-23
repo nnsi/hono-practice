@@ -39,5 +39,22 @@
   "removeImage": "Remove image",
   "activitiesEmpty": "No activities",
   "tapToAdd": "Tap to add one",
-  "testImageTitle": "Generate test image"
+  "testImageTitle": "Generate test image",
+  "testImage": "Test",
+  "imagePickError": "Failed to select image",
+  "nameRequired": "Please enter a name",
+  "createError": "Failed to create activity",
+  "updateError": "Failed to update",
+  "deleteError": "Failed to delete",
+  "emojiPicker.recentlyUsed": "Recently used",
+  "emojiPicker.smileysEmotion": "Smileys & Emotion",
+  "emojiPicker.peopleBody": "People & Body",
+  "emojiPicker.animalsNature": "Animals & Nature",
+  "emojiPicker.foodDrink": "Food & Drink",
+  "emojiPicker.travelPlaces": "Travel & Places",
+  "emojiPicker.activities": "Activities",
+  "emojiPicker.objects": "Objects",
+  "emojiPicker.symbols": "Symbols",
+  "emojiPicker.flags": "Flags",
+  "emojiPicker.search": "Search"
 }

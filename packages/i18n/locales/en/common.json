@@ -45,5 +45,20 @@
   "calendar.fri": "Fri",
   "calendar.sat": "Sat",
   "calendar.goToToday": "Go to today",
-  "menu": "Menu"
+  "menu": "Menu",
+  "auth.appleLogin": "Login with Apple",
+  "auth.appleRegister": "Register with Apple",
+  "common.back": "Back",
+  "common.notSet": "Not set",
+  "update.available": "Update available",
+  "update.tapToRestart": "Tap to restart",
+  "update.accessibilityLabel": "Update available. Tap to restart",
+  "errorBoundary.title": "Something went wrong",
+  "errorBoundary.unexpected": "An unexpected error occurred.",
+  "errorBoundary.reloadPageHint": "If retrying does not help, please reload the page.",
+  "errorBoundary.restartAppHint": "If retrying does not help, please restart the app.",
+  "errorBoundary.repeated": "The error keeps occurring.",
+  "errorBoundary.retry": "Retry",
+  "errorBoundary.recoverLocalData": "Recover local data",
+  "errorBoundary.recoverRequiresNetwork": "Internet connection required"
 }

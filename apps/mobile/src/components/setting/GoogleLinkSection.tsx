@@ -14,6 +14,7 @@ import { Divider, Section, type ShadowStyle } from "./SettingsParts";
 const API_URL = getApiUrl();
 
 function useGoogleAccount() {
+  const { t } = useTranslation("settings");
   const [isGoogleLinked, setIsGoogleLinked] = useState(false);
   const [googleEmail, setGoogleEmail] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -81,11 +82,11 @@ function useGoogleAccount() {
     try {
       await apiGoogleLink(credential);
       await fetchUserInfo();
-      setMessage({ type: "success", text: "Googleアカウントを連携しました" });
+      setMessage({ type: "success", text: t("googleLinkSuccess") });
     } catch (e) {
       setMessage({
         type: "error",
-        text: e instanceof Error ? e.message : "連携に失敗しました",
+        text: e instanceof Error ? e.message : t("linkError"),
       });
     } finally {
       setIsLinking(false);
@@ -108,11 +109,11 @@ export function GoogleLinkSection({ shadow }: { shadow: ShadowStyle }) {
   const google = useGoogleAccount();
 
   return (
-    <Section icon={Link} label="Google連携" shadow={shadow}>
+    <Section icon={Link} label={t("googleLinkSection")} shadow={shadow}>
       {google.isLoading ? (
         <View className="px-4 py-3">
           <Text className="text-sm text-gray-500 dark:text-gray-400">
-            読み込み中...
+            {t("loading")}
           </Text>
         </View>
       ) : (
@@ -143,8 +144,8 @@ export function GoogleLinkSection({ shadow }: { shadow: ShadowStyle }) {
             accessibilityRole="button"
             accessibilityLabel={
               google.isGoogleLinked
-                ? "Googleアカウントを変更"
-                : "Googleアカウントを連携"
+                ? t("googleChangeButton")
+                : t("googleLinkButton")
             }
           >
             <GoogleMark />
@@ -155,8 +156,8 @@ export function GoogleLinkSection({ shadow }: { shadow: ShadowStyle }) {
               {google.isLinking
                 ? t("linking")
                 : google.isGoogleLinked
-                  ? "Googleアカウントを変更"
-                  : "Googleアカウントを連携"}
+                  ? t("googleChangeButton")
+                  : t("googleLinkButton")}
             </Text>
           </TouchableOpacity>
         </View>

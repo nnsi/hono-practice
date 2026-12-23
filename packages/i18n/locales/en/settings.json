@@ -95,5 +95,20 @@
   "logoutFailedRetry": "Logout failed. Please check your network and try again.",
   "dangerousOperations": "Dangerous Operations",
   "contact": "Contact Us",
-  "deleteAccountComplete": "Your account has been deactivated. Store subscriptions are not automatically cancelled."
+  "deleteAccountComplete": "Your account has been deactivated. Store subscriptions are not automatically cancelled.",
+  "googleLinkSection": "Google Account",
+  "googleLinkButton": "Link Google account",
+  "googleChangeButton": "Change Google account",
+  "googleLinkSuccess": "Google account linked",
+  "googleLinkComplete": "Google account linked successfully",
+  "googleLinkError": "Failed to link Google account",
+  "googleLinkConflict": "This Google account is already linked to another user",
+  "appleLinkSection": "Apple Account",
+  "appleLinkSuccess": "Apple account linked",
+  "appleLinkComplete": "Apple account linked successfully",
+  "appleLinkError": "Failed to link Apple account",
+  "appleLinkConflict": "This Apple account is already linked to another user",
+  "linkError": "Failed to link account",
+  "loading": "Loading...",
+  "processing": "Processing..."
 }

@@ -7,6 +7,7 @@ import {
   getTimeUnitType,
 } from "@packages/domain/time/timeUtils";
 import { getToday } from "@packages/frontend-shared/utils/dateUtils";
+import { useTranslation } from "@packages/i18n";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Platform, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -37,6 +38,7 @@ export default function WidgetKindSelectPage() {
     timerInstanceId: string;
   }>();
   const router = useRouter();
+  const { t } = useTranslation("recording");
   const { kinds } = useActivityKinds(activityId);
   const [selectedKindId, setSelectedKindId] = useState<string | null>(null);
   const [activityName, setActivityName] = useState("");
@@ -100,7 +102,7 @@ export default function WidgetKindSelectPage() {
   if (!activityId || !timerInstanceId) {
     return (
       <SafeAreaView className="flex-1 bg-white dark:bg-gray-800 justify-center items-center">
-        <Text>Widget の識別情報が指定されていません</Text>
+        <Text>{t("widget.missingId")}</Text>
       </SafeAreaView>
     );
   }
@@ -109,7 +111,7 @@ export default function WidgetKindSelectPage() {
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-800">
       <View className="p-6 gap-6">
         <Text className="text-xl font-bold">
-          {activityName || "種類を選択"}
+          {activityName || t("widget.selectKind")}
         </Text>
         <KindSelector
           kinds={kinds}
@@ -123,7 +125,7 @@ export default function WidgetKindSelectPage() {
             selectedKindId ? "bg-gray-900" : "bg-gray-300"
           }`}
         >
-          <Text className="text-white font-bold text-base">記録する</Text>
+          <Text className="text-white font-bold text-base">{t("save")}</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>

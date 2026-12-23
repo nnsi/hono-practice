@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 
+import { useTranslation } from "@packages/i18n";
+
 import { apiClient } from "../../api/apiClient";
 
 type LinkMessage = { type: "success" | "error"; text: string } | null;
 
 export function useGoogleAccount() {
+  const { t } = useTranslation("settings");
   const [isGoogleLinked, setIsGoogleLinked] = useState(false);
   const [googleEmail, setGoogleEmail] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -35,13 +38,13 @@ export function useGoogleAccount() {
         json: { credential },
       });
       if (!res.ok) {
-        setMessage({ type: "error", text: "Google連携に失敗しました" });
+        setMessage({ type: "error", text: t("googleLinkError") });
         return;
       }
-      setMessage({ type: "success", text: "Google連携が完了しました" });
+      setMessage({ type: "success", text: t("googleLinkComplete") });
       await fetchUserInfo();
     } catch {
-      setMessage({ type: "error", text: "Google連携に失敗しました" });
+      setMessage({ type: "error", text: t("googleLinkError") });
     } finally {
       setIsLinking(false);
     }
@@ -58,6 +61,7 @@ export function useGoogleAccount() {
 }
 
 export function useAppleAccount() {
+  const { t } = useTranslation("settings");
   const [isAppleLinked, setIsAppleLinked] = useState(false);
   const [appleEmail, setAppleEmail] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -88,13 +92,13 @@ export function useAppleAccount() {
         json: { credential },
       });
       if (!res.ok) {
-        setMessage({ type: "error", text: "Apple連携に失敗しました" });
+        setMessage({ type: "error", text: t("appleLinkError") });
         return;
       }
-      setMessage({ type: "success", text: "Apple連携が完了しました" });
+      setMessage({ type: "success", text: t("appleLinkComplete") });
       await fetchUserInfo();
     } catch {
-      setMessage({ type: "error", text: "Apple連携に失敗しました" });
+      setMessage({ type: "error", text: t("appleLinkError") });
     } finally {
       setIsLinking(false);
     }

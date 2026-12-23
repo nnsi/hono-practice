@@ -39,5 +39,22 @@
   "removeImage": "画像を削除",
   "activitiesEmpty": "アクティビティがありません",
   "tapToAdd": "タップして追加しましょう",
-  "testImageTitle": "テスト画像を生成"
+  "testImageTitle": "テスト画像を生成",
+  "testImage": "テスト",
+  "imagePickError": "画像の選択に失敗しました",
+  "nameRequired": "名前を入力してください",
+  "createError": "アクティビティの作成に失敗しました",
+  "updateError": "更新に失敗しました",
+  "deleteError": "削除に失敗しました",
+  "emojiPicker.recentlyUsed": "よく使う絵文字",
+  "emojiPicker.smileysEmotion": "スマイリー",
+  "emojiPicker.peopleBody": "人物",
+  "emojiPicker.animalsNature": "動物と自然",
+  "emojiPicker.foodDrink": "食べ物",
+  "emojiPicker.travelPlaces": "旅行と場所",
+  "emojiPicker.activities": "アクティビティ",
+  "emojiPicker.objects": "オブジェクト",
+  "emojiPicker.symbols": "記号",
+  "emojiPicker.flags": "旗",
+  "emojiPicker.search": "検索"
 }

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 
 import { buildCSVContent } from "@packages/domain/csv/csvExport";
 import { addDays, getToday } from "@packages/frontend-shared/utils/dateUtils";
+import { useTranslation } from "@packages/i18n";
 import dayjs from "dayjs";
 import {
   EncodingType,
@@ -25,6 +26,7 @@ type CSVExportModalProps = {
 };
 
 export function CSVExportModal({ visible, onClose }: CSVExportModalProps) {
+  const { t } = useTranslation("csv");
   const { activities } = useActivities();
   const { kinds: allKinds } = useActivityKinds();
   const [startDate, setStartDate] = useState(() => addDays(getToday(), -30));
@@ -52,11 +54,11 @@ export function CSVExportModal({ visible, onClose }: CSVExportModalProps) {
   const handleExport = async () => {
     // Date range validation
     if (!startDate || !endDate) {
-      setError("開始日と終了日を指定してください");
+      setError(t("exportDateRequired"));
       return;
     }
     if (startDate > endDate) {
-      setError("開始日は終了日より前にしてください");
+      setError(t("exportStartBeforeEnd"));
       return;
     }
 
@@ -71,7 +73,7 @@ export function CSVExportModal({ visible, onClose }: CSVExportModalProps) {
       );
 
       if (logs.length === 0) {
-        setError("エクスポートするデータがありません");
+        setError(t("exportNoData"));
         setIsExporting(false);
         return;
       }
@@ -98,14 +100,14 @@ export function CSVExportModal({ visible, onClose }: CSVExportModalProps) {
       if (isAvailable) {
         await Sharing.shareAsync(fileUri, {
           mimeType: "text/csv",
-          dialogTitle: "CSVエクスポート",
+          dialogTitle: t("exportModal"),
         });
         setResultCount(logs.length);
       } else {
-        setError("共有機能が利用できません");
+        setError(t("shareUnavailable"));
       }
     } catch {
-      setError("エクスポートに失敗しました");
+      setError(t("exportFailed"));
     } finally {
       setIsExporting(false);
     }
@@ -115,17 +117,21 @@ export function CSVExportModal({ visible, onClose }: CSVExportModalProps) {
     <ModalOverlay
       visible={visible}
       onClose={onClose}
-      title="CSVエクスポート"
+      title={t("exportModal")}
       testID={mobileTestIds.csvExport.dialog}
     >
       <View className="gap-4 pb-4">
         <DatePickerField
           value={startDate}
           onChange={setStartDate}
-          label="開始日"
+          label={t("startDate")}
         />
 
-        <DatePickerField value={endDate} onChange={setEndDate} label="終了日" />
+        <DatePickerField
+          value={endDate}
+          onChange={setEndDate}
+          label={t("endDate")}
+        />
 
         {/* Error */}
         {error && (
@@ -141,7 +147,8 @@ export function CSVExportModal({ visible, onClose }: CSVExportModalProps) {
           <View className="p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg flex-row items-center">
             <CheckCircle size={16} color="#16a34a" />
             <Text className="text-sm text-green-700 dark:text-green-400 ml-2">
-              {resultCount}件の活動記録をエクスポートしました
+              {resultCount}
+              {t("exportCount")}
             </Text>
           </View>
         )}
@@ -153,19 +160,17 @@ export function CSVExportModal({ visible, onClose }: CSVExportModalProps) {
           onPress={handleExport}
           disabled={isExporting}
           accessibilityRole="button"
-          accessibilityLabel={
-            isExporting ? "エクスポート中..." : "CSVをエクスポート"
-          }
+          accessibilityLabel={isExporting ? t("exporting") : t("exportCSV")}
           testID={mobileTestIds.csvExport.exportButton}
         >
           <Download size={16} color="#ffffff" />
           <Text className="text-white font-bold text-base ml-2">
-            {isExporting ? "エクスポート中..." : "CSVをエクスポート"}
+            {isExporting ? t("exporting") : t("exportCSV")}
           </Text>
         </TouchableOpacity>
 
         <Text className="text-xs text-gray-400 dark:text-gray-500 text-center">
-          形式: date, activity, kind, quantity, memo（CSVインポート互換）
+          {t("exportFormat")}
         </Text>
       </View>
     </ModalOverlay>

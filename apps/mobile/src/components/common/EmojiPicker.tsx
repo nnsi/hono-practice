@@ -1,23 +1,10 @@
 import { useState } from "react";
 
+import { useTranslation } from "@packages/i18n";
 import { Text, TouchableOpacity, View } from "react-native";
 import RNEmojiPicker, { type EmojiType } from "rn-emoji-keyboard";
 
 import { useThemeContext } from "../../contexts/ThemeContext";
-
-const jaTranslation = {
-  recently_used: "よく使う絵文字",
-  smileys_emotion: "スマイリー",
-  people_body: "人物",
-  animals_nature: "動物と自然",
-  food_drink: "食べ物",
-  travel_places: "旅行と場所",
-  activities: "アクティビティ",
-  objects: "オブジェクト",
-  symbols: "記号",
-  flags: "旗",
-  search: "検索",
-};
 
 type EmojiPickerProps = {
   value: string;
@@ -26,6 +13,7 @@ type EmojiPickerProps = {
 
 export function EmojiPicker({ value, onChange }: EmojiPickerProps) {
   const { colors } = useThemeContext();
+  const { t } = useTranslation("actiko");
   const [isOpen, setIsOpen] = useState(false);
 
   const handleSelect = (emojiObject: EmojiType) => {
@@ -35,7 +23,7 @@ export function EmojiPicker({ value, onChange }: EmojiPickerProps) {
   return (
     <View>
       <Text className="text-sm text-gray-500 dark:text-gray-400 mb-1">
-        絵文字
+        {t("emoji")}
       </Text>
       <TouchableOpacity
         className="border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-3 items-center bg-white dark:bg-gray-800"
@@ -47,7 +35,19 @@ export function EmojiPicker({ value, onChange }: EmojiPickerProps) {
         open={isOpen}
         onClose={() => setIsOpen(false)}
         onEmojiSelected={handleSelect}
-        translation={jaTranslation}
+        translation={{
+          recently_used: t("emojiPicker.recentlyUsed"),
+          smileys_emotion: t("emojiPicker.smileysEmotion"),
+          people_body: t("emojiPicker.peopleBody"),
+          animals_nature: t("emojiPicker.animalsNature"),
+          food_drink: t("emojiPicker.foodDrink"),
+          travel_places: t("emojiPicker.travelPlaces"),
+          activities: t("emojiPicker.activities"),
+          objects: t("emojiPicker.objects"),
+          symbols: t("emojiPicker.symbols"),
+          flags: t("emojiPicker.flags"),
+          search: t("emojiPicker.search"),
+        }}
         enableSearchBar
       />
     </View>
