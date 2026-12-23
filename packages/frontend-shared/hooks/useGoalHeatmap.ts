@@ -38,7 +38,6 @@ type HeatmapGrid = {
       HeatmapSlot,
     ];
   }>;
-  dayLabels: string[];
   startLabel: string;
   endLabel: string;
 };
@@ -47,8 +46,6 @@ type GoalHeatmapViewModel = {
   grid: HeatmapGrid;
   isLoading: boolean;
 };
-
-const DAY_LABELS = ["月", "火", "水", "木", "金", "土", "日"];
 
 /**
  * 直近30日分のセルを7行(曜日)×N列(週)のGitHubスタイルグリッドに配置。
@@ -94,7 +91,6 @@ function buildGrid(cells: HeatmapCell[], today: string): HeatmapGrid {
 
   return {
     columns,
-    dayLabels: DAY_LABELS,
     startLabel: rawStart.format("M/D"),
     endLabel: todayDayjs.format("M/D"),
   };

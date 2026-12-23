@@ -137,6 +137,7 @@ export function CreateGoalForm({
             value={endDate}
             onChange={setEndDate}
             label={t("endDateLabel")}
+            placeholder={t("endDatePlaceholder")}
           />
         </View>
       </View>

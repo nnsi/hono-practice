@@ -1,4 +1,5 @@
 import type { HeatmapSlot } from "@packages/frontend-shared/hooks/useGoalHeatmap";
+import { useTranslation } from "@packages/i18n";
 import { ActivityIndicator, Text, View } from "react-native";
 
 import { useGoalHeatmap } from "./useGoalHeatmap";
@@ -18,7 +19,17 @@ function slotBgColor(slot: HeatmapSlot): string {
 }
 
 export function GoalHeatmap() {
+  const { t } = useTranslation("goal");
   const { grid, isLoading } = useGoalHeatmap();
+  const dayLabels = [
+    t("dayMon"),
+    t("dayTue"),
+    t("dayWed"),
+    t("dayThu"),
+    t("dayFri"),
+    t("daySat"),
+    t("daySun"),
+  ];
 
   if (isLoading) {
     return (
@@ -35,7 +46,7 @@ export function GoalHeatmap() {
         <View className="flex-row gap-[3px] md:gap-1">
           {/* 曜日ラベル列 */}
           <View className="gap-[3px] md:gap-1 mr-0.5">
-            {grid.dayLabels.map((label, i) => (
+            {dayLabels.map((label, i) => (
               <View
                 key={label}
                 className="h-[13px] md:h-4 justify-center items-end"
@@ -75,7 +86,7 @@ export function GoalHeatmap() {
             <View className="w-[9px] h-[9px] md:w-3 md:h-3 rounded-[2px] bg-green-300" />
             <View className="w-[9px] h-[9px] md:w-3 md:h-3 rounded-[2px] bg-green-600 dark:bg-green-500" />
             <Text className="text-xs text-gray-400 dark:text-gray-500 ml-0.5">
-              達成
+              {t("heatmapAchieved")}
             </Text>
           </View>
         </View>

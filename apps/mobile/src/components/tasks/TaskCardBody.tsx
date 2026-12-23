@@ -116,7 +116,9 @@ export function TaskCardBody({
           </Text>
           {doneDate && (
             <Text className="text-xs text-green-600 dark:text-green-400 ml-2">
-              完了: {dayjs(doneDate).format("MM/DD")}
+              {t("card.completed", {
+                date: dayjs(doneDate).format("MM/DD"),
+              })}
             </Text>
           )}
         </View>

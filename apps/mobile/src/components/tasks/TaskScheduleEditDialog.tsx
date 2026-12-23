@@ -157,6 +157,7 @@ export function TaskScheduleEditDialog({
             <OptionalDatePickerField
               value={endDate}
               onChange={setEndDate}
+              placeholder={t("create.placeholder.dueDate")}
               label={t("create.label.endDate")}
             />
           </View>

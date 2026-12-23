@@ -1,3 +1,4 @@
+import { useTranslation } from "@packages/i18n";
 import { CheckCircle2, Trash2 } from "lucide-react-native";
 import { TouchableOpacity } from "react-native";
 
@@ -8,6 +9,7 @@ export function SwipeCompleteAction({
   onToggleDone: () => void;
   isDone: boolean;
 }) {
+  const { t } = useTranslation("task");
   return (
     <TouchableOpacity
       style={{
@@ -20,7 +22,7 @@ export function SwipeCompleteAction({
       }}
       onPress={onToggleDone}
       accessibilityRole="button"
-      accessibilityLabel={isDone ? "未完了に戻す" : "完了にする"}
+      accessibilityLabel={isDone ? t("card.markDone") : t("card.markTodo")}
     >
       <CheckCircle2 size={20} color="#ffffff" />
     </TouchableOpacity>
@@ -28,6 +30,7 @@ export function SwipeCompleteAction({
 }
 
 export function SwipeDeleteAction({ onDelete }: { onDelete: () => void }) {
+  const { t } = useTranslation("task");
   return (
     <TouchableOpacity
       style={{
@@ -40,7 +43,7 @@ export function SwipeDeleteAction({ onDelete }: { onDelete: () => void }) {
       }}
       onPress={onDelete}
       accessibilityRole="button"
-      accessibilityLabel="タスクを削除"
+      accessibilityLabel={t("card.deleteTask")}
     >
       <Trash2 size={20} color="#ffffff" />
     </TouchableOpacity>
