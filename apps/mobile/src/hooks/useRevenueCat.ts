@@ -18,6 +18,13 @@ import { initRevenueCat } from "../lib/revenueCat";
 
 export { reconcilePlanFromBackend, refreshPlanFromBackend };
 
+// 文言ではなくキーを state に持ち、表示時に翻訳する。t を callback の依存に入れると
+// refreshOfferings の参照が変わり、呼び出し側の useEffect が再取得してしまう。
+type RevenueCatErrorKey =
+  | "loadOfferingsFailed"
+  | "purchaseFailed"
+  | "restoreFailed";
+
 type RevenueCatState = {
   offerings: PurchasesOfferings | null;
   isLoadingOfferings: boolean;
@@ -94,13 +101,13 @@ export async function executeRestore(): Promise<{
 
 export function useRevenueCat(): RevenueCatState {
   const { userId } = useAuthContext();
-  const { t } = useTranslation("settings");
+  const { t } = useTranslation(["subscription", "settings"]);
   const [purchasePending, setPurchasePending] = useState(false);
   const [offerings, setOfferings] = useState<PurchasesOfferings | null>(null);
   const [isLoadingOfferings, setIsLoadingOfferings] = useState(false);
   const [isPurchasing, setIsPurchasing] = useState(false);
   const [isRestoring, setIsRestoring] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [errorKey, setErrorKey] = useState<RevenueCatErrorKey | null>(null);
   const initializedRef = useRef(false);
   const lastEntitlementActiveRef = useRef<boolean | null>(null);
 
@@ -128,12 +135,12 @@ export function useRevenueCat(): RevenueCatState {
   const refreshOfferings = useCallback(async () => {
     if (Platform.OS === "web") return;
     setIsLoadingOfferings(true);
-    setError(null);
+    setErrorKey(null);
     try {
       const result = await Purchases.getOfferings();
       setOfferings(result);
     } catch {
-      setError("プランの取得に失敗しました");
+      setErrorKey("loadOfferingsFailed");
     } finally {
       setIsLoadingOfferings(false);
     }
@@ -142,12 +149,12 @@ export function useRevenueCat(): RevenueCatState {
   const purchasePackage = useCallback(
     async (pkg: PurchasesPackage): Promise<boolean> => {
       setIsPurchasing(true);
-      setError(null);
+      setErrorKey(null);
       try {
         const result = await executePurchase(pkg);
         setPurchasePending(result.pending === true);
         if (!result.ok && !result.userCancelled && !result.pending) {
-          setError("購入に失敗しました。もう一度お試しください");
+          setErrorKey("purchaseFailed");
         }
         return result.ok;
       } finally {
@@ -159,12 +166,12 @@ export function useRevenueCat(): RevenueCatState {
 
   const restorePurchases = useCallback(async (): Promise<boolean> => {
     setIsRestoring(true);
-    setError(null);
+    setErrorKey(null);
     try {
       const result = await executeRestore();
       if (result.ok) setPurchasePending(false);
       if (result.pending) setPurchasePending(true);
-      if (!result.ok && !result.pending) setError("購入の復元に失敗しました");
+      if (!result.ok && !result.pending) setErrorKey("restoreFailed");
       return result.ok;
     } finally {
       setIsRestoring(false);
@@ -177,8 +184,8 @@ export function useRevenueCat(): RevenueCatState {
     isPurchasing,
     isRestoring,
     purchasePending,
-    pendingMessage: purchasePending ? t("purchasePending") : null,
-    error,
+    pendingMessage: purchasePending ? t("settings:purchasePending") : null,
+    error: errorKey ? t(errorKey) : null,
     purchasePackage,
     restorePurchases,
     refreshOfferings,

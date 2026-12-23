@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { useTranslation } from "@packages/i18n";
 import { Crown, Lock } from "lucide-react";
 
 import { usePlan } from "../../hooks/usePlan";
@@ -17,12 +18,12 @@ type EntitlementGateProps = {
   onUpgrade?: () => void;
 };
 
-const FEATURE_LABELS: Record<EntitlementFeature, string> = {
-  apiKey: "API キー管理",
-  voice: "音声記録",
-  watch: "Apple Watch 連携",
-  widget: "ウィジェット無制限",
-};
+const FEATURE_LABEL_KEYS = {
+  apiKey: "webGate.apiKeys",
+  voice: "webGate.voice",
+  watch: "webGate.appleWatch",
+  widget: "feature.unlimitedWidgets",
+} as const satisfies Record<EntitlementFeature, string>;
 
 /**
  * Pro プラン限定機能のゲートコンポーネント。
@@ -35,6 +36,7 @@ export function EntitlementGate({
   onUpgrade,
 }: EntitlementGateProps) {
   const plan = usePlan();
+  const { t } = useTranslation(["subscription", "settings"]);
 
   if (plan === "premium") {
     return <>{children}</>;
@@ -48,11 +50,13 @@ export function EntitlementGate({
     <div className="rounded-xl border border-gray-200 p-4 space-y-3">
       <div className="flex items-center gap-2 text-gray-500">
         <Lock size={16} />
-        <span className="text-sm font-medium">Pro プラン限定機能</span>
+        <span className="text-sm font-medium">{t("webGate.title")}</span>
       </div>
       <p className="text-sm text-gray-500 leading-relaxed">
-        {FEATURE_LABELS[feature]}は Pro プランでご利用いただけます。
-        {onUpgrade && "アップグレードして全機能をお使いください。"}
+        {t(
+          onUpgrade ? "webGate.descriptionWithUpgrade" : "webGate.description",
+          { feature: t(FEATURE_LABEL_KEYS[feature]) },
+        )}
       </p>
       {onUpgrade && (
         <button
@@ -61,7 +65,7 @@ export function EntitlementGate({
           className="flex items-center gap-2 px-4 py-2 text-sm bg-black text-white rounded-lg hover:bg-gray-800 transition-colors"
         >
           <Crown size={14} />
-          Pro にアップグレード
+          {t("settings:upgradeButton")}
         </button>
       )}
     </div>

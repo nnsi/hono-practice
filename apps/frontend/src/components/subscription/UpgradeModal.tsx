@@ -1,3 +1,4 @@
+import { useTranslation } from "@packages/i18n";
 import { Check, Crown, Loader2, X } from "lucide-react";
 
 import { ModalOverlay } from "../common/ModalOverlay";
@@ -10,19 +11,23 @@ type UpgradeModalProps = {
 };
 
 const FREE_FEATURES = [
-  "活動の記録（無制限）",
-  "目標の設定（無制限）",
-  "統計・グラフ表示",
-  "CSV インポート / エクスポート",
-];
+  "webPlan.recordActivities",
+  "webPlan.setGoals",
+  "webPlan.stats",
+  "webPlan.csv",
+] as const;
 
 const PRO_FEATURES = [
-  "Free の全機能",
-  "API キーの発行・管理",
-  "音声での記録（予定）",
-  "Apple Watch 対応（予定）",
-  "ウィジェット無制限（予定）",
-];
+  "webPlan.allFreeFeatures",
+  "webPlan.apiKeys",
+  "webPlan.voicePlanned",
+  "webPlan.appleWatchPlanned",
+  "webPlan.unlimitedWidgetsPlanned",
+] as const;
+
+type FeatureKey =
+  | (typeof FREE_FEATURES)[number]
+  | (typeof PRO_FEATURES)[number];
 
 export function UpgradeModal({
   onClose,
@@ -30,13 +35,15 @@ export function UpgradeModal({
   isLoading,
   error,
 }: UpgradeModalProps) {
+  const { t } = useTranslation(["subscription", "settings"]);
+
   return (
     <ModalOverlay onClose={onClose}>
       <div className="bg-white rounded-2xl w-full max-w-sm mx-auto shadow-xl">
         <div className="flex items-center justify-between p-4 border-b border-gray-100">
           <div className="flex items-center gap-2">
             <Crown size={20} className="text-amber-500" />
-            <h2 className="text-lg font-bold">Pro にアップグレード</h2>
+            <h2 className="text-lg font-bold">{t("settings:upgradeButton")}</h2>
           </div>
           <button
             type="button"
@@ -56,13 +63,15 @@ export function UpgradeModal({
           <div className="text-center">
             <p className="text-2xl font-bold">
               ¥550
-              <span className="text-sm font-normal text-gray-500">/月</span>
+              <span className="text-sm font-normal text-gray-500">
+                /{t("perMonthUnit")}
+              </span>
             </p>
           </div>
 
           {error && (
             <p className="text-sm text-red-600 text-center">
-              エラーが発生しました。もう一度お試しください。
+              {t("checkoutError")}
             </p>
           )}
 
@@ -75,10 +84,10 @@ export function UpgradeModal({
             {isLoading ? (
               <>
                 <Loader2 size={18} className="animate-spin" />
-                処理中...
+                {t("processing")}
               </>
             ) : (
-              "アップグレード"
+              t("upgrade")
             )}
           </button>
 
@@ -87,7 +96,7 @@ export function UpgradeModal({
             onClick={onClose}
             className="w-full py-2 text-sm text-gray-500 hover:text-gray-700 transition-colors"
           >
-            あとで
+            {t("later")}
           </button>
         </div>
       </div>
@@ -97,11 +106,13 @@ export function UpgradeModal({
 
 type PlanColumnProps = {
   title: string;
-  features: string[];
+  features: readonly FeatureKey[];
   highlighted?: boolean;
 };
 
 function PlanColumn({ title, features, highlighted }: PlanColumnProps) {
+  const { t } = useTranslation("subscription");
+
   return (
     <div
       className={`rounded-xl p-3 ${highlighted ? "bg-amber-50 border border-amber-200" : "bg-gray-50 border border-gray-200"}`}
@@ -118,7 +129,7 @@ function PlanColumn({ title, features, highlighted }: PlanColumnProps) {
               size={14}
               className={`shrink-0 mt-0.5 ${highlighted ? "text-amber-500" : "text-gray-400"}`}
             />
-            <span className="text-xs text-gray-700">{feature}</span>
+            <span className="text-xs text-gray-700">{t(feature)}</span>
           </li>
         ))}
       </ul>
