@@ -67,6 +67,8 @@ export { createUseGoalHeatmap } from "./useGoalHeatmap";
 export { createUseGoalsPage } from "./useGoalsPage";
 export { createUseLogForm } from "./useLogForm";
 export { createUseNavigationSync } from "./useNavigationSync";
+export type { NoteSaveState, UseNoteDetailOptions } from "./useNoteDetail";
+export { NOTE_AUTOSAVE_DEBOUNCE_MS, useNoteDetail } from "./useNoteDetail";
 export type { UseNoteListFilterResult } from "./useNoteListFilter";
 export { useNoteListFilter } from "./useNoteListFilter";
 export type { UseStatsPageDeps } from "./useStatsPage";
