@@ -52,6 +52,14 @@ export {
 export { createUseCreateGoalDialog } from "./useCreateGoalDialog";
 export { createUseDailyPage } from "./useDailyPage";
 export { createUseEditLogDialog } from "./useEditLogDialog";
+export type {
+  FreezePeriodRow,
+  UseFreezePeriodManagerOptions,
+} from "./useFreezePeriodManager";
+export {
+  isFreezePeriodActive,
+  useFreezePeriodManager,
+} from "./useFreezePeriodManager";
 export type { GoalCardResult, GoalForCard, StatusBadge } from "./useGoalCard";
 export { createUseGoalCard, getStatusBadge } from "./useGoalCard";
 export { createUseGoalHeatmap } from "./useGoalHeatmap";

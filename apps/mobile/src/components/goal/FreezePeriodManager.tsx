@@ -21,13 +21,13 @@ export function FreezePeriodManager({ goalId }: { goalId: string }) {
     setStartDate,
     endDate,
     setEndDate,
-    rows,
+    sorted,
     activePeriod,
     handleFreezeToday,
     handleFreezeWithDates,
     handleResume,
-    handleDeleteConfirm,
-    cancelForm,
+    handleDelete,
+    handleCancelForm,
   } = useFreezePeriodManager(goalId);
 
   return (
@@ -63,7 +63,7 @@ export function FreezePeriodManager({ goalId }: { goalId: string }) {
           busy={busy}
           onStartDateChange={setStartDate}
           onEndDateChange={setEndDate}
-          onCancel={cancelForm}
+          onCancel={handleCancelForm}
           onConfirm={handleFreezeWithDates}
         />
       ) : (
@@ -99,11 +99,12 @@ export function FreezePeriodManager({ goalId }: { goalId: string }) {
       )}
 
       <FreezePeriodHistory
-        rows={rows}
+        rows={sorted ?? []}
+        busy={busy}
         today={today}
         deletingId={deletingId}
         onDeleteRequest={setDeletingId}
-        onDeleteConfirm={handleDeleteConfirm}
+        onDeleteConfirm={handleDelete}
         onDeleteCancel={() => setDeletingId(null)}
       />
     </View>
