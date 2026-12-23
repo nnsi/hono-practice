@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-
 import { createSyncMutex } from "@packages/sync-engine";
 import { renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -16,7 +14,6 @@ function setup(pathname = "/") {
   };
   let currentPathname = pathname;
   const factory = createUseNavigationSync({
-    react: { useEffect },
     usePathname: () => currentPathname,
     ...deps,
   });

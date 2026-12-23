@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { createUseLogForm } from "@packages/frontend-shared/hooks/useLogForm";
 
 import { activityLogRepository } from "../../db/activityLogRepository";
@@ -9,7 +7,6 @@ import { useTimer } from "../../hooks/useTimer";
 import { syncEngine } from "../../sync/syncEngine";
 
 const useLogFormBase = createUseLogForm({
-  react: { useState },
   useActivityKinds,
   useTimer,
   activityLogRepository,

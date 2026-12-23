@@ -1,13 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
-import { createUseSyncEngine } from "@packages/frontend-shared/hooks/useSyncEngine";
+import { useSyncEngine as useSyncEngineShared } from "@packages/frontend-shared/hooks/useSyncEngine";
 import { AppState, type AppStateStatus } from "react-native";
 
 import { rnNetworkAdapter } from "../sync/rnPlatformAdapters";
 import { syncEngine } from "../sync/syncEngine";
 import { discardNavigationSync, getNavigationSync } from "./useNavigationSync";
-
-const useSyncEngineShared = createUseSyncEngine({ useEffect, useRef });
 
 /**
  * フォアグラウンド復帰時の同期。他端末の変更も取り込むため pull → push の

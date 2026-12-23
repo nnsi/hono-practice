@@ -1,3 +1,5 @@
+import { useMemo, useState } from "react";
+
 import { groupTasksByTimeline as groupTasksByTimelineCore } from "@packages/domain/task/taskGrouping";
 import type { TaskItem } from "@packages/domain/task/types";
 
@@ -12,7 +14,6 @@ import { createUseTodayScheduledTasks } from "./useTodayScheduledTasks";
 
 export function createUseTasksPage(deps: UseTasksPageDeps) {
   const {
-    react: { useState, useMemo },
     useActiveTasks,
     useArchivedTasks,
     useActiveTaskSchedules,
@@ -26,7 +27,6 @@ export function createUseTasksPage(deps: UseTasksPageDeps) {
   const useShowCompletedStateImpl =
     useShowCompletedState ?? (() => useState(false));
   const useTodayScheduledTasks = createUseTodayScheduledTasks({
-    react: { useMemo },
     useActiveTaskSchedules,
     useTasksOnScheduledDate,
   });

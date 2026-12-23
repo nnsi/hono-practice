@@ -1,9 +1,10 @@
+import { useEffect, useState } from "react";
+
 import { dateStringSchema } from "@packages/types/dateSchemas";
 
-import type { ActivityLogBase, ReactHooks } from "./types";
+import type { ActivityLogBase } from "./types";
 
 type UseEditLogDialogDeps = {
-  react: Pick<ReactHooks, "useState" | "useEffect">;
   useActivityKinds: (activityId: string) => {
     kinds: { id: string; name: string; color: string | null }[];
   };
@@ -23,12 +24,7 @@ type UseEditLogDialogDeps = {
 };
 
 export function createUseEditLogDialog(deps: UseEditLogDialogDeps) {
-  const {
-    react: { useState, useEffect },
-    useActivityKinds,
-    activityLogRepository,
-    syncEngine,
-  } = deps;
+  const { useActivityKinds, activityLogRepository, syncEngine } = deps;
 
   return function useEditLogDialog(log: ActivityLogBase, onClose: () => void) {
     const [quantity, setQuantity] = useState(

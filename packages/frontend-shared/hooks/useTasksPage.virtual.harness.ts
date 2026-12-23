@@ -1,5 +1,3 @@
-import { useMemo, useState } from "react";
-
 import type { TaskItem } from "@packages/domain/task/types";
 import {
   type TaskScheduleRecord,
@@ -67,7 +65,6 @@ export function createVirtualTasksPageHarness() {
     softDeleteActivityLogByTaskId: vi.fn().mockResolvedValue(undefined),
   };
   const useTasksPage = createUseTasksPage({
-    react: { useState, useMemo },
     useActiveTasks: () => ({ tasks: state.activeTasks }),
     useArchivedTasks: () => ({ tasks: [] }),
     useActiveTaskSchedules: () => ({ schedules: [schedule] }),

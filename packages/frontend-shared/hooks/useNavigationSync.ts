@@ -1,10 +1,9 @@
+import { useEffect } from "react";
+
 import type { NavigationSync, SyncMutex } from "@packages/sync-engine";
 import { createNavigationSync } from "@packages/sync-engine";
 
-import type { ReactHooks } from "./types";
-
 type UseNavigationSyncDeps = {
-  react: Pick<ReactHooks, "useEffect">;
   usePathname: () => string;
   syncAll: () => Promise<void>;
   pullSync: (userId: string) => Promise<void>;
@@ -29,10 +28,7 @@ type UseNavigationSyncDeps = {
  * しか mount されず、tabs 外の画面でログアウトすると観測できないため。
  */
 export function createUseNavigationSync(deps: UseNavigationSyncDeps) {
-  const {
-    react: { useEffect },
-    usePathname,
-  } = deps;
+  const { usePathname } = deps;
 
   let cached: { userId: string; sync: NavigationSync } | null = null;
 

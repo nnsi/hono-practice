@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import { createUseGoalHeatmap } from "@packages/frontend-shared/hooks/useGoalHeatmap";
 import { useLiveQuery } from "dexie-react-hooks";
 
@@ -23,7 +21,6 @@ function useActivityLogsBetween(
 }
 
 export const useGoalHeatmap = createUseGoalHeatmap({
-  react: { useMemo },
   useGoals,
   useActivityLogsBetween,
 });

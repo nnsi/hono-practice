@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import { createUseGoalHeatmap } from "@packages/frontend-shared/hooks/useGoalHeatmap";
 
 import { useLiveQuery } from "../../db/useLiveQuery";
@@ -20,7 +18,6 @@ function useActivityLogsBetween(
 }
 
 export const useGoalHeatmap = createUseGoalHeatmap({
-  react: { useMemo },
   useGoals,
   useActivityLogsBetween,
 });

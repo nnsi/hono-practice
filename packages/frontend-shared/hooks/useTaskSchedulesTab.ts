@@ -1,10 +1,10 @@
+import { useMemo, useState } from "react";
+
 import type { TaskScheduleRecord } from "@packages/domain/taskSchedule";
 
 import { sortTaskSchedules } from "./taskScheduleSummary";
-import type { ReactHooks } from "./types";
 
 export type UseTaskSchedulesTabDeps = {
-  react: Pick<ReactHooks, "useState" | "useMemo">;
   /** 未削除のスケジュールすべて（一時停止中を含む）。useLiveQuery で購読する */
   useAllTaskSchedules: () => { schedules: TaskScheduleRecord[] };
   taskScheduleRepository: {
@@ -23,12 +23,7 @@ export type UseTaskSchedulesTabDeps = {
  * 完了済み Task 行はスケジュール削除後もそのまま残る（カスケードしない。ADR 2026-09-10）。
  */
 export function createUseTaskSchedulesTab(deps: UseTaskSchedulesTabDeps) {
-  const {
-    react: { useState, useMemo },
-    useAllTaskSchedules,
-    taskScheduleRepository,
-    syncEngine,
-  } = deps;
+  const { useAllTaskSchedules, taskScheduleRepository, syncEngine } = deps;
 
   const syncInBackground = () =>
     void syncEngine.syncTaskSchedules().catch(() => {});

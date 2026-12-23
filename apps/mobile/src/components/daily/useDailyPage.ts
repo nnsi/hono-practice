@@ -1,5 +1,3 @@
-import { useCallback, useMemo, useState } from "react";
-
 import type { SyncStatus } from "@packages/domain";
 import type { ActivityKindRecord } from "@packages/domain/activity/activityRecord";
 import type { TaskRecord } from "@packages/domain/task/taskRecord";
@@ -29,7 +27,6 @@ export const useDailyPage = createUseDailyPage<
   ActivityKindWithSync,
   TaskWithSync
 >({
-  react: { useState, useMemo, useCallback },
   useActivities: useActivitiesIncludingDeleted,
   useActivityLogsByDate,
   useTasksByDate: (date) =>

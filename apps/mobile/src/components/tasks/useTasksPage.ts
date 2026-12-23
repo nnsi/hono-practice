@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback } from "react";
 
 import { createUseTasksPage } from "@packages/frontend-shared/hooks/useTasksPage";
 
@@ -30,7 +30,6 @@ function useShowCompletedTasksState(): [
 }
 
 export const useTasksPage = createUseTasksPage({
-  react: { useState, useMemo },
   useActiveTasks,
   useArchivedTasks,
   useActiveTaskSchedules,

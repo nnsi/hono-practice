@@ -79,7 +79,6 @@ function useFreezePeriods(goalId: string) {
 }
 
 export const useGoalCard = createUseGoalCard({
-  react: { useMemo },
   useTranslation,
   dayjs,
   useTodayLogCount,

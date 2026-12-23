@@ -1,12 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
-import { createUseSyncEngine } from "@packages/frontend-shared/hooks/useSyncEngine";
+import { useSyncEngine as useSyncEngineShared } from "@packages/frontend-shared/hooks/useSyncEngine";
 
 import { syncEngine } from "../sync/syncEngine";
 import { webNetworkAdapter } from "../sync/webPlatformAdapters";
 import { discardNavigationSync, getNavigationSync } from "./useNavigationSync";
-
-const useSyncEngineShared = createUseSyncEngine({ useEffect, useRef });
 
 export function useSyncEngine(isLoggedIn: boolean, userId: string | null) {
   useSyncEngineShared(syncEngine, isLoggedIn);

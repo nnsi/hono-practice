@@ -1,14 +1,12 @@
 import type { TaskItem } from "@packages/domain/task/types";
 
 import type { MaterializeTaskRepository } from "./materializeScheduledTask";
-import type { ReactHooks } from "./types";
 import type { ScheduledTaskSourceDeps } from "./useTodayScheduledTasks";
 
 /** タスクページのタブ。schedules = 繰り返し（TaskSchedule）の一覧・管理 */
 export type TasksTab = "active" | "archived" | "schedules";
 
 export type UseTasksPageDeps = ScheduledTaskSourceDeps & {
-  react: Pick<ReactHooks, "useState" | "useMemo">;
   useActiveTasks: () => { tasks: TaskItem[] };
   useArchivedTasks: () => { tasks: TaskItem[] };
   taskRepository: MaterializeTaskRepository & {

@@ -3,8 +3,6 @@ import type {
   TabKey,
 } from "@packages/domain/user/tabPreferenceSchema";
 
-import type { ReactHooks } from "./types";
-
 /**
  * 非同期/同期どちらのストレージも包含できる最小ストレージ型。
  * Web の localStorage（同期）は `Promise.resolve(...)` で包んで渡せる。
@@ -28,12 +26,6 @@ export type TabPreferenceFlushTransport = {
 };
 
 export type CreateTabPreferenceStoreDeps = {
-  react: Pick<ReactHooks, "useEffect">;
-  useSyncExternalStore: <T>(
-    subscribe: (onStoreChange: () => void) => () => void,
-    getSnapshot: () => T,
-    getServerSnapshot?: () => T,
-  ) => T;
   storage: TabPreferenceStorage;
   transport: TabPreferenceFlushTransport;
   /** SETTINGS_KEY（localStorage / AsyncStorage 共通キー）。値は変えないこと。 */

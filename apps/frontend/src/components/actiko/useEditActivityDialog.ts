@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
-import { createUseActivityKindEntries } from "@packages/frontend-shared/hooks/useActivityKindEntries";
+import { useActivityKindEntries } from "@packages/frontend-shared/hooks/useActivityKindEntries";
 import { useLiveQuery } from "dexie-react-hooks";
 
 import { activityRepository } from "../../db/activityRepository";
@@ -10,10 +10,6 @@ import { useActivityKinds } from "../../hooks/useActivityKinds";
 import { syncEngine } from "../../sync/syncEngine";
 import { resizeImage } from "../../utils/imageResizer";
 import type { IconSelectorValue } from "./IconTypeSelector";
-
-const useActivityKindEntries = createUseActivityKindEntries({
-  react: { useState, useCallback },
-});
 
 export function useEditActivityDialog(
   activity: DexieActivity,

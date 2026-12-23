@@ -1,5 +1,3 @@
-import { useCallback, useMemo, useState } from "react";
-
 import { createUseStatsPage } from "@packages/frontend-shared/hooks/useStatsPage";
 import dayjs from "dayjs";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -7,7 +5,6 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../../db/schema";
 
 const _useStatsPage = createUseStatsPage({
-  react: { useState, useMemo, useCallback },
   useActivities() {
     return useLiveQuery(() => db.activities.orderBy("orderIndex").toArray());
   },

@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import type {
   FreezePeriod,
   GoalBalanceResult,
@@ -5,7 +7,6 @@ import type {
 import { calculateGoalBalance } from "@packages/domain/goal/goalBalance";
 
 import { getToday } from "../utils/dateUtils";
-import type { ReactHooks } from "./types";
 
 // biome-ignore lint: i18next TFunction has complex overloads
 type TFunc = (...args: any[]) => string;
@@ -74,7 +75,6 @@ export type GoalCardResult = {
 };
 
 type GoalCardDeps = {
-  react: Pick<ReactHooks, "useMemo">;
   // biome-ignore lint: i18next useTranslation has complex overloads
   useTranslation: (...args: any[]) => { t: TFunc };
   // biome-ignore lint: dayjs has complex overloads
@@ -98,7 +98,6 @@ type GoalCardDeps = {
 
 export function createUseGoalCard(deps: GoalCardDeps) {
   const {
-    react,
     useTranslation,
     dayjs,
     useTodayLogCount,
@@ -106,7 +105,6 @@ export function createUseGoalCard(deps: GoalCardDeps) {
     useFreezePeriods,
     useInactiveDates,
   } = deps;
-  const { useMemo } = react;
 
   return function useGoalCard(goal: GoalForCard): GoalCardResult {
     const { t } = useTranslation("goal");

@@ -1,3 +1,5 @@
+import { useCallback, useMemo, useState } from "react";
+
 import type { VirtualScheduledTask } from "@packages/domain/taskSchedule";
 
 import { addDays, getToday } from "../utils/dateUtils";
@@ -7,12 +9,7 @@ import {
   materializeScheduledTask,
 } from "./materializeScheduledTask";
 import { toggleTaskWithActivityLog } from "./taskToggleWithActivityLog";
-import type {
-  ActivityBase,
-  ActivityLogBase,
-  DailyTask,
-  ReactHooks,
-} from "./types";
+import type { ActivityBase, ActivityLogBase, DailyTask } from "./types";
 import {
   type ScheduledTaskSourceDeps,
   createUseTodayScheduledTasks,
@@ -23,7 +20,6 @@ type UseDailyPageDeps<
   TKind extends { id: string },
   TRawTask extends DailyTask = DailyTask,
 > = ScheduledTaskSourceDeps & {
-  react: Pick<ReactHooks, "useState" | "useMemo" | "useCallback">;
   useActivities: () => { activities: TActivity[]; isReady?: boolean };
   useActivityLogsByDate: (date: string) => { logs: ActivityLogBase[] };
   useTasksByDate: (date: string) => TRawTask[] | undefined;
@@ -58,7 +54,6 @@ export function createUseDailyPage<
   TRawTask extends DailyTask = DailyTask,
 >(deps: UseDailyPageDeps<TActivity, TKind, TRawTask>) {
   const {
-    react: { useState, useMemo, useCallback },
     useActivities,
     useActivityLogsByDate,
     useTasksByDate,
@@ -71,7 +66,6 @@ export function createUseDailyPage<
   } = deps;
 
   const useTodayScheduledTasks = createUseTodayScheduledTasks({
-    react: { useMemo },
     useActiveTaskSchedules,
     useTasksOnScheduledDate,
   });

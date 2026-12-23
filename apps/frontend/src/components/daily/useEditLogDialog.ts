@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-
 import type { ActivityLogBase } from "@packages/frontend-shared/hooks/types";
 import { createUseEditLogDialog } from "@packages/frontend-shared/hooks/useEditLogDialog";
 
@@ -8,7 +6,6 @@ import { useActivityKinds } from "../../hooks/useActivityKinds";
 import { syncEngine } from "../../sync/syncEngine";
 
 const useEditLogDialogBase = createUseEditLogDialog({
-  react: { useState, useEffect },
   useActivityKinds,
   activityLogRepository,
   syncEngine,

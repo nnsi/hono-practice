@@ -1,5 +1,3 @@
-import { useMemo, useState } from "react";
-
 import { createUseActikoPage } from "@packages/frontend-shared/hooks/useActikoPage";
 
 import { useLiveQuery } from "../../db/useLiveQuery";
@@ -12,7 +10,6 @@ export type Activity =
   };
 
 export const useActikoPage = createUseActikoPage({
-  react: { useState, useMemo },
   useDailyPage,
   useIconBlobs: () =>
     useLiveQuery(
