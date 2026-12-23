@@ -173,6 +173,9 @@ jobs:
       - name: Color opacity guard
         run: pnpm run guard:color-opacity
 
+      - name: Hardcoded Japanese guard
+        run: pnpm run guard:hardcoded-japanese
+
       - name: Lint
         run: pnpm run lint
 

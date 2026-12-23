@@ -1,0 +1,53 @@
+[
+  {
+    "file": "apps/frontend/src/components/root/AuthenticatedLayout.tsx",
+    "texts": ["日本語"],
+    "reason": "言語切り替えの言語名。表示中の言語にかかわらず、その言語自身の表記で出す"
+  },
+  {
+    "file": "apps/mobile/src/components/common/HamburgerMenu.tsx",
+    "texts": ["日本語"],
+    "reason": "言語切り替えの言語名。表示中の言語にかかわらず、その言語自身の表記で出す"
+  },
+  {
+    "file": "apps/frontend/src/components/api-reference/ApiReferencePage.tsx",
+    "reason": "日本語だけで提供している API の文書。本文の apiReferenceData.generated.ts も日本語で生成される"
+  },
+  {
+    "file": "apps/mobile/src/components/setting/DevToolsSection.tsx",
+    "reason": "開発ビルドと E2E ビルドだけに出る開発者向けの画面。本番の利用者には表示されない"
+  },
+  {
+    "file": "apps/frontend/src/db/schemaVersions.ts",
+    "texts": ["時", "分", "秒", "時間"],
+    "reason": "DB 移行で、保存済みの単位が時間かどうかを照合するデータ。画面には出ない"
+  },
+  {
+    "file": "apps/mobile/src/db/migrationSqlV1.ts",
+    "reason": "DB 移行の SQL。保存済みの単位が時間かどうかを照合するデータで、画面には出ない"
+  },
+  {
+    "file": "apps/frontend/src/hooks/csvImportExecutor.ts",
+    "texts": ["回"],
+    "reason": "CSV 取り込みで作るアクティビティの単位として DB に保存する初期値"
+  },
+  {
+    "file": "apps/frontend/src/hooks/csvImportUtils.ts",
+    "texts": [
+      "date,activity,kind,quantity,memo\n2024-01-01,ランニング,ジョギング,5,朝ラン\n2024-01-02,読書,技術書,60,TypeScript本"
+    ],
+    "reason": "ダウンロードする CSV テンプレートの中身。画面の文言ではなく記入例のデータ"
+  },
+  {
+    "file": "apps/mobile/src/components/csv/useCSVParse.ts",
+    "texts": [
+      "date,activity,kind,quantity,memo\n2024-01-01,ランニング,ジョギング,5,朝ラン\n2024-01-02,読書,技術書,60,TypeScript本"
+    ],
+    "reason": "ダウンロードする CSV テンプレートの中身。画面の文言ではなく記入例のデータ"
+  },
+  {
+    "file": "apps/mobile/src/components/csv/useCSVParse.ts",
+    "texts": ["時刻"],
+    "reason": "取り込む CSV の列名との照合に使うデータ。画面には出ない"
+  }
+]
