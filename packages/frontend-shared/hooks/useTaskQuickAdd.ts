@@ -1,9 +1,9 @@
+import { useState } from "react";
+
 import { getToday } from "../utils/dateUtils";
-import type { ReactHooks } from "./types";
 import { isValidTaskTitle } from "./useTaskCreateDialog";
 
 type Deps = {
-  react: Pick<ReactHooks, "useState">;
   taskRepository: {
     createTask: (data: {
       title: string;
@@ -20,7 +20,6 @@ type Deps = {
 };
 
 export function createUseTaskQuickAdd({
-  react: { useState },
   taskRepository,
   syncEngine,
   onError,

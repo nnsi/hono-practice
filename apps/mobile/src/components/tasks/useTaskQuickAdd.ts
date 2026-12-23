@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { createUseTaskQuickAdd } from "@packages/frontend-shared/hooks/useTaskQuickAdd";
 
 import { taskRepository } from "../../repositories/taskRepository";
@@ -7,7 +5,6 @@ import { syncEngine } from "../../sync/syncEngine";
 import { reportError } from "../../utils/errorReporter";
 
 export const useTaskQuickAdd = createUseTaskQuickAdd({
-  react: { useState },
   taskRepository,
   syncEngine,
   onError: (error) =>

@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -11,7 +9,6 @@ function setup(date?: string) {
   const syncTasks = vi.fn().mockResolvedValue(undefined);
   const onError = vi.fn();
   const useTaskQuickAdd = createUseTaskQuickAdd({
-    react: { useState },
     taskRepository: { createTask },
     syncEngine: { syncTasks },
     onError,
