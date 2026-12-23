@@ -29,7 +29,7 @@ export function TimerPanel({ vm }: { vm: ReturnType<typeof useTimerMode> }) {
         {vm.isRunning ? (
           <TouchableOpacity
             onPress={vm.stop}
-            className="flex-row items-center gap-2 px-6 py-3 bg-red-50 dark:bg-red-900/200 rounded-xl"
+            className="flex-row items-center gap-2 px-6 py-3 bg-red-600 rounded-xl"
             accessibilityRole="button"
             accessibilityLabel={t("stop")}
             testID={mobileTestIdsExt.recordingTimer.stopButton}

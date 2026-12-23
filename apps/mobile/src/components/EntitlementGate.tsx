@@ -28,7 +28,7 @@ function DefaultFallback({ feature }: { feature: string }) {
         「{feature}」は Pro プランでご利用いただけます。
       </Text>
       <TouchableOpacity
-        className="bg-amber-50 dark:bg-amber-900/200 rounded-lg py-2.5 items-center"
+        className="bg-amber-700 rounded-lg py-2.5 items-center"
         onPress={() => router.push("/upgrade")}
         accessibilityRole="button"
         accessibilityLabel="Pro プランを見る"
