@@ -12,6 +12,7 @@ import noteEn from "./locales/en/note.json";
 import recordingEn from "./locales/en/recording.json";
 import settingsEn from "./locales/en/settings.json";
 import statsEn from "./locales/en/stats.json";
+import subscriptionEn from "./locales/en/subscription.json";
 import taskEn from "./locales/en/task.json";
 import tutorialEn from "./locales/en/tutorial.json";
 import validationEn from "./locales/en/validation.json";
@@ -26,6 +27,7 @@ import noteJa from "./locales/ja/note.json";
 import recordingJa from "./locales/ja/recording.json";
 import settingsJa from "./locales/ja/settings.json";
 import statsJa from "./locales/ja/stats.json";
+import subscriptionJa from "./locales/ja/subscription.json";
 import taskJa from "./locales/ja/task.json";
 import tutorialJa from "./locales/ja/tutorial.json";
 import validationJa from "./locales/ja/validation.json";
@@ -42,6 +44,7 @@ const allNS = [
   "task",
   "stats",
   "settings",
+  "subscription",
   "csv",
   "actiko",
   "recording",
@@ -60,6 +63,7 @@ export const resources = {
     task: taskJa,
     stats: statsJa,
     settings: settingsJa,
+    subscription: subscriptionJa,
     csv: csvJa,
     actiko: actikoJa,
     recording: recordingJa,
@@ -76,6 +80,7 @@ export const resources = {
     task: taskEn,
     stats: statsEn,
     settings: settingsEn,
+    subscription: subscriptionEn,
     csv: csvEn,
     actiko: actikoEn,
     recording: recordingEn,

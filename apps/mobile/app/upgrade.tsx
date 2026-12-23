@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { useTranslation } from "@packages/i18n";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -33,6 +34,7 @@ function resolveReturnPath(raw: unknown): ReturnPath {
 
 export default function UpgradeScreen() {
   const router = useRouter();
+  const { t } = useTranslation("subscription");
   const params = useLocalSearchParams<{ from?: string }>();
   const returnPath = resolveReturnPath(params.from);
   const insets = useSafeAreaInsets();
@@ -89,7 +91,7 @@ export default function UpgradeScreen() {
     if (!currentPackage) return;
     const success = await purchasePackage(currentPackage);
     if (success) {
-      setSuccessMessage("Pro プランへのアップグレードが完了しました");
+      setSuccessMessage(t("upgradeCompleted"));
       scheduleBack(1500);
     }
   };
@@ -97,7 +99,7 @@ export default function UpgradeScreen() {
   const handleRestore = async () => {
     const success = await restorePurchases();
     if (success) {
-      setSuccessMessage("購入を復元しました");
+      setSuccessMessage(t("restoreCompleted"));
       scheduleBack(1500);
     }
   };
