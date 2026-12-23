@@ -5,9 +5,18 @@ import { resources } from "./instance";
 const placeholders = (text: string) =>
   [...text.matchAll(/\{\{\s*(\w+)/g)].map((m) => m[1]).sort();
 
-describe("locales/subscription", () => {
-  const ja: Record<string, string> = resources.ja.subscription;
-  const en: Record<string, string> = resources.en.subscription;
+const namespaces = [
+  "common",
+  "settings",
+  "csv",
+  "actiko",
+  "recording",
+  "subscription",
+] as const;
+
+describe.each(namespaces)("locales/%s", (ns) => {
+  const ja: Record<string, string> = resources.ja[ns];
+  const en: Record<string, string> = resources.en[ns];
 
   it("ja と en のキーが一致する", () => {
     expect(Object.keys(en).sort()).toEqual(Object.keys(ja).sort());

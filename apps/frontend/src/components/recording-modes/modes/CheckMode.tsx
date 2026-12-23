@@ -1,8 +1,7 @@
+import { useCheckMode } from "@packages/frontend-shared/recording-modes/modes/useCheckMode";
 import type { RecordingModeProps } from "@packages/frontend-shared/recording-modes/types";
 import { useTranslation } from "@packages/i18n";
 import { Check } from "lucide-react";
-
-import { useCheckMode } from "./useCheckMode";
 
 export function CheckMode(props: RecordingModeProps) {
   const { t } = useTranslation("recording");

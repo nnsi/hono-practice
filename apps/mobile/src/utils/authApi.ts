@@ -1,3 +1,4 @@
+import { i18next } from "@packages/i18n";
 import {
   type GetUserResponse,
   GetUserResponseSchema,
@@ -22,8 +23,8 @@ export async function apiAppleLink(credential: string) {
   });
   if (!res.ok) {
     if (res.status === 409)
-      throw new Error("このAppleアカウントは別のユーザーに連携済みです");
-    throw new Error("Apple連携に失敗しました");
+      throw new Error(i18next.t("appleLinkConflict", { ns: "settings" }));
+    throw new Error(i18next.t("appleLinkError", { ns: "settings" }));
   }
 }
 
@@ -35,7 +36,7 @@ export async function apiGoogleLink(credential: string) {
   });
   if (!res.ok) {
     if (res.status === 409)
-      throw new Error("このGoogleアカウントは別のユーザーに連携済みです");
-    throw new Error("Google連携に失敗しました");
+      throw new Error(i18next.t("googleLinkConflict", { ns: "settings" }));
+    throw new Error(i18next.t("googleLinkError", { ns: "settings" }));
   }
 }

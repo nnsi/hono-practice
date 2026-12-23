@@ -95,5 +95,20 @@
   "logoutFailedRetry": "ログアウトに失敗しました。ネットワークを確認して再試行してください。",
   "dangerousOperations": "危険な操作",
   "contact": "お問い合わせ",
-  "deleteAccountComplete": "退会処理が完了しました。ストアのサブスクリプションは自動解約されません。"
+  "deleteAccountComplete": "退会処理が完了しました。ストアのサブスクリプションは自動解約されません。",
+  "googleLinkSection": "Google連携",
+  "googleLinkButton": "Googleアカウントを連携",
+  "googleChangeButton": "Googleアカウントを変更",
+  "googleLinkSuccess": "Googleアカウントを連携しました",
+  "googleLinkComplete": "Google連携が完了しました",
+  "googleLinkError": "Google連携に失敗しました",
+  "googleLinkConflict": "このGoogleアカウントは別のユーザーに連携済みです",
+  "appleLinkSection": "Apple連携",
+  "appleLinkSuccess": "Appleアカウントを連携しました",
+  "appleLinkComplete": "Apple連携が完了しました",
+  "appleLinkError": "Apple連携に失敗しました",
+  "appleLinkConflict": "このAppleアカウントは別のユーザーに連携済みです",
+  "linkError": "連携に失敗しました",
+  "loading": "読み込み中...",
+  "processing": "処理中..."
 }

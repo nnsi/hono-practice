@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 
+import { useTranslation } from "@packages/i18n";
 import { Animated, Pressable, Text, View } from "react-native";
 
 import { useReduceMotion } from "../../hooks/useReduceMotion";
@@ -13,6 +14,7 @@ type Props = {
 const FADE_DURATION = 300;
 
 export function UpdateToast({ visible, onReload, onDismiss }: Props) {
+  const { t } = useTranslation("common");
   const opacity = useRef(new Animated.Value(0)).current;
   const translateY = useRef(new Animated.Value(-30)).current;
   const shown = useRef(false);
@@ -100,13 +102,13 @@ export function UpdateToast({ visible, onReload, onDismiss }: Props) {
         <Pressable
           onPress={handleReload}
           accessibilityRole="button"
-          accessibilityLabel="アップデートがあります。タップして再起動"
+          accessibilityLabel={t("update.accessibilityLabel")}
         >
           <Text className="text-center text-sm font-bold text-white dark:text-white">
-            アップデートがあります
+            {t("update.available")}
           </Text>
           <Text className="mt-1 text-center text-xs text-blue-100 dark:text-blue-200">
-            タップして再起動
+            {t("update.tapToRestart")}
           </Text>
         </Pressable>
         <Pressable

@@ -7,15 +7,6 @@ import {
   createUseTutorial,
 } from "./createUseTutorial";
 
-// useCallback is the only React dep used by createUseTutorial
-const reactStub = {
-  useCallback: <T extends (...args: never[]) => unknown>(
-    cb: T,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    _deps: readonly unknown[],
-  ): T => cb,
-};
-
 function makeAdapter(status: TutorialStatus): TutorialAdapter & {
   persistStatus: ReturnType<typeof vi.fn>;
 } {
@@ -29,21 +20,21 @@ describe("createUseTutorial", () => {
   describe("isOpen の計算", () => {
     it('status === "pending" のとき isOpen === true', () => {
       const adapter = makeAdapter("pending");
-      const useTutorial = createUseTutorial({ react: reactStub, adapter });
+      const useTutorial = createUseTutorial({ adapter });
       const { result } = renderHook(() => useTutorial());
       expect(result.current.isOpen).toBe(true);
     });
 
     it('status === "done" のとき isOpen === false', () => {
       const adapter = makeAdapter("done");
-      const useTutorial = createUseTutorial({ react: reactStub, adapter });
+      const useTutorial = createUseTutorial({ adapter });
       const { result } = renderHook(() => useTutorial());
       expect(result.current.isOpen).toBe(false);
     });
 
     it("status === null のとき isOpen === false", () => {
       const adapter = makeAdapter(null);
-      const useTutorial = createUseTutorial({ react: reactStub, adapter });
+      const useTutorial = createUseTutorial({ adapter });
       const { result } = renderHook(() => useTutorial());
       expect(result.current.isOpen).toBe(false);
     });
@@ -52,7 +43,7 @@ describe("createUseTutorial", () => {
   describe("status の反映", () => {
     it("useStatus の戻り値がそのまま status に反映される", () => {
       const adapter = makeAdapter("pending");
-      const useTutorial = createUseTutorial({ react: reactStub, adapter });
+      const useTutorial = createUseTutorial({ adapter });
       const { result } = renderHook(() => useTutorial());
       expect(result.current.status).toBe("pending");
     });
@@ -63,7 +54,7 @@ describe("createUseTutorial", () => {
         useStatus: () => currentStatus,
         persistStatus: vi.fn().mockResolvedValue(undefined),
       };
-      const useTutorial = createUseTutorial({ react: reactStub, adapter });
+      const useTutorial = createUseTutorial({ adapter });
       const { result, rerender } = renderHook(() => useTutorial());
 
       expect(result.current.status).toBe("pending");
@@ -80,7 +71,7 @@ describe("createUseTutorial", () => {
   describe("complete()", () => {
     it('adapter.persistStatus("done") を呼ぶ', async () => {
       const adapter = makeAdapter("pending");
-      const useTutorial = createUseTutorial({ react: reactStub, adapter });
+      const useTutorial = createUseTutorial({ adapter });
       const { result } = renderHook(() => useTutorial());
 
       await result.current.complete();
@@ -93,7 +84,7 @@ describe("createUseTutorial", () => {
   describe("skip()", () => {
     it('adapter.persistStatus("done") を呼ぶ', async () => {
       const adapter = makeAdapter("pending");
-      const useTutorial = createUseTutorial({ react: reactStub, adapter });
+      const useTutorial = createUseTutorial({ adapter });
       const { result } = renderHook(() => useTutorial());
 
       await result.current.skip();
@@ -106,7 +97,7 @@ describe("createUseTutorial", () => {
   describe("complete() と skip() は独立して呼べる", () => {
     it("complete() と skip() が両方とも persistStatus を呼ぶ", async () => {
       const adapter = makeAdapter("pending");
-      const useTutorial = createUseTutorial({ react: reactStub, adapter });
+      const useTutorial = createUseTutorial({ adapter });
       const { result } = renderHook(() => useTutorial());
 
       await result.current.complete();

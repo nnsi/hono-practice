@@ -169,14 +169,14 @@ export async function importValidatedLogs({
     if (progress.failed === 0) {
       return {
         importSuccess: true,
-        errorMessage: messages.join("、"),
+        errorMessage: messages.join(t("messageSeparator")),
         autoCloseDelayMs: 2500,
       };
     }
 
     return {
       importSuccess: false,
-      errorMessage: messages.join("、"),
+      errorMessage: messages.join(t("messageSeparator")),
       autoCloseDelayMs: null,
     };
   } catch {
@@ -208,6 +208,7 @@ async function createMissingActivities(
     }
     const created = await activityRepository.createActivity({
       name,
+      // 翻訳しない: 画面の文言ではなく DB に保存する単位の初期値
       quantityUnit: "回",
       emoji: "📊",
       showCombinedStats: false,

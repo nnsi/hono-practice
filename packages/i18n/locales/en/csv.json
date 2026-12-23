@@ -39,7 +39,7 @@
   "startDatePlaceholder": "Select start date",
   "endDate": "End Date",
   "endDatePlaceholder": "Select end date",
-  "exportCount": "activity records exported",
+  "exportCount": " activity records exported",
   "exportButton": "Download CSV",
   "exporting": "Exporting...",
   "exportFormat": "Format: date, activity, kind, quantity, memo (CSV import compatible)",
@@ -96,5 +96,9 @@
   "importFailed": "{{count}} items failed to import",
   "messageSeparator": ", ",
   "exportDateRequired": "Please specify start and end dates",
-  "exportStartBeforeEnd": "Start date must be before end date"
+  "exportStartBeforeEnd": "Start date must be before end date",
+  "exportCSV": "Export CSV",
+  "exportNoData": "No data to export",
+  "exportFailed": "Export failed",
+  "shareUnavailable": "Sharing is not available"
 }

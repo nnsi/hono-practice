@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import type { TaskScheduleRecord } from "@packages/domain/taskSchedule";
 
 import type { UpdateTaskScheduleInput } from "../repositories/taskScheduleRepositoryLogic";
@@ -9,11 +11,9 @@ import {
   toggleWeekday as toggleWeekdayIn,
   validateRecurrence,
 } from "./taskCreateRecurrence";
-import type { ReactHooks } from "./types";
 import { isValidTaskTitle } from "./useTaskCreateDialog";
 
 type UseTaskScheduleEditDialogDeps = {
-  react: Pick<ReactHooks, "useState">;
   taskScheduleRepository: {
     updateTaskSchedule: (
       id: string,
@@ -64,11 +64,7 @@ export function buildTaskScheduleChanges(
 export function createUseTaskScheduleEditDialog(
   deps: UseTaskScheduleEditDialogDeps,
 ) {
-  const {
-    react: { useState },
-    taskScheduleRepository,
-    syncEngine,
-  } = deps;
+  const { taskScheduleRepository, syncEngine } = deps;
 
   return function useTaskScheduleEditDialog(
     schedule: TaskScheduleRecord,

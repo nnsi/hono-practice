@@ -1,14 +1,10 @@
 // @vitest-environment jsdom
 
-import { useState } from "react";
-
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { RecordingModeProps } from "../types";
-import { createUseBinaryMode } from "./createUseBinaryMode";
-
-const useBinaryMode = createUseBinaryMode({ react: { useState } });
+import { useBinaryMode } from "./useBinaryMode";
 
 const kinds = [
   { id: "k1", name: "勝ち", color: "#00ff00" },
@@ -37,7 +33,7 @@ function makeProps(
   };
 }
 
-describe("createUseBinaryMode", () => {
+describe("useBinaryMode", () => {
   it("creates kindTallies from kinds with zero counts", () => {
     const { result } = renderHook(() => useBinaryMode(makeProps()));
     expect(result.current.kindTallies).toEqual([

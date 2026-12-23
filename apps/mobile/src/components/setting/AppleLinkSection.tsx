@@ -9,6 +9,7 @@ import { apiAppleLink, apiGetMe } from "../../utils/authApi";
 import { Divider, Section, type ShadowStyle } from "./SettingsParts";
 
 function useAppleAccount() {
+  const { t } = useTranslation("settings");
   const [isAppleLinked, setIsAppleLinked] = useState(false);
   const [appleEmail, setAppleEmail] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -36,11 +37,11 @@ function useAppleAccount() {
       const user = await apiGetMe();
       setIsAppleLinked(user.providers?.includes("apple") ?? false);
       setAppleEmail(user.providerEmails?.apple ?? null);
-      setMessage({ type: "success", text: "Appleアカウントを連携しました" });
+      setMessage({ type: "success", text: t("appleLinkSuccess") });
     } catch (e) {
       setMessage({
         type: "error",
-        text: e instanceof Error ? e.message : "連携に失敗しました",
+        text: e instanceof Error ? e.message : t("linkError"),
       });
     } finally {
       setIsLinking(false);
@@ -62,11 +63,11 @@ export function AppleLinkSection({ shadow }: { shadow: ShadowStyle }) {
   const apple = useAppleAccount();
 
   return (
-    <Section icon={Link} label="Apple連携" shadow={shadow}>
+    <Section icon={Link} label={t("appleLinkSection")} shadow={shadow}>
       {apple.isLoading ? (
         <View className="px-4 py-3">
           <Text className="text-sm text-gray-500 dark:text-gray-400">
-            読み込み中...
+            {t("loading")}
           </Text>
         </View>
       ) : (

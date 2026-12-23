@@ -1,7 +1,6 @@
+import { useBinaryMode } from "@packages/frontend-shared/recording-modes/modes/useBinaryMode";
 import type { RecordingModeProps } from "@packages/frontend-shared/recording-modes/types";
 import { useTranslation } from "@packages/i18n";
-
-import { useBinaryMode } from "./useBinaryMode";
 
 const KIND_COLORS = [
   "bg-blue-500 hover:bg-blue-600",

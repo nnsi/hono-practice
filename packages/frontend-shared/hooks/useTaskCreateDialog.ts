@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { VALIDATION } from "@packages/types/validation";
 
 import type { CreateTaskScheduleInput } from "../repositories/taskScheduleRepositoryLogic";
@@ -10,10 +12,8 @@ import {
   toggleWeekday as toggleWeekdayIn,
   validateRecurrence,
 } from "./taskCreateRecurrence";
-import type { ReactHooks } from "./types";
 
 type UseTaskCreateDialogDeps = {
-  react: Pick<ReactHooks, "useState">;
   taskRepository: {
     createTask: (data: {
       title: string;
@@ -38,12 +38,7 @@ export function isValidTaskTitle(title: string): boolean {
 }
 
 export function createUseTaskCreateDialog(deps: UseTaskCreateDialogDeps) {
-  const {
-    react: { useState },
-    taskRepository,
-    taskScheduleRepository,
-    syncEngine,
-  } = deps;
+  const { taskRepository, taskScheduleRepository, syncEngine } = deps;
 
   return function useTaskCreateDialog(
     onSuccess: () => void,

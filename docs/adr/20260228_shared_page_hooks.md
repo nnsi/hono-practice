@@ -4,6 +4,8 @@
 
 決定
 
+React のフックを注入する方針は [共有フックで React を直接 import する](20261224_shared_hooks_direct_react_import.md) で置き換えた。
+
 ## コンテキスト
 
 frontend-v2（Web）とmobile-v2（React Native）でページレベルのhooksが重複している。両アプリは同じビジネスロジック・状態管理パターンを持つが、以下の差分により別々に実装されていた:

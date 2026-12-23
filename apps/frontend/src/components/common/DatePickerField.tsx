@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 
 import { getToday } from "@packages/frontend-shared/utils/dateUtils";
+import { useTranslation } from "@packages/i18n";
 import dayjs from "dayjs";
 import { Calendar, X } from "lucide-react";
 
@@ -19,10 +20,12 @@ export function DatePickerField({
   label,
   value,
   onChange,
-  placeholder = "未設定",
+  placeholder: placeholderProp,
   disabled = false,
   allowClear = false,
 }: DatePickerFieldProps) {
+  const { t } = useTranslation("common");
+  const placeholder = placeholderProp ?? t("common.notSet");
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   // Prevent re-open when CalendarPopover's outside-click fires before the button click

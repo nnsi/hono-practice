@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { getToday } from "@packages/frontend-shared/utils/dateUtils";
+import { useTranslation } from "@packages/i18n";
 import dayjs from "dayjs";
 import { Calendar, X } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
@@ -20,10 +21,12 @@ export function OptionalDatePickerField({
   value,
   onChange,
   label,
-  placeholder = "未設定",
+  placeholder: placeholderProp,
   disabled = false,
 }: OptionalDatePickerFieldProps) {
   const { colors } = useThemeContext();
+  const { t } = useTranslation("common");
+  const placeholder = placeholderProp ?? t("common.notSet");
   const [calendarOpen, setCalendarOpen] = useState(false);
   const hasValue = value !== "";
 

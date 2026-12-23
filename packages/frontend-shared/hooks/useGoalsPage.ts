@@ -1,3 +1,5 @@
+import { useMemo, useState } from "react";
+
 import {
   isGoalActive,
   isGoalEnded,
@@ -8,12 +10,10 @@ import type {
   ActivityBase,
   CreateGoalPayload,
   Goal,
-  ReactHooks,
   UpdateGoalPayload,
 } from "./types";
 
 type UseGoalsPageDeps<TActivity extends ActivityBase> = {
-  react: Pick<ReactHooks, "useState" | "useMemo">;
   useActivities: () => { activities: TActivity[]; isReady: boolean };
   useGoals: () => { goals: Goal[]; isReady: boolean };
   goalRepository: {
@@ -27,13 +27,7 @@ type UseGoalsPageDeps<TActivity extends ActivityBase> = {
 export function createUseGoalsPage<TActivity extends ActivityBase>(
   deps: UseGoalsPageDeps<TActivity>,
 ) {
-  const {
-    react: { useState, useMemo },
-    useActivities,
-    useGoals,
-    goalRepository,
-    syncEngine,
-  } = deps;
+  const { useActivities, useGoals, goalRepository, syncEngine } = deps;
 
   return function useGoalsPage() {
     // state

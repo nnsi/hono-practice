@@ -1,3 +1,5 @@
+import { useCallback, useMemo, useState } from "react";
+
 import type { ActivityStat, GoalLine } from "../types/stats";
 import {
   addDays,
@@ -9,7 +11,6 @@ import {
 } from "../utils/dateUtils";
 import { generateGoalLines } from "../utils/goalLineGeneration";
 import { computeActivityStats } from "./computeActivityStats";
-import type { ReactHooks } from "./types";
 
 type ActivityBase = {
   id: string;
@@ -53,7 +54,6 @@ export type UseStatsPageDeps<
   TLog extends LogBase,
   TGoal extends GoalBase,
 > = {
-  react: Pick<ReactHooks, "useState" | "useMemo" | "useCallback">;
   useActivities: () => TActivity[] | undefined;
   useAllKinds: () => TKind[] | undefined;
   useMonthLogs: (startDate: string, endDate: string) => TLog[] | undefined;
@@ -70,7 +70,6 @@ export function createUseStatsPage<
   TGoal extends GoalBase,
 >(deps: UseStatsPageDeps<TActivity, TKind, TLog, TGoal>) {
   const {
-    react: { useState, useMemo, useCallback },
     useActivities,
     useAllKinds,
     useMonthLogs,

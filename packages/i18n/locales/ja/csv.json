@@ -96,5 +96,9 @@
   "importFailed": "{{count}}件のインポートに失敗",
   "messageSeparator": "、",
   "exportDateRequired": "開始日と終了日を指定してください",
-  "exportStartBeforeEnd": "開始日は終了日より前にしてください"
+  "exportStartBeforeEnd": "開始日は終了日より前にしてください",
+  "exportCSV": "CSVをエクスポート",
+  "exportNoData": "エクスポートするデータがありません",
+  "exportFailed": "エクスポートに失敗しました",
+  "shareUnavailable": "共有機能が利用できません"
 }

@@ -1,5 +1,3 @@
-import { useCallback, useMemo, useState } from "react";
-
 import type { TaskRecord } from "@packages/domain/task/taskRecord";
 import { createUseDailyPage } from "@packages/frontend-shared/hooks/useDailyPage";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -29,7 +27,6 @@ export const useDailyPage = createUseDailyPage<
   DexieActivityKind,
   TaskWithSync
 >({
-  react: { useState, useMemo, useCallback },
   useActivities: useActivitiesIncludingDeleted,
   useActivityLogsByDate,
   useTasksByDate: (date) => {

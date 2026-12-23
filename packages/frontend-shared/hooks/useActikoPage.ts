@@ -1,10 +1,7 @@
+import { useMemo, useState } from "react";
+
 import { summarizeLogsByActivity } from "./activityDaySummary";
-import type {
-  ActivityBase,
-  ActivityLogBase,
-  IconBlobBase,
-  ReactHooks,
-} from "./types";
+import type { ActivityBase, ActivityLogBase, IconBlobBase } from "./types";
 
 /** useDailyPage が返す値のうち、この画面のグリッドが使う部分 */
 type DayPageState = {
@@ -16,7 +13,6 @@ type UseActikoPageDeps<
   TDaily extends DayPageState,
   TIconBlob extends IconBlobBase,
 > = {
-  react: Pick<ReactHooks, "useState" | "useMemo">;
   /** 日付・その日のログ・タスクを持つフック。画面の日付状態はこれ 1 つに集約する */
   useDailyPage: () => TDaily;
   useIconBlobs: () => TIconBlob[] | undefined;
@@ -30,11 +26,7 @@ export function createUseActikoPage<
   TDaily extends DayPageState,
   TIconBlob extends IconBlobBase,
 >(deps: UseActikoPageDeps<TDaily, TIconBlob>) {
-  const {
-    react: { useState, useMemo },
-    useDailyPage,
-    useIconBlobs,
-  } = deps;
+  const { useDailyPage, useIconBlobs } = deps;
 
   type TActivity = TDaily["activities"][number];
 

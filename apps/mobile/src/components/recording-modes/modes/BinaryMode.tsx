@@ -1,9 +1,9 @@
+import { useBinaryMode } from "@packages/frontend-shared/recording-modes/modes/useBinaryMode";
 import type { RecordingModeProps } from "@packages/frontend-shared/recording-modes/types";
 import { useTranslation } from "@packages/i18n";
 import { Text, TouchableOpacity, View } from "react-native";
 
 import { mobileTestIdsExt } from "../../../testing/testIdsExt";
-import { useBinaryMode } from "./useBinaryMode";
 
 const KIND_BG = [
   { normal: "bg-blue-500 dark:bg-blue-600", disabled: "bg-blue-300" },

@@ -8,6 +8,7 @@ import {
   termsOfServiceSections,
   termsOfServiceTitle,
 } from "@packages/frontend-shared/legal";
+import { useTranslation } from "@packages/i18n";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 
@@ -72,6 +73,7 @@ function getSections(type: LegalPageProps["type"]) {
 
 export function LegalPage({ type }: LegalPageProps) {
   useNoIndex();
+  const { t } = useTranslation("common");
   const navigate = useNavigate();
   const title = titleMap[type];
   const effectiveDate = effectiveDateMap[type];
@@ -86,7 +88,7 @@ export function LegalPage({ type }: LegalPageProps) {
           className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 transition-colors mb-6"
         >
           <ArrowLeft size={16} />
-          戻る
+          {t("common.back")}
         </button>
         <h1 className="text-xl font-bold mb-1">{title}</h1>
         {effectiveDate && (

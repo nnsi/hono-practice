@@ -1,7 +1,8 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 
 import type { RecordingMode } from "@packages/domain/activity/recordingMode";
-import { createUseActivityKindEntries } from "@packages/frontend-shared/hooks/useActivityKindEntries";
+import { useActivityKindEntries } from "@packages/frontend-shared/hooks/useActivityKindEntries";
+import { useTranslation } from "@packages/i18n";
 import { EncodingType, readAsStringAsync } from "expo-file-system/legacy";
 import * as ImageManipulator from "expo-image-manipulator";
 import * as ImagePicker from "expo-image-picker";
@@ -9,14 +10,11 @@ import * as ImagePicker from "expo-image-picker";
 import { activityRepository } from "../../repositories/activityRepository";
 import { syncEngine } from "../../sync/syncEngine";
 
-const useActivityKindEntries = createUseActivityKindEntries({
-  react: { useState, useCallback },
-});
-
 export function useCreateActivityDialog(
   onCreated: () => void,
   onClose: () => void,
 ) {
+  const { t } = useTranslation("actiko");
   const [name, setName] = useState("");
   const [emoji, setEmoji] = useState("");
   const [quantityUnit, setQuantityUnit] = useState("");
@@ -79,7 +77,7 @@ export function useCreateActivityDialog(
       setPendingImage({ base64, mimeType: "image/png" });
       setIconType("upload");
     } catch {
-      setError("画像の選択に失敗しました");
+      setError(t("imagePickError"));
     } finally {
       setIsPickingImage(false);
     }
@@ -92,7 +90,7 @@ export function useCreateActivityDialog(
 
   const handleCreate = async () => {
     if (!name.trim()) {
-      setError("名前を入力してください");
+      setError(t("nameRequired"));
       return;
     }
     setIsSubmitting(true);
@@ -120,7 +118,7 @@ export function useCreateActivityDialog(
       onCreated();
       onClose();
     } catch {
-      setError("アクティビティの作成に失敗しました");
+      setError(t("createError"));
     } finally {
       setIsSubmitting(false);
     }

@@ -45,5 +45,20 @@
   "calendar.fri": "金",
   "calendar.sat": "土",
   "calendar.goToToday": "今日に移動",
-  "menu": "メニュー"
+  "menu": "メニュー",
+  "auth.appleLogin": "Appleでログイン",
+  "auth.appleRegister": "Appleで登録",
+  "common.back": "戻る",
+  "common.notSet": "未設定",
+  "update.available": "アップデートがあります",
+  "update.tapToRestart": "タップして再起動",
+  "update.accessibilityLabel": "アップデートがあります。タップして再起動",
+  "errorBoundary.title": "エラーが発生しました",
+  "errorBoundary.unexpected": "予期しないエラーが発生しました。",
+  "errorBoundary.reloadPageHint": "リトライしても解決しない場合は、ページを再読み込みしてください。",
+  "errorBoundary.restartAppHint": "リトライしても解決しない場合は、アプリを再起動してください。",
+  "errorBoundary.repeated": "繰り返しエラーが発生しています。",
+  "errorBoundary.retry": "リトライ",
+  "errorBoundary.recoverLocalData": "ローカルデータを復旧",
+  "errorBoundary.recoverRequiresNetwork": "インターネット接続が必要です"
 }

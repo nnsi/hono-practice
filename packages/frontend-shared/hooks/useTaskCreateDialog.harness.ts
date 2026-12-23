@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { vi } from "vitest";
 
 import { createUseTaskCreateDialog } from "./useTaskCreateDialog";
@@ -14,7 +12,6 @@ export function createTaskCreateDialogHarness() {
     onSuccess: vi.fn(),
   };
   const useTaskCreateDialog = createUseTaskCreateDialog({
-    react: { useState },
     taskRepository: { createTask: mocks.createTask },
     taskScheduleRepository: { createTaskSchedule: mocks.createTaskSchedule },
     syncEngine: {

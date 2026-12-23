@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 import type { FreezePeriod } from "@packages/domain/goal/goalBalance";
 import { createUseGoalCard } from "@packages/frontend-shared/hooks/useGoalCard";
 import { useTranslation } from "@packages/i18n";
@@ -45,7 +43,6 @@ function useFreezePeriods(goalId: string) {
 }
 
 export const useGoalCard = createUseGoalCard({
-  react: { useMemo },
   useTranslation,
   dayjs,
   useTodayLogCount,

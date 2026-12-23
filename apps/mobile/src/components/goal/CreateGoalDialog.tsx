@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { useCreateGoalDialog } from "@packages/frontend-shared/hooks/useCreateGoalDialog";
 import { useTranslation } from "@packages/i18n";
 import { View } from "react-native";
 
@@ -8,7 +9,6 @@ import { FormButton } from "../common/FormButton";
 import { ModalOverlay } from "../common/ModalOverlay";
 import { CreateGoalForm } from "./CreateGoalForm";
 import type { Activity, CreateGoalPayload } from "./types";
-import { useCreateGoalDialog } from "./useCreateGoalDialog";
 
 type CreateGoalDialogProps = {
   visible: boolean;
@@ -50,7 +50,7 @@ export function CreateGoalDialog({
     selectedActivity,
     resetForm: resetFormBase,
     handleSubmit,
-  } = useCreateGoalDialog(activities, onCreateWithDebtCap);
+  } = useCreateGoalDialog(activities, onCreateWithDebtCap, t);
 
   const resetForm = () => {
     resetFormBase();

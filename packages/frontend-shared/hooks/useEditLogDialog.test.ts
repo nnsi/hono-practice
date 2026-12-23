@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -25,7 +23,6 @@ function setup() {
   const syncActivityLogs = vi.fn();
 
   const useEditLogDialog = createUseEditLogDialog({
-    react: { useState, useEffect },
     useActivityKinds: () => ({ kinds: [] }),
     activityLogRepository: { updateActivityLog, softDeleteActivityLog },
     syncEngine: { syncActivityLogs },

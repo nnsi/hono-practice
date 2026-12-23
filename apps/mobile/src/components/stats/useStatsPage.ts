@@ -1,5 +1,3 @@
-import { useCallback, useMemo, useState } from "react";
-
 import { createUseStatsPage } from "@packages/frontend-shared/hooks/useStatsPage";
 import { useTranslation } from "@packages/i18n";
 import dayjs from "dayjs";
@@ -10,7 +8,6 @@ import { activityRepository } from "../../repositories/activityRepository";
 import { goalRepository } from "../../repositories/goalRepository";
 
 const _useStatsPage = createUseStatsPage({
-  react: { useState, useMemo, useCallback },
   useActivities() {
     return useLiveQuery("activities", () =>
       activityRepository.getAllActivitiesIncludingDeleted(),

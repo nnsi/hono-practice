@@ -1,6 +1,7 @@
 import type { ErrorInfo, ReactNode } from "react";
 import { Component } from "react";
 
+import { translateCommonSafely } from "@packages/i18n";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 
 import { reportError } from "../../utils/errorReporter";
@@ -103,7 +104,7 @@ export class ErrorBoundary extends Component<Props, State> {
               marginBottom: 8,
             }}
           >
-            エラーが発生しました
+            {translateCommonSafely("errorBoundary.title")}
           </Text>
           <Text
             style={{
@@ -114,8 +115,8 @@ export class ErrorBoundary extends Component<Props, State> {
             }}
           >
             {exhausted
-              ? "繰り返しエラーが発生しています。"
-              : "予期しないエラーが発生しました。\nリトライしても解決しない場合は、アプリを再起動してください。"}
+              ? translateCommonSafely("errorBoundary.repeated")
+              : `${translateCommonSafely("errorBoundary.unexpected")}\n${translateCommonSafely("errorBoundary.restartAppHint")}`}
           </Text>
           {!exhausted && (
             <Pressable
@@ -130,7 +131,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <Text
                 style={{ fontSize: 16, fontWeight: "600", color: "#1c1917" }}
               >
-                リトライ
+                {translateCommonSafely("errorBoundary.retry")}
               </Text>
             </Pressable>
           )}
@@ -159,7 +160,8 @@ export class ErrorBoundary extends Component<Props, State> {
                     textAlign: "center",
                   }}
                 >
-                  ローカルデータを復旧{"\n"}
+                  {translateCommonSafely("errorBoundary.recoverLocalData")}
+                  {"\n"}
                   <Text
                     style={{
                       fontSize: 11,
@@ -167,7 +169,9 @@ export class ErrorBoundary extends Component<Props, State> {
                       color: "#d1d5db",
                     }}
                   >
-                    インターネット接続が必要です
+                    {translateCommonSafely(
+                      "errorBoundary.recoverRequiresNetwork",
+                    )}
                   </Text>
                 </Text>
               )}

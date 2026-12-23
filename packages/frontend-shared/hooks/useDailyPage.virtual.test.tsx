@@ -1,5 +1,3 @@
-import { useCallback, useMemo, useState } from "react";
-
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -27,7 +25,6 @@ describe("useDailyPage 仮想タスク（scheduleId の伝搬と実体化）", (
   };
 
   const useDailyPage = createUseDailyPage<TestActivity, TestKind>({
-    react: { useState, useMemo, useCallback },
     useActivities: () => ({ activities: [] }),
     useActivityLogsByDate: () => ({ logs: [] }),
     useTasksByDate: () => [rawTask],
