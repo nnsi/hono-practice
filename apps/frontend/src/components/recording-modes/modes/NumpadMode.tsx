@@ -1,5 +1,6 @@
 import type { ClipboardEvent } from "react";
 
+import { useNumpadMode } from "@packages/frontend-shared/recording-modes/modes/useNumpadMode";
 import type { RecordingModeProps } from "@packages/frontend-shared/recording-modes/types";
 import { useTranslation } from "@packages/i18n";
 import { ClipboardPaste, Delete } from "lucide-react";
@@ -7,7 +8,6 @@ import { ClipboardPaste, Delete } from "lucide-react";
 import { FormButton } from "../../common/FormButton";
 import { KindSelector } from "../parts/KindSelector";
 import { MemoInput } from "../parts/MemoInput";
-import { useNumpadMode } from "./useNumpadMode";
 
 const NUMPAD_KEYS = [
   ["7", "8", "9"],

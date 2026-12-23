@@ -1,3 +1,4 @@
+import { useNumpadMode } from "@packages/frontend-shared/recording-modes/modes/useNumpadMode";
 import type { RecordingModeProps } from "@packages/frontend-shared/recording-modes/types";
 import { useTranslation } from "@packages/i18n";
 import { ClipboardPaste } from "lucide-react-native";
@@ -7,7 +8,6 @@ import { mobileTestIdsExt } from "../../../testing/testIdsExt";
 import { FormButton } from "../../common/FormButton";
 import { KindSelector } from "../parts/KindSelector";
 import { MemoInput } from "../parts/MemoInput";
-import { useNumpadMode } from "./useNumpadMode";
 
 const NUMPAD_ROWS = [
   ["7", "8", "9"],

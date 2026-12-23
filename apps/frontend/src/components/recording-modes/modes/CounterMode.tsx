@@ -1,3 +1,4 @@
+import { useCounterMode } from "@packages/frontend-shared/recording-modes/modes/useCounterMode";
 import type { RecordingModeProps } from "@packages/frontend-shared/recording-modes/types";
 import { useTranslation } from "@packages/i18n";
 import { Plus } from "lucide-react";
@@ -6,7 +7,6 @@ import { FormButton } from "../../common/FormButton";
 import { FormInput } from "../../common/FormInput";
 import { KindSelector } from "../parts/KindSelector";
 import { MemoInput } from "../parts/MemoInput";
-import { useCounterMode } from "./useCounterMode";
 
 export function CounterMode(props: RecordingModeProps) {
   const { t } = useTranslation("recording");

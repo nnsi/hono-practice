@@ -15,7 +15,7 @@ import { TimerMode } from "./modes/TimerMode";
  *
  * 新モード追加手順:
  *  1. RecordingMode union に値を追加 (packages/domain/activity/recordingMode.ts)
- *  2. createUseXxxMode.ts を作成し XxxModeViewModel を export (packages/frontend-shared)
+ *  2. useXxxMode.ts を作成し XxxModeViewModel を export (packages/frontend-shared)
  *  3. RecordingModeViewModelMap にエントリを追加 (packages/frontend-shared/recording-modes/types.ts)
  *  4. XxxMode.tsx コンポーネントを作成 (このディレクトリの modes/)
  *  5. この Record にコンポーネントを追加

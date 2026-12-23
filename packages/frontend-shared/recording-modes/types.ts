@@ -1,6 +1,6 @@
-import type { ActivityBase, ReactHooks } from "../hooks/types";
+import type { ActivityBase } from "../hooks/types";
 
-export type { ActivityBase, ReactHooks };
+export type { ActivityBase };
 
 /** 記録保存時のパラメータ */
 export type SaveLogParams = {
@@ -47,16 +47,16 @@ export type TimerReturn = {
  * RecordingMode → ViewModel の対応表。
  * 新モード追加時はここにエントリを足す。型を満たさなければコンパイルエラー。
  *
- * 各 ViewModel 型は modes/ 以下の createUseXxx.ts で定義・export される。
+ * 各 ViewModel 型は modes/ 以下の各フックのファイル で定義・export される。
  * ここでは import type で参照し、マップに登録する。
  */
 export type RecordingModeViewModelMap = {
   timer: import("./modes/createUseTimerMode").TimerModeViewModel;
-  counter: import("./modes/createUseCounterMode").CounterModeViewModel;
-  manual: import("./modes/createUseManualMode").ManualModeViewModel;
-  numpad: import("./modes/createUseNumpadMode").NumpadModeViewModel;
-  binary: import("./modes/createUseBinaryMode").BinaryModeViewModel;
-  check: import("./modes/createUseCheckMode").CheckModeViewModel;
+  counter: import("./modes/useCounterMode").CounterModeViewModel;
+  manual: import("./modes/useManualMode").ManualModeViewModel;
+  numpad: import("./modes/useNumpadMode").NumpadModeViewModel;
+  binary: import("./modes/useBinaryMode").BinaryModeViewModel;
+  check: import("./modes/useCheckMode").CheckModeViewModel;
 };
 
 /**
@@ -66,7 +66,7 @@ export type RecordingModeViewModelMap = {
  *
  * 新モード追加手順:
  *  1. RecordingMode union に値を追加（packages/domain/activity/recordingMode.ts）
- *  2. createUseXxxMode.ts を作成し XxxModeViewModel 型を export
+ *  2. useXxxMode.ts を作成し XxxModeViewModel 型を export
  *  3. RecordingModeViewModelMap にエントリを追加（このファイル）
  *  4. registry.ts の modes Record にコンポーネントを追加
  */
