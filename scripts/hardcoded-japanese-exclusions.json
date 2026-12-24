@@ -49,5 +49,163 @@
     "file": "apps/mobile/src/components/csv/useCSVParse.ts",
     "texts": ["時刻"],
     "reason": "取り込む CSV の列名との照合に使うデータ。画面には出ない"
+  },
+  {
+    "file": "packages/frontend-shared/legal/termsOfService.ts",
+    "reason": "利用規約の日本語版の本文。法的文書は文書ごと言語版を持ち (英語版は legal/en/termsOfService.ts)、getLegalContent が locale で切り替える。条文を翻訳キーに分けない"
+  },
+  {
+    "file": "packages/frontend-shared/legal/privacyPolicy.ts",
+    "reason": "プライバシーポリシーの日本語版の本文。法的文書は文書ごと言語版を持ち (英語版は legal/en/privacyPolicy.ts)、getLegalContent が locale で切り替える。条文を翻訳キーに分けない"
+  },
+  {
+    "file": "packages/frontend-shared/legal/commercialTransactions.ts",
+    "reason": "特定商取引法に基づく表記。日本法が求める表示で日本語版だけを持ち、getLegalContent は英語表示でもこの日本語版を返す"
+  },
+  {
+    "file": "packages/domain/time/timeUtils.ts",
+    "texts": ["時", "分", "秒", "時間"],
+    "reason": "保存済みのアクティビティの単位 (利用者が入力した文字列) が時間かどうかを照合するデータ。画面には出ない"
+  },
+  {
+    "file": "packages/domain/csv/csvParser.ts",
+    "texts": [
+      "日付",
+      "活動",
+      "アクティビティ",
+      "種別",
+      "タイプ",
+      "数量",
+      "時間",
+      "回数",
+      "メモ",
+      "備考"
+    ],
+    "reason": "取り込む CSV の列名との照合に使うデータ (autoDetectMapping)。画面には出ない"
+  },
+  {
+    "file": "packages/frontend-shared/utils/statsFormatting.ts",
+    "texts": ["時間", "分"],
+    "reason": "保存済みの単位が時間・分かどうかを照合するデータ。出力の文言は t (stats:duration*) で訳している"
+  },
+  {
+    "file": "packages/frontend-shared/utils/buildWeeks.ts",
+    "texts": ["日"],
+    "reason": "日付ラベルから日の数字を取り出すために取り除く接尾辞の既定値。呼び出し側 (SummaryTable) は t(\"dateLabel\") を渡しており、画面には出ない"
+  },
+  {
+    "file": "packages/domain/apiKey/apiKeySchema.ts",
+    "texts": [
+      "全リソースへのフルアクセス",
+      "活動ログの取得",
+      "活動ログの作成・更新・削除",
+      "タスクの取得",
+      "タスクの作成・更新・削除",
+      "音声入力による活動ログ作成"
+    ],
+    "reason": "API_KEY_SCOPE_DESCRIPTIONS。使うのは scripts/generate-api-reference/render.ts だけで、日本語だけで提供している API の文書の生成元になる"
+  },
+  {
+    "file": "packages/domain/taskSchedule/testFixtures.ts",
+    "texts": ["筋トレ", "3セット"],
+    "reason": "テストだけが読み込むテスト用データ。画面には出ない"
+  },
+  {
+    "file": "apps/mobile/targets/widget/ActikoShortcuts.swift",
+    "reason": "iOS の Siri・ショートカットに登録する呼び出しフレーズ。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/targets/widget/RecordBySpeechIntent.swift",
+    "reason": "iOS の音声記録の App Intent (ウィジェットと同じ target) が返す応答文。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/targets/widget/BinaryWidget.swift",
+    "reason": "iOS ウィジェット (WidgetKit) の二択ウィジェットの説明と未設定・削除済みの表示。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/targets/widget/BinaryWidgetView.swift",
+    "reason": "iOS ウィジェット (WidgetKit) の二択ウィジェットの画面文言。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/targets/widget/CheckWidget.swift",
+    "reason": "iOS ウィジェット (WidgetKit) のチェックウィジェットの説明と未設定・削除済みの表示。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/targets/widget/CheckWidgetView.swift",
+    "reason": "iOS ウィジェット (WidgetKit) のチェックウィジェットの画面文言。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/targets/widget/CounterWidget.swift",
+    "reason": "iOS ウィジェット (WidgetKit) のカウンターウィジェットの説明と未設定・削除済みの表示。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/targets/widget/TimerWidget.swift",
+    "reason": "iOS ウィジェット (WidgetKit) のタイマーウィジェットの説明と未設定・削除済みの表示。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/targets/widget/TimerWidgetView.swift",
+    "reason": "iOS ウィジェット (WidgetKit) のタイマーウィジェットのボタンなどの画面文言。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/targets/widget/ProLockedView.swift",
+    "reason": "iOS ウィジェット (WidgetKit) のプラン制限の案内の画面文言。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/targets/widget/TimeConversion.swift",
+    "texts": ["時", "分", "秒"],
+    "reason": "保存済みのアクティビティの単位が時間かどうかを照合するデータ (packages/domain/time/timeUtils.ts の移植)。画面には出ない"
+  },
+  {
+    "file": "apps/mobile/modules/timer-widget/android/src/main/java/com/actiko/widget/BinaryConfigActivity.kt",
+    "reason": "Android ウィジェットの二択ウィジェットの設定画面のトースト。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/modules/timer-widget/android/src/main/java/com/actiko/widget/BinaryWidgetProvider.kt",
+    "reason": "Android ウィジェットの二択ウィジェットの未設定・削除済みの表示。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/modules/timer-widget/android/src/main/java/com/actiko/widget/CheckConfigActivity.kt",
+    "reason": "Android ウィジェットのチェックウィジェットの設定画面のトーストと選択肢。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/modules/timer-widget/android/src/main/java/com/actiko/widget/CheckWidgetProvider.kt",
+    "reason": "Android ウィジェットのチェックウィジェットの未設定・削除済みの表示。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/modules/timer-widget/android/src/main/java/com/actiko/widget/CounterConfigActivity.kt",
+    "reason": "Android ウィジェットのカウンターウィジェットの設定画面のトーストと選択肢。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/modules/timer-widget/android/src/main/java/com/actiko/widget/CounterWidgetProvider.kt",
+    "reason": "Android ウィジェットのカウンターウィジェットの未設定・削除済みの表示。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/modules/timer-widget/android/src/main/java/com/actiko/widget/TimerWidgetRenderer.kt",
+    "reason": "Android ウィジェットのタイマーウィジェットの未設定・削除済みの表示。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/modules/timer-widget/android/src/main/java/com/actiko/widget/VoiceRecordActivity.kt",
+    "reason": "Android ウィジェットの音声記録の結果を知らせるトースト。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/modules/timer-widget/android/src/main/java/com/actiko/widget/WidgetConfigActivity.kt",
+    "reason": "Android ウィジェットのタイマーウィジェットの設定画面のトースト。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/modules/timer-widget/android/src/main/java/com/actiko/widget/TimeConversion.kt",
+    "texts": ["\\u6642", "\\u5206", "\\u79D2"],
+    "reason": "保存済みのアクティビティの単位が時間かどうかを照合するデータ (packages/domain/time/timeUtils.ts の移植。ソースでは \\u エスケープで書かれている)。画面には出ない"
+  },
+  {
+    "file": "apps/mobile/modules/timer-widget/android/src/main/res/layout/activity_config.xml",
+    "reason": "Android ウィジェットの設定画面の見出し。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/modules/timer-widget/android/src/main/res/layout/kind_select.xml",
+    "reason": "Android ウィジェットの種類の選択画面の見出し。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
+  },
+  {
+    "file": "apps/mobile/modules/timer-widget/android/src/main/res/layout/widget_upgrade.xml",
+    "reason": "Android ウィジェットのプラン制限の案内の画面文言。アプリ本体とは別のネイティブのコードで packages/i18n を使えず、翻訳には native の変更と再 build が要るため未対応"
   }
 ]
