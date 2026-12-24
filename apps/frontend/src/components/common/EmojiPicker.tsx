@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
 import data from "@emoji-mart/data";
-import i18n from "@emoji-mart/data/i18n/ja.json";
 import Picker from "@emoji-mart/react";
+
+import { useEmojiPickerI18n } from "./useEmojiPickerI18n";
 
 type EmojiPickerProps = {
   value: string;
@@ -11,6 +12,7 @@ type EmojiPickerProps = {
 };
 
 export function EmojiPicker({ onChange, children }: EmojiPickerProps) {
+  const { i18n, locale } = useEmojiPickerI18n();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -64,7 +66,7 @@ export function EmojiPicker({ onChange, children }: EmojiPickerProps) {
               setOpen(false);
             }}
             i18n={i18n}
-            locale="ja"
+            locale={locale}
             theme="light"
             set="native"
             previewPosition="none"

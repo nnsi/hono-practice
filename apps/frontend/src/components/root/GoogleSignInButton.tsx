@@ -67,7 +67,9 @@ export function GoogleSignInButton({
   onError,
   text = "signin_with",
 }: GoogleSignInButtonProps) {
-  const { t } = useTranslation("common");
+  const { t, i18n } = useTranslation("common");
+  // 訳の無い言語では見えるラベルと同じフォールバック先の言語になる
+  const locale = i18n.resolvedLanguage ?? i18n.language;
   const gisRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const callbackRef = useRef({ onSuccess, onError });
@@ -96,10 +98,10 @@ export function GoogleSignInButton({
         size: "large",
         width: containerRef.current?.offsetWidth || 320,
         text,
-        locale: "ja",
+        locale,
       });
     }
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     initGoogle();

@@ -56,5 +56,22 @@
   "emojiPicker.objects": "オブジェクト",
   "emojiPicker.symbols": "記号",
   "emojiPicker.flags": "旗",
-  "emojiPicker.search": "検索"
+  "emojiPicker.search": "検索",
+  "emojiPicker.searchNoResultsTitle": "残念！",
+  "emojiPicker.searchNoResultsMessage": "その絵文字は見つかりませんでした",
+  "emojiPicker.pick": "絵文字を選択...",
+  "emojiPicker.addCustom": "絵文字を追加する",
+  "emojiPicker.categoryCustom": "カスタム",
+  "emojiPicker.categoryFoods": "フード＆ドリンク",
+  "emojiPicker.categoryNature": "動物＆自然",
+  "emojiPicker.categoryPeople": "スマイリー＆人",
+  "emojiPicker.categoryPlaces": "トラベル＆場所",
+  "emojiPicker.searchResults": "検索結果",
+  "emojiPicker.skinChoose": "デフォルトの肌の色を選択する",
+  "emojiPicker.skinDefault": "標準",
+  "emojiPicker.skinLight": "明るい肌色",
+  "emojiPicker.skinMediumLight": "やや明るい肌色",
+  "emojiPicker.skinMedium": "肌色",
+  "emojiPicker.skinMediumDark": "やや濃い肌色",
+  "emojiPicker.skinDark": "濃い肌色"
 }
