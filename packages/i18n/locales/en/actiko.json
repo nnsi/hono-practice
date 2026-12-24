@@ -56,5 +56,22 @@
   "emojiPicker.objects": "Objects",
   "emojiPicker.symbols": "Symbols",
   "emojiPicker.flags": "Flags",
-  "emojiPicker.search": "Search"
+  "emojiPicker.search": "Search",
+  "emojiPicker.searchNoResultsTitle": "Oh no!",
+  "emojiPicker.searchNoResultsMessage": "That emoji couldn’t be found",
+  "emojiPicker.pick": "Pick an emoji…",
+  "emojiPicker.addCustom": "Add custom emoji",
+  "emojiPicker.categoryCustom": "Custom",
+  "emojiPicker.categoryFoods": "Food & Drink",
+  "emojiPicker.categoryNature": "Animals & Nature",
+  "emojiPicker.categoryPeople": "Smileys & People",
+  "emojiPicker.categoryPlaces": "Travel & Places",
+  "emojiPicker.searchResults": "Search Results",
+  "emojiPicker.skinChoose": "Choose default skin tone",
+  "emojiPicker.skinDefault": "Default",
+  "emojiPicker.skinLight": "Light",
+  "emojiPicker.skinMediumLight": "Medium-Light",
+  "emojiPicker.skinMedium": "Medium",
+  "emojiPicker.skinMediumDark": "Medium-Dark",
+  "emojiPicker.skinDark": "Dark"
 }
