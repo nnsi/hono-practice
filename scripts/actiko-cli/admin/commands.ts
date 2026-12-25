@@ -2,8 +2,8 @@ import { parseArgs } from "node:util";
 
 import { z } from "zod";
 
-import { UsageError } from "../cliError";
-import type { CliContext } from "../context";
+import { CliError, UsageError } from "../errors";
+import type { AdminDeps } from "../types";
 import { createAdminApiClient, loginRequiredError } from "./apiClient";
 import {
   type AdminEnvironment,
@@ -19,66 +19,67 @@ import {
   sessionFilePath,
 } from "./sessionStore";
 
-export const ADMIN_USAGE = `  admin login  --env <local|stg|production>  管理者としてログインする
-  admin whoami --env <local|stg|production>  ログイン中の管理者を表示する
-  admin logout --env <local|stg|production>  セッションを失効させて削除する
+export const ADMIN_USAGE = `使い方:
+  pnpm actiko admin login  --env <local|stg|production>  管理者としてログインする
+  pnpm actiko admin whoami --env <local|stg|production>  ログイン中の管理者を表示する
+  pnpm actiko admin logout --env <local|stg|production>  セッションを失効させて削除する
 
 --env は省略できません。接続先の設定は docs/ops/actiko-cli.md を参照してください。`;
 
 async function login(
   environment: AdminEnvironment,
-  context: CliContext,
+  deps: AdminDeps,
 ): Promise<void> {
-  const apiUrl = resolveApiUrl(environment, context.env);
+  const apiUrl = resolveApiUrl(environment, deps);
   const { token, email } =
     environment === "local"
-      ? await loginWithDevBypass(context, apiUrl)
-      : await loginWithBrowser(context, {
+      ? await loginWithDevBypass(deps, apiUrl)
+      : await loginWithBrowser(deps, {
           apiUrl,
-          adminAppUrl: resolveAdminAppUrl(environment, context.env),
+          adminAppUrl: resolveAdminAppUrl(environment, deps.env),
         });
-  await saveSession(sessionFilePath(environment, context.env), {
+  await saveSession(sessionFilePath(environment, deps.env), {
     apiUrl,
     token,
   });
-  context.stdout(`${environment} に ${email} としてログインしました`);
+  deps.out(`${environment} に ${email} としてログインしました`);
 }
 
 /** 保存済みのセッションで API を呼ぶ。未ログインなら再ログインを案内する */
 export async function requireAdminApiClient(
   environment: AdminEnvironment,
-  context: CliContext,
+  deps: AdminDeps,
 ) {
-  const session = await loadSession(sessionFilePath(environment, context.env));
+  const session = await loadSession(sessionFilePath(environment, deps.env));
   if (!session) {
     throw loginRequiredError(environment, "ログインしていません");
   }
-  if (session.apiUrl !== resolveApiUrl(environment, context.env)) {
+  if (session.apiUrl !== resolveApiUrl(environment, deps)) {
     throw loginRequiredError(
       environment,
       `保存済みのセッションは別の接続先 (${session.apiUrl}) のものです`,
     );
   }
-  return createAdminApiClient(context, environment, session);
+  return createAdminApiClient(deps, environment, session);
 }
 
 async function whoami(
   environment: AdminEnvironment,
-  context: CliContext,
+  deps: AdminDeps,
 ): Promise<void> {
-  const client = await requireAdminApiClient(environment, context);
+  const client = await requireAdminApiClient(environment, deps);
   const { email } = await client.request(
     "/admin/auth/session",
     z.object({ email: z.string() }),
   );
-  context.stdout(email);
+  deps.out(email);
 }
 
 async function logout(
   environment: AdminEnvironment,
-  context: CliContext,
+  deps: AdminDeps,
 ): Promise<void> {
-  const client = await requireAdminApiClient(environment, context);
+  const client = await requireAdminApiClient(environment, deps);
   // 失効に失敗したらファイルを残し、もう一度 logout できるようにする
   await client.request(
     "/admin/auth/logout",
@@ -87,8 +88,8 @@ async function logout(
       method: "POST",
     },
   );
-  await deleteSession(sessionFilePath(environment, context.env));
-  context.stdout(`${environment} からログアウトしました`);
+  await deleteSession(sessionFilePath(environment, deps.env));
+  deps.out(`${environment} からログアウトしました`);
 }
 
 const COMMANDS = new Map([
@@ -109,15 +110,20 @@ function parseCommandLine(argv: string[]) {
   }
 }
 
-export async function runAdminCommand(
-  argv: string[],
-  context: CliContext,
-): Promise<void> {
+export async function runAdmin(argv: string[], deps: AdminDeps): Promise<void> {
   const { values, positionals } = parseCommandLine(argv);
   const [name = "", ...extra] = positionals;
   const command = COMMANDS.get(name);
   if (!command || extra.length > 0) {
     throw new UsageError(`不明なコマンドです: admin ${positionals.join(" ")}`);
   }
-  await command(parseEnvironment(values.env), context);
+  const environment = parseEnvironment(values.env);
+  try {
+    await command(environment, deps);
+  } catch (error) {
+    if (error instanceof CliError || error instanceof UsageError) throw error;
+    // 想定外のエラーの本文には要求の内容が混じりうるため、種類だけを出す
+    const name = error instanceof Error ? error.name : "unknown";
+    throw new CliError(`予期しないエラーで終了しました (${name})`);
+  }
 }

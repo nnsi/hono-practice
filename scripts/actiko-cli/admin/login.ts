@@ -2,8 +2,8 @@ import { createHash, randomBytes } from "node:crypto";
 
 import { z } from "zod";
 
-import { CliError } from "../cliError";
-import type { CliContext } from "../context";
+import { CliError } from "../errors";
+import type { AdminDeps } from "../types";
 import { apiError, readJson, sendRequest } from "./apiClient";
 import { startCallbackServer } from "./callbackServer";
 import { sessionTokenSchema } from "./sessionStore";
@@ -16,7 +16,7 @@ const identitySchema = z.object({ email: z.string() });
 const cliTokenSchema = identitySchema.extend({ token: sessionTokenSchema });
 
 export async function loginWithBrowser(
-  context: CliContext,
+  deps: AdminDeps,
   urls: { apiUrl: string; adminAppUrl: string },
   timeoutMs = APPROVAL_TIMEOUT_MS,
 ): Promise<LoginResult> {
@@ -32,15 +32,13 @@ export async function loginWithBrowser(
         .update(codeVerifier)
         .digest("base64url"),
     }).toString();
-    context.stdout(
-      "ブラウザで許可してください。開かないときは次の URL を開きます:",
-    );
-    context.stdout(url.toString());
-    context.openBrowser(url.toString());
+    deps.out("ブラウザで許可してください。開かないときは次の URL を開きます:");
+    deps.out(url.toString());
+    deps.openBrowser(url.toString());
 
     const code = await server.waitForCode(timeoutMs);
     const response = await sendRequest(
-      context,
+      deps,
       urls.apiUrl,
       "/admin/auth/cli-token",
       { method: "POST", json: { code, codeVerifier } },
@@ -59,10 +57,10 @@ export async function loginWithBrowser(
 
 /** backend が development のときだけ使える dev-login。トークンは cookie で返る */
 export async function loginWithDevBypass(
-  context: CliContext,
+  deps: AdminDeps,
   apiUrl: string,
 ): Promise<LoginResult> {
-  const response = await sendRequest(context, apiUrl, "/admin/auth/dev-login", {
+  const response = await sendRequest(deps, apiUrl, "/admin/auth/dev-login", {
     method: "POST",
   });
   if (!response.ok) throw await apiError(response);

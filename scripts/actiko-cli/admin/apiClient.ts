@@ -1,10 +1,11 @@
 import type { z } from "zod";
 
-import { CliError, EXIT_CODE } from "../cliError";
-import type { CliContext } from "../context";
+import { CliError } from "../errors";
+import type { AdminDeps } from "../types";
 import type { AdminEnvironment } from "./environment";
 import type { StoredSession } from "./sessionStore";
 
+const EXIT_UNAUTHENTICATED = 3;
 const REQUEST_TIMEOUT_MS = 30_000;
 
 export function loginRequiredError(
@@ -13,7 +14,7 @@ export function loginRequiredError(
 ): CliError {
   return new CliError(
     `${reason}。pnpm actiko admin login --env ${environment} でログインしてください`,
-    EXIT_CODE.unauthenticated,
+    EXIT_UNAUTHENTICATED,
   );
 }
 
@@ -24,14 +25,14 @@ type RequestOptions = {
 
 /** 接続の失敗を CliError にする。fetch のエラー本文は header の値を含みうるので出さない */
 export async function sendRequest(
-  context: Pick<CliContext, "fetch">,
+  deps: Pick<AdminDeps, "fetch">,
   apiUrl: string,
   path: string,
   options: RequestOptions & { headers?: Record<string, string> } = {},
 ): Promise<Response> {
   const { method = "GET", json, headers } = options;
   try {
-    return await context.fetch(new URL(path, apiUrl), {
+    return await deps.fetch(new URL(path, apiUrl), {
       method,
       headers: {
         ...headers,
@@ -69,7 +70,7 @@ export async function apiError(response: Response): Promise<CliError> {
 
 /** 管理者セッションつきの API 呼び出し。admin のコマンドはこれを使う */
 export function createAdminApiClient(
-  context: Pick<CliContext, "fetch">,
+  deps: Pick<AdminDeps, "fetch">,
   environment: AdminEnvironment,
   session: StoredSession,
 ) {
@@ -79,7 +80,7 @@ export function createAdminApiClient(
       schema: z.ZodType<T>,
       options: RequestOptions = {},
     ): Promise<T> {
-      const response = await sendRequest(context, session.apiUrl, path, {
+      const response = await sendRequest(deps, session.apiUrl, path, {
         ...options,
         headers: { Cookie: `admin_session=${session.token}` },
       });

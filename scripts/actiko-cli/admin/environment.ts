@@ -1,16 +1,13 @@
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import path from "node:path";
 
-import { CliError, UsageError } from "../cliError";
-import type { CliContext } from "../context";
+import { CliError, UsageError } from "../errors";
+import type { AdminDeps } from "../types";
 
 const ENVIRONMENTS = ["local", "stg", "production"] as const;
 export type AdminEnvironment = (typeof ENVIRONMENTS)[number];
 
 const DEFAULT_LOCAL_API_PORT = "3456";
-const BACKEND_ENV_FILE = fileURLToPath(
-  new URL("../../../apps/backend/.env", import.meta.url),
-);
 
 export function parseEnvironment(value: string | undefined): AdminEnvironment {
   if (!value) {
@@ -41,16 +38,16 @@ function parseUrl(name: string, value: string): string {
   return url.origin;
 }
 
-function readLocalApiPort(): string {
+function readLocalApiPort(repoRoot: string): string {
   try {
-    const text = readFileSync(BACKEND_ENV_FILE, "utf8");
+    const text = readFileSync(path.join(repoRoot, "apps/backend/.env"), "utf8");
     return /^API_PORT=(\d+)\s*$/m.exec(text)?.[1] ?? DEFAULT_LOCAL_API_PORT;
   } catch {
     return DEFAULT_LOCAL_API_PORT;
   }
 }
 
-function requireUrl(name: string, env: CliContext["env"]): string {
+function requireUrl(name: string, env: AdminDeps["env"]): string {
   const value = env[name];
   if (!value) {
     throw new CliError(
@@ -62,17 +59,17 @@ function requireUrl(name: string, env: CliContext["env"]): string {
 
 export function resolveApiUrl(
   environment: AdminEnvironment,
-  env: CliContext["env"],
+  { env, repoRoot }: Pick<AdminDeps, "env" | "repoRoot">,
 ): string {
   if (environment === "local" && !env.ACTIKO_LOCAL_API_URL) {
-    return `http://localhost:${readLocalApiPort()}`;
+    return `http://localhost:${readLocalApiPort(repoRoot)}`;
   }
   return requireUrl(`ACTIKO_${environment.toUpperCase()}_API_URL`, env);
 }
 
 export function resolveAdminAppUrl(
   environment: Exclude<AdminEnvironment, "local">,
-  env: CliContext["env"],
+  env: AdminDeps["env"],
 ): string {
   return requireUrl(`ACTIKO_${environment.toUpperCase()}_ADMIN_URL`, env);
 }

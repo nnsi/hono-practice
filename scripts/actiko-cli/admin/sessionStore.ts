@@ -5,8 +5,8 @@ import path from "node:path";
 
 import { z } from "zod";
 
-import { CliError } from "../cliError";
-import type { CliContext } from "../context";
+import { CliError } from "../errors";
+import type { AdminDeps } from "../types";
 import type { AdminEnvironment } from "./environment";
 
 export const sessionTokenSchema = z.string().regex(/^[A-Za-z0-9_-]+$/);
@@ -19,7 +19,7 @@ const storedSessionSchema = z.object({
 
 export type StoredSession = z.infer<typeof storedSessionSchema>;
 
-function configDir(env: CliContext["env"]): string {
+function configDir(env: AdminDeps["env"]): string {
   if (process.platform === "win32" && env.APPDATA) {
     return path.join(env.APPDATA, "actiko");
   }
@@ -33,7 +33,7 @@ function configDir(env: CliContext["env"]): string {
 
 export function sessionFilePath(
   environment: AdminEnvironment,
-  env: CliContext["env"],
+  env: AdminDeps["env"],
 ): string {
   return path.join(configDir(env), `admin-session.${environment}.json`);
 }

@@ -12,10 +12,10 @@ import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { startCallbackServer } from "../admin/callbackServer";
-import { loginWithBrowser } from "../admin/login";
-import { sessionFilePath } from "../admin/sessionStore";
 import { runCli } from "../cli";
+import { startCallbackServer } from "./callbackServer";
+import { loginWithBrowser } from "./login";
+import { sessionFilePath } from "./sessionStore";
 
 const API = "https://api.example.com";
 const ADMIN = "https://admin.example.com";
@@ -99,8 +99,13 @@ function createContext(
       ACTIKO_STG_ADMIN_URL: ADMIN,
     } as Record<string, string | undefined>,
     openBrowser,
-    stdout: (line: string) => output.push(line),
-    stderr: (line: string) => output.push(line),
+    repoRoot: home,
+    cwd: home,
+    run: () => {
+      throw new Error("admin must not run external commands");
+    },
+    out: (line: string) => output.push(line),
+    err: (line: string) => output.push(line),
   };
 }
 

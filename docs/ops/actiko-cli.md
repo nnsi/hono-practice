@@ -1,6 +1,7 @@
 # actiko CLI
 
-管理画面の操作をターミナルから行うための CLI。入口は `pnpm actiko`、実装は `scripts/actiko-cli/`。
+運用の操作をターミナルから行うための CLI。入口は `pnpm actiko`、実装は `scripts/actiko-cli/`。
+この文書は管理画面の操作 (`admin`) を扱う。stg への OTA 配信 (`ota`) は `docs/ops/mobile-ota.md` を参照。
 設計の理由は `docs/adr/20261225_admin_cli_login.md` を参照。
 
 ## コマンド

@@ -1,7 +1,6 @@
 {
   "scripts": {
     "dev": "pnpm --filter actiko-backend --filter actiko-frontend --filter actiko-admin-frontend --parallel dev",
-    "actiko": "tsx scripts/actiko-cli/index.ts",
     "dev:api": "pnpm --filter actiko-backend dev",
     "dev:fe": "pnpm --filter actiko-frontend dev",
     "dev:admin": "pnpm --filter actiko-admin-frontend dev",
@@ -44,6 +43,7 @@
     "mobile:e2e:android": "bash scripts/mobile-e2e-run-android.sh",
     "gen-be": "node scripts/gen-be.js",
     "generate:api-reference": "tsx scripts/generate-api-reference.ts && biome check apps/frontend/src/components/api-reference/apiReferenceData.generated.ts --write --unsafe",
+    "actiko": "tsx scripts/actiko-cli/index.ts",
     "mobile": "pnpm --filter actiko-mobile",
     "knip": "knip --include files,dependencies,unlisted,binaries"
   },

@@ -1,37 +1,54 @@
-import { ADMIN_USAGE, runAdminCommand } from "./admin/commands";
-import { CliError, EXIT_CODE, UsageError } from "./cliError";
-import type { CliContext } from "./context";
+import { ADMIN_USAGE, runAdmin } from "./admin/commands";
+import { CliError, UsageError } from "./errors";
+import { OTA_USAGE, runOta } from "./ota/command";
+import type { CliDeps } from "./types";
 
-const USAGE = `使い方: pnpm actiko <コマンド>
+type Command = {
+  usage: string;
+  run: (args: string[], deps: CliDeps) => void | Promise<void>;
+};
 
-${ADMIN_USAGE}`;
+const COMMANDS = new Map<string, Command>([
+  ["admin", { usage: ADMIN_USAGE, run: runAdmin }],
+  ["ota", { usage: OTA_USAGE, run: runOta }],
+]);
 
-export async function runCli(
-  argv: string[],
-  context: CliContext,
-): Promise<number> {
-  const [group, ...rest] = argv;
+const USAGE = [...COMMANDS.values()].map(({ usage }) => usage).join("\n\n");
+
+export async function runCli(argv: string[], deps: CliDeps): Promise<number> {
+  const [name, ...args] = argv;
+  if (name === "--help" || name === "-h") {
+    deps.out(USAGE);
+    return 0;
+  }
+  const command = name === undefined ? undefined : COMMANDS.get(name);
+  if (!command) {
+    deps.err(
+      name === undefined
+        ? "コマンドを指定してください。"
+        : `不明なコマンドです: ${name}`,
+    );
+    deps.err(USAGE);
+    return 2;
+  }
+  if (args.includes("--help") || args.includes("-h")) {
+    deps.out(command.usage);
+    return 0;
+  }
+
   try {
-    if (group === "--help" || group === "-h") {
-      context.stdout(USAGE);
-      return EXIT_CODE.ok;
-    }
-    if (group !== "admin") {
-      throw new UsageError(
-        group ? `不明なコマンドです: ${group}` : "コマンドを指定してください",
-      );
-    }
-    await runAdminCommand(rest, context);
-    return EXIT_CODE.ok;
+    await command.run(args, deps);
+    return 0;
   } catch (error) {
-    if (!(error instanceof CliError)) {
-      // 想定外のエラーの本文には要求の内容が混じりうるため、種類だけを出す
-      const name = error instanceof Error ? error.name : "unknown";
-      context.stderr(`予期しないエラーで終了しました (${name})`);
-      return EXIT_CODE.failure;
+    if (error instanceof UsageError) {
+      deps.err(error.message);
+      deps.err(command.usage);
+      return 2;
     }
-    context.stderr(error.message);
-    if (error instanceof UsageError) context.stderr(`\n${USAGE}`);
-    return error.exitCode;
+    if (error instanceof CliError) {
+      deps.err(`中止: ${error.message}`);
+      return error.exitCode;
+    }
+    throw error;
   }
 }

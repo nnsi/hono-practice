@@ -1,6 +1,6 @@
 import { type Server, type ServerResponse, createServer } from "node:http";
 
-import { CliError } from "../cliError";
+import { CliError } from "../errors";
 
 const CODE_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 
