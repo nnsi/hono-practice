@@ -50,6 +50,7 @@ function createSessionRepository(): AdminSessionRepository {
       email: "admin@example.com",
       name: "Admin",
       expiresAt: new Date(Date.now() + ADMIN_SESSION_TTL_MS),
+      issuedForCli: false,
     }),
     revokeAdminSessionByToken: vi.fn().mockResolvedValue(undefined),
   };

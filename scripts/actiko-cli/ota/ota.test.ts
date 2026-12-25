@@ -125,7 +125,7 @@ function writeEnv(file: string, text = ENV_TEXT) {
   fs.writeFileSync(file, text);
 }
 
-function execute(
+async function execute(
   argv: string[],
   overrides: Partial<Responses> = {},
   repoRoot = root,
@@ -134,7 +134,7 @@ function execute(
   const calls: Call[] = [];
   const out: string[] = [];
   const err: string[] = [];
-  const code = runCli(argv, {
+  const code = await runCli(argv, {
     repoRoot,
     cwd: repoRoot,
     env: { PATH: "/bin", EXPO_TOKEN: "secret-token" },
@@ -152,6 +152,12 @@ function execute(
       if (!respond) throw new Error(`unexpected command: ${key}`);
       return respond();
     },
+    fetch: () => {
+      throw new Error("ota must not call fetch");
+    },
+    openBrowser: () => {
+      throw new Error("ota must not open a browser");
+    },
     out: (line) => out.push(line),
     err: (line) => err.push(line),
   });
@@ -168,21 +174,24 @@ function execute(
 
 const IOS = ["ota", "stg", "--platform", "ios", "--message", "変更の要約"];
 
-function expectStopped(result: ReturnType<typeof execute>, reason: string) {
+function expectStopped(
+  result: Awaited<ReturnType<typeof execute>>,
+  reason: string,
+) {
   expect(result.err).toContain(reason);
   expect(result.code).toBe(1);
   expect(result.published).toBe(0);
 }
 
-function expectNoEnvValues(result: ReturnType<typeof execute>) {
+function expectNoEnvValues(result: Awaited<ReturnType<typeof execute>>) {
   for (const value of [...Object.values(ENV_VALUES), "secret-token"]) {
     expect(`${result.out}\n${result.err}`).not.toContain(value);
   }
 }
 
 describe("actiko ota stg: 配信", () => {
-  it("すべての確認のあとに eas update を 1 回だけ起動する", () => {
-    const result = execute(IOS);
+  it("すべての確認のあとに eas update を 1 回だけ起動する", async () => {
+    const result = await execute(IOS);
 
     expect(result.err).toBe("");
     expect(result.code).toBe(0);
@@ -213,8 +222,8 @@ describe("actiko ota stg: 配信", () => {
     );
   });
 
-  it.each(["ios", "android"])("eas update へ渡す引数: %s", (platform) => {
-    const result = execute(
+  it.each(["ios", "android"])("eas update へ渡す引数: %s", async (platform) => {
+    const result = await execute(
       ["ota", "stg", "--platform", platform, "--message", "a $(b) 'c'"],
       {
         "eas build:list": () =>
@@ -243,8 +252,8 @@ describe("actiko ota stg: 配信", () => {
     expect(call?.env).toMatchObject(ENV_VALUES);
   });
 
-  it("Update ID と Dashboard URL を出し、端末への反映は未確認と示す", () => {
-    const result = execute(IOS);
+  it("Update ID と Dashboard URL を出し、端末への反映は未確認と示す", async () => {
+    const result = await execute(IOS);
 
     expect(result.out).toContain("Update ID: update-id");
     expect(result.out).toContain(
@@ -254,8 +263,8 @@ describe("actiko ota stg: 配信", () => {
     expectNoEnvValues(result);
   });
 
-  it("JSON の前に警告の行が混ざっても結果を読む", () => {
-    const result = execute(IOS, {
+  it("JSON の前に警告の行が混ざっても結果を読む", async () => {
+    const result = await execute(IOS, {
       "eas update": () =>
         ok(`warning: something\n${JSON.stringify([makeUpdate()], null, 2)}\n`),
     });
@@ -264,8 +273,8 @@ describe("actiko ota stg: 配信", () => {
     expect(result.out).toContain("Update ID: update-id");
   });
 
-  it("--dry-run では確認結果を出し、配信しない", () => {
-    const result = execute([...IOS, "--dry-run"]);
+  it("--dry-run では確認結果を出し、配信しない", async () => {
+    const result = await execute([...IOS, "--dry-run"]);
 
     expect(result.code).toBe(0);
     expect(result.published).toBe(0);
@@ -276,8 +285,8 @@ describe("actiko ota stg: 配信", () => {
     expectNoEnvValues(result);
   });
 
-  it("eas update が失敗しても再実行しない", () => {
-    const result = execute(IOS, {
+  it("eas update が失敗しても再実行しない", async () => {
+    const result = await execute(IOS, {
       "eas update": () =>
         fail({ stderr: `boom ${ENV_VALUES.EAS_OWNER} secret-token` }),
     });
@@ -293,8 +302,8 @@ describe("actiko ota stg: 配信", () => {
     ["platform", [makeUpdate({ platform: "android" })]],
     ["runtimeVersion", [makeUpdate({ runtimeVersion: "9" })]],
     ["件数", [makeUpdate(), makeUpdate({ platform: "web" })]],
-  ])("配信結果の %s が期待と違えば失敗にする", (_, updates) => {
-    const result = execute(IOS, { "eas update": () => ok(updates) });
+  ])("配信結果の %s が期待と違えば失敗にする", async (_, updates) => {
+    const result = await execute(IOS, { "eas update": () => ok(updates) });
 
     expect(result.code).toBe(1);
     expect(result.published).toBe(1);
@@ -306,8 +315,8 @@ describe("actiko ota stg: 配信", () => {
     "",
     "[]",
     "not json",
-  ])("配信結果を読めなければ失敗にする: %j", (stdout) => {
-    const result = execute(IOS, { "eas update": () => ok(stdout) });
+  ])("配信結果を読めなければ失敗にする: %j", async (stdout) => {
+    const result = await execute(IOS, { "eas update": () => ok(stdout) });
 
     expect(result.code).toBe(1);
     expect(result.published).toBe(1);
@@ -333,16 +342,16 @@ describe("actiko ota stg: 引数", () => {
     ["build ID でない --build=", [...IOS, "--build=latest"]],
     ["不明なコマンド", ["build"]],
     ["コマンドなし", []],
-  ])("使い方を出して 0 以外で終わる: %s", (_, argv) => {
-    const result = execute(argv);
+  ])("使い方を出して 0 以外で終わる: %s", async (_, argv) => {
+    const result = await execute(argv);
 
     expect(result.code).toBe(2);
     expect(result.err).toContain("使い方:");
     expect(result.calls).toEqual([]);
   });
 
-  it("--help は使い方を出して 0 で終わる", () => {
-    const result = execute(["ota", "--help"]);
+  it("--help は使い方を出して 0 で終わる", async () => {
+    const result = await execute(["ota", "--help"]);
 
     expect(result.code).toBe(0);
     expect(result.out).toContain("使い方:");
@@ -350,10 +359,10 @@ describe("actiko ota stg: 引数", () => {
 });
 
 describe("actiko ota stg: 環境変数ファイル", () => {
-  it("worktree に無ければ本体の作業ツリーのファイルを使う", () => {
+  it("worktree に無ければ本体の作業ツリーのファイルを使う", async () => {
     const worktree = path.join(root, "worktrees/x");
     fs.mkdirSync(worktree, { recursive: true });
-    const result = execute(
+    const result = await execute(
       IOS,
       {
         "git rev-parse --git-common-dir": () => ok(`${root}/.git\n`),
@@ -365,32 +374,32 @@ describe("actiko ota stg: 環境変数ファイル", () => {
     expect(result.find("eas update")[0]?.env).toMatchObject(ENV_VALUES);
   });
 
-  it("--env-file を優先する", () => {
+  it("--env-file を優先する", async () => {
     writeEnv(path.join(root, "other.env"), `${ENV_TEXT}\nEXTRA=1`);
-    const result = execute([...IOS, "--env-file", "other.env"]);
+    const result = await execute([...IOS, "--env-file", "other.env"]);
 
     expect(result.code).toBe(0);
     expect(result.find("eas update")[0]?.env.EXTRA).toBe("1");
   });
 
-  it("どこにも無ければ止める", () => {
+  it("どこにも無ければ止める", async () => {
     fs.rmSync(path.join(root, "apps/mobile/.env"));
-    expectStopped(execute(IOS), "apps/mobile/.env がありません");
+    expectStopped(await execute(IOS), "apps/mobile/.env がありません");
   });
 
-  it("--env-file のファイルが無ければ、既定のファイルに戻らず止める", () => {
+  it("--env-file のファイルが無ければ、既定のファイルに戻らず止める", async () => {
     expectStopped(
-      execute([...IOS, "--env-file", "missing.env"]),
+      await execute([...IOS, "--env-file", "missing.env"]),
       "--env-file のファイルがありません",
     );
   });
 
-  it("必要な変数が無ければ、値を出さずに止める", () => {
+  it("必要な変数が無ければ、値を出さずに止める", async () => {
     writeEnv(
       path.join(root, "apps/mobile/.env"),
       `EAS_PROJECT_ID=${ENV_VALUES.EAS_PROJECT_ID}`,
     );
-    const result = execute(IOS);
+    const result = await execute(IOS);
 
     expectStopped(result, "EAS_OWNER が");
     expectNoEnvValues(result);
@@ -405,29 +414,34 @@ describe("actiko ota stg: 作業ツリー", () => {
     "M  pnpm-lock.yaml",
     " D patches/x.patch",
     "?? apps/mobile/src/日本語.ts",
-  ])("配信に入る未コミットの変更で止める: %s", (entry) => {
+  ])("配信に入る未コミットの変更で止める: %s", async (entry) => {
     expectStopped(
-      execute(IOS, { "git status": () => ok(`?? docs/x.md\0${entry}\0`) }),
+      await execute(IOS, {
+        "git status": () => ok(`?? docs/x.md\0${entry}\0`),
+      }),
       entry.slice(3),
     );
   });
 
-  it("配信に入らない変更では止めない", () => {
-    const result = execute(IOS, {
+  it("配信に入らない変更では止めない", async () => {
+    const result = await execute(IOS, {
       "git status": () =>
         ok("?? docs/diary-cc-logs/a.md\0 M apps/backend/app.ts\0"),
     });
     expect(result.code).toBe(0);
   });
 
-  it("git の失敗で止める", () => {
-    expectStopped(execute(IOS, { "git status": () => fail() }), "git status");
+  it("git の失敗で止める", async () => {
+    expectStopped(
+      await execute(IOS, { "git status": () => fail() }),
+      "git status",
+    );
   });
 });
 
 describe("actiko ota stg: 基準 build", () => {
-  it("一覧の順序によらず最新の build を使う", () => {
-    const result = execute(IOS, {
+  it("一覧の順序によらず最新の build を使う", async () => {
+    const result = await execute(IOS, {
       "eas build:list": () =>
         ok([
           makeBuild({
@@ -440,8 +454,8 @@ describe("actiko ota stg: 基準 build", () => {
     expect(result.find("git diff")[0]?.args).toContain(BASE);
   });
 
-  it("--build の build を基準にする", () => {
-    const result = execute([...IOS, "--build", BUILD_ID], {
+  it("--build の build を基準にする", async () => {
+    const result = await execute([...IOS, "--build", BUILD_ID], {
       "eas build:view": () => ok(makeBuild({ gitCommitHash: OLD_BASE })),
     });
 
@@ -461,9 +475,9 @@ describe("actiko ota stg: 基準 build", () => {
     ["platform が android", { platform: "ANDROID" }],
     ["状態が ERRORED", { status: "ERRORED" }],
     ["別のプロジェクト", { app: { ...makeBuild().app, id: "other" } }],
-  ])("--build が条件に合わなければ止める: %s", (reason, overrides) => {
+  ])("--build が条件に合わなければ止める: %s", async (reason, overrides) => {
     expectStopped(
-      execute([...IOS, "--build", BUILD_ID], {
+      await execute([...IOS, "--build", BUILD_ID], {
         "eas build:view": () => ok(makeBuild(overrides)),
       }),
       reason,
@@ -485,20 +499,23 @@ describe("actiko ota stg: 基準 build", () => {
       ok([makeBuild({ runtime: undefined })]),
       "runtimeVersion を取得できません",
     ],
-  ])("基準 build を特定できなければ止める: %s", (_, response, reason) => {
-    expectStopped(execute(IOS, { "eas build:list": () => response }), reason);
+  ])("基準 build を特定できなければ止める: %s", async (_, response, reason) => {
+    expectStopped(
+      await execute(IOS, { "eas build:list": () => response }),
+      reason,
+    );
   });
 
-  it("commit がローカルに無ければ止める", () => {
+  it("commit がローカルに無ければ止める", async () => {
     expectStopped(
-      execute(IOS, { "git cat-file": () => fail() }),
+      await execute(IOS, { "git cat-file": () => fail() }),
       "ローカルにありません",
     );
   });
 
-  it("未ログインならログイン操作をせずに止める", () => {
+  it("未ログインならログイン操作をせずに止める", async () => {
     // eas は JSON 出力へ切り替える前のエラーを stdout に書く
-    const result = execute(IOS, {
+    const result = await execute(IOS, {
       "eas build:list": () =>
         fail({
           stdout:
@@ -513,16 +530,18 @@ describe("actiko ota stg: 基準 build", () => {
 });
 
 describe("actiko ota stg: 互換性", () => {
-  it("runtimeVersion が違えば止める", () => {
+  it("runtimeVersion が違えば止める", async () => {
     expectStopped(
-      execute(IOS, { "expo config": () => ok({ runtimeVersion: "2.0.0" }) }),
+      await execute(IOS, {
+        "expo config": () => ok({ runtimeVersion: "2.0.0" }),
+      }),
       "runtimeVersion が一致しません",
     );
   });
 
-  it("platform 別の runtimeVersion を優先して照合する", () => {
+  it("platform 別の runtimeVersion を優先して照合する", async () => {
     expectStopped(
-      execute(IOS, {
+      await execute(IOS, {
         "expo config": () =>
           ok({ runtimeVersion: RUNTIME, ios: { runtimeVersion: "2.0.0" } }),
       }),
@@ -534,8 +553,8 @@ describe("actiko ota stg: 互換性", () => {
     ["失敗", fail({ stderr: ENV_VALUES.BUNDLE_ID })],
     ["値なし", ok({})],
     ["policy", ok({ runtimeVersion: { policy: "appVersion" } })],
-  ])("runtimeVersion を解決できなければ止める: %s", (_, response) => {
-    const result = execute(IOS, { "expo config": () => response });
+  ])("runtimeVersion を解決できなければ止める: %s", async (_, response) => {
+    const result = await execute(IOS, { "expo config": () => response });
 
     expectStopped(result, "app.config.ts");
     expectNoEnvValues(result);
@@ -544,8 +563,8 @@ describe("actiko ota stg: 互換性", () => {
   it.each([
     "pnpm-lock.yaml",
     "apps/mobile/ios/日本語.swift",
-  ])("native 変更があればファイル名を出して止める: %s", (file) => {
-    const result = execute(IOS, {
+  ])("native 変更があればファイル名を出して止める: %s", async (file) => {
+    const result = await execute(IOS, {
       "git diff": () => ok(`apps/mobile/src/a.ts\0${file}\0`),
     });
 
@@ -553,8 +572,8 @@ describe("actiko ota stg: 互換性", () => {
     expect(result.err).not.toContain("apps/mobile/src/a.ts");
   });
 
-  it("差分を取得できなければ止める", () => {
-    expectStopped(execute(IOS, { "git diff": () => fail() }), "git diff");
+  it("差分を取得できなければ止める", async () => {
+    expectStopped(await execute(IOS, { "git diff": () => fail() }), "git diff");
   });
 });
 
@@ -569,9 +588,9 @@ describe("actiko ota stg: 利用枠", () => {
     ["帯域の超過", makeUsage({ bandwidthOverage: { usedBytes: 1 } })],
     ["帯域の超過料金", makeUsage({ bandwidthOverage: { costCents: 1 } })],
     ["超過料金の合計", makeUsage({ overageCostCents: 1 })],
-  ])("上限以上か超過なら止める: %s", (_, usage) => {
+  ])("上限以上か超過なら止める: %s", async (_, usage) => {
     expectStopped(
-      execute(IOS, { "eas account:usage": () => ok(usage) }),
+      await execute(IOS, { "eas account:usage": () => ok(usage) }),
       "上限に達しているか、超過しています",
     );
   });
@@ -580,15 +599,15 @@ describe("actiko ota stg: 利用枠", () => {
     ["JSON でない", "oops"],
     ["updates が無い", {}],
     ["上限が 0", makeUsage({ updaters: { limit: 0 } })],
-  ])("解釈できなければ止める: %s", (_, usage) => {
+  ])("解釈できなければ止める: %s", async (_, usage) => {
     expectStopped(
-      execute(IOS, { "eas account:usage": () => ok(usage) }),
+      await execute(IOS, { "eas account:usage": () => ok(usage) }),
       "利用枠を解釈できません",
     );
   });
 
-  it("取得に失敗したら、アカウント名を伏せて止める", () => {
-    const result = execute(IOS, {
+  it("取得に失敗したら、アカウント名を伏せて止める", async () => {
+    const result = await execute(IOS, {
       "eas account:usage": () =>
         fail({ stderr: `Account "${ENV_VALUES.EAS_OWNER}" not found` }),
     });

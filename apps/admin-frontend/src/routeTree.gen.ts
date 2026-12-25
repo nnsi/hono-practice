@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as UsersRouteImport } from './routes/users'
 import { Route as ContactsRouteImport } from './routes/contacts'
+import { Route as CliLoginRouteImport } from './routes/cli-login'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as UsersIdRouteImport } from './routes/users_.$id'
 import { Route as ContactsIdRouteImport } from './routes/contacts_.$id'
@@ -23,6 +24,11 @@ const UsersRoute = UsersRouteImport.update({
 const ContactsRoute = ContactsRouteImport.update({
   id: '/contacts',
   path: '/contacts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CliLoginRoute = CliLoginRouteImport.update({
+  id: '/cli-login',
+  path: '/cli-login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -43,6 +49,7 @@ const ContactsIdRoute = ContactsIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cli-login': typeof CliLoginRoute
   '/contacts': typeof ContactsRoute
   '/users': typeof UsersRoute
   '/contacts/$id': typeof ContactsIdRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cli-login': typeof CliLoginRoute
   '/contacts': typeof ContactsRoute
   '/users': typeof UsersRoute
   '/contacts/$id': typeof ContactsIdRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cli-login': typeof CliLoginRoute
   '/contacts': typeof ContactsRoute
   '/users': typeof UsersRoute
   '/contacts_/$id': typeof ContactsIdRoute
@@ -65,15 +74,24 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contacts' | '/users' | '/contacts/$id' | '/users/$id'
+  fullPaths:
+    '/' | '/cli-login' | '/contacts' | '/users' | '/contacts/$id' | '/users/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contacts' | '/users' | '/contacts/$id' | '/users/$id'
+  to:
+    '/' | '/cli-login' | '/contacts' | '/users' | '/contacts/$id' | '/users/$id'
   id:
-    '__root__' | '/' | '/contacts' | '/users' | '/contacts_/$id' | '/users_/$id'
+    | '__root__'
+    | '/'
+    | '/cli-login'
+    | '/contacts'
+    | '/users'
+    | '/contacts_/$id'
+    | '/users_/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CliLoginRoute: typeof CliLoginRoute
   ContactsRoute: typeof ContactsRoute
   UsersRoute: typeof UsersRoute
   ContactsIdRoute: typeof ContactsIdRoute
@@ -94,6 +112,13 @@ declare module '@tanstack/react-router' {
       path: '/contacts'
       fullPath: '/contacts'
       preLoaderRoute: typeof ContactsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cli-login': {
+      id: '/cli-login'
+      path: '/cli-login'
+      fullPath: '/cli-login'
+      preLoaderRoute: typeof CliLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -122,6 +147,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CliLoginRoute: CliLoginRoute,
   ContactsRoute: ContactsRoute,
   UsersRoute: UsersRoute,
   ContactsIdRoute: ContactsIdRoute,

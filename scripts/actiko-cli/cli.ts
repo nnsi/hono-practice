@@ -1,19 +1,21 @@
+import { ADMIN_USAGE, runAdmin } from "./admin/commands";
 import { CliError, UsageError } from "./errors";
 import { OTA_USAGE, runOta } from "./ota/command";
 import type { CliDeps } from "./types";
 
 type Command = {
   usage: string;
-  run: (args: string[], deps: CliDeps) => void;
+  run: (args: string[], deps: CliDeps) => void | Promise<void>;
 };
 
 const COMMANDS = new Map<string, Command>([
+  ["admin", { usage: ADMIN_USAGE, run: runAdmin }],
   ["ota", { usage: OTA_USAGE, run: runOta }],
 ]);
 
 const USAGE = [...COMMANDS.values()].map(({ usage }) => usage).join("\n\n");
 
-export function runCli(argv: string[], deps: CliDeps): number {
+export async function runCli(argv: string[], deps: CliDeps): Promise<number> {
   const [name, ...args] = argv;
   if (name === "--help" || name === "-h") {
     deps.out(USAGE);
@@ -35,7 +37,7 @@ export function runCli(argv: string[], deps: CliDeps): number {
   }
 
   try {
-    command.run(args, deps);
+    await command.run(args, deps);
     return 0;
   } catch (error) {
     if (error instanceof UsageError) {
@@ -45,7 +47,7 @@ export function runCli(argv: string[], deps: CliDeps): number {
     }
     if (error instanceof CliError) {
       deps.err(`中止: ${error.message}`);
-      return 1;
+      return error.exitCode;
     }
     throw error;
   }

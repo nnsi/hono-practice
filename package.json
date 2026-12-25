@@ -14,7 +14,7 @@
     "guard:hardcoded-japanese": "node scripts/check-hardcoded-japanese.js",
     "guard:widget-schema": "node scripts/check-widget-schema.js",
     "ci-check": "pnpm run guard:backend && pnpm run guard:dates && pnpm run guard:color-opacity && pnpm run guard:hardcoded-japanese && pnpm run guard:widget-schema && node scripts/check-test-baseline.js && vitest run --reporter=dot && biome lint && pnpm run tsc",
-    "tsc": "tsgo --noEmit && pnpm --filter actiko-admin-frontend typecheck && pnpm --filter actiko-mobile typecheck",
+    "tsc": "tsgo --noEmit && tsgo --noEmit -p scripts/actiko-cli && pnpm --filter actiko-admin-frontend typecheck && pnpm --filter actiko-mobile typecheck",
     "lint": "biome lint",
     "fix": "biome check . --write --unsafe",
     "deploy:stg": "wrangler deploy --env stg",

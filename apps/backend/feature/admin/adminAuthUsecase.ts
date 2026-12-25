@@ -3,8 +3,16 @@ import type { OAuthVerify } from "@backend/feature/auth/oauthVerify";
 import { isLocalHost, isLocalOrigin } from "@backend/utils/isLocalOrigin";
 
 import { type AdminAuthConfig, isAdminEmailAllowed } from "./adminAccessPolicy";
+import type { AdminCliLoginCodeRepository } from "./adminCliLoginCodeRepository";
+import {
+  ADMIN_CLI_CODE_TTL_MS,
+  createCodeChallenge,
+} from "./adminCliLoginPolicy";
 import { ADMIN_SESSION_TTL_MS } from "./adminSessionPolicy";
-import type { AdminSessionRepository } from "./adminSessionRepository";
+import type {
+  AdminSession,
+  AdminSessionRepository,
+} from "./adminSessionRepository";
 
 type AdminIdentity = { email: string; name: string };
 type CreatedAdminSession = AdminIdentity & { token: string; expiresAt: Date };
@@ -14,10 +22,19 @@ export type AdminAuthUsecase = {
   devLogin(origin: string, host: string): Promise<CreatedAdminSession>;
   getSession(token: string | undefined): Promise<AdminIdentity>;
   logout(token: string | undefined): Promise<void>;
+  issueCliCode(
+    token: string | undefined,
+    codeChallenge: string,
+  ): Promise<{ code: string; expiresAt: Date }>;
+  exchangeCliCode(
+    code: string,
+    codeVerifier: string,
+  ): Promise<CreatedAdminSession>;
 };
 
 export function newAdminAuthUsecase(
   repository: AdminSessionRepository,
+  cliLoginCodeRepository: AdminCliLoginCodeRepository,
   verifyGoogle: OAuthVerify,
   config: AdminAuthConfig,
   now: () => number = Date.now,
@@ -25,14 +42,29 @@ export function newAdminAuthUsecase(
   const createSession = async (
     email: string,
     name: string,
+    options?: { issuedForCli: boolean },
   ): Promise<CreatedAdminSession> => {
     const expiresAt = new Date(now() + ADMIN_SESSION_TTL_MS);
     const { token } = await repository.createAdminSession(
       email,
       name,
       expiresAt,
+      options,
     );
     return { email, name, token, expiresAt };
+  };
+
+  const requireSession = async (
+    token: string | undefined,
+  ): Promise<AdminSession> => {
+    if (!token) throw new UnauthorizedError("unauthorized");
+    const session = await repository.findActiveAdminSessionByToken(token);
+    if (!session) throw new UnauthorizedError("unauthorized");
+    if (!isAdminEmailAllowed(session.email, config)) {
+      await repository.revokeAdminSessionByToken(token);
+      throw new UnauthorizedError("unauthorized");
+    }
+    return session;
   };
 
   return {
@@ -63,18 +95,44 @@ export function newAdminAuthUsecase(
     },
 
     async getSession(token) {
-      if (!token) throw new UnauthorizedError("unauthorized");
-      const session = await repository.findActiveAdminSessionByToken(token);
-      if (!session) throw new UnauthorizedError("unauthorized");
-      if (!isAdminEmailAllowed(session.email, config)) {
-        await repository.revokeAdminSessionByToken(token);
-        throw new UnauthorizedError("unauthorized");
-      }
+      const session = await requireSession(token);
       return { email: session.email, name: session.name };
     },
 
     async logout(token) {
       if (token) await repository.revokeAdminSessionByToken(token);
+    },
+
+    async issueCliCode(token, codeChallenge) {
+      const session = await requireSession(token);
+      // CLI のセッションでコードを発行できると、漏れたトークンで
+      // 有効期限を無限に延ばせてしまう
+      if (session.issuedForCli) {
+        throw new AppError("Browser session required", 403);
+      }
+      const expiresAt = new Date(now() + ADMIN_CLI_CODE_TTL_MS);
+      const code = await cliLoginCodeRepository.createAdminCliLoginCode({
+        email: session.email,
+        name: session.name,
+        codeChallenge,
+        expiresAt,
+      });
+      return { code, expiresAt };
+    },
+
+    async exchangeCliCode(code, codeVerifier) {
+      const identity = await cliLoginCodeRepository.consumeAdminCliLoginCode(
+        code,
+        await createCodeChallenge(codeVerifier),
+        new Date(now()),
+      );
+      // 期限切れ・使用済み・verifier 不一致は区別せずに返す
+      if (!identity || !isAdminEmailAllowed(identity.email, config)) {
+        throw new UnauthorizedError("invalid code");
+      }
+      return createSession(identity.email, identity.name, {
+        issuedForCli: true,
+      });
     },
   };
 }

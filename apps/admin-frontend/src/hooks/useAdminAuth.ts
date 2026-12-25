@@ -41,15 +41,19 @@ async function fetchAdminSession(): Promise<AdminUser | null> {
   return isAdminUser(value) ? value : null;
 }
 
-export function useAdminAuth(): AdminAuthState {
-  const queryClient = useQueryClient();
-  const [isActionLoading, setIsActionLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const sessionQuery = useQuery({
+export function useAdminSession() {
+  return useQuery({
     queryKey: ADMIN_SESSION_QUERY_KEY,
     queryFn: fetchAdminSession,
     retry: false,
   });
+}
+
+export function useAdminAuth(): AdminAuthState {
+  const queryClient = useQueryClient();
+  const [isActionLoading, setIsActionLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const sessionQuery = useAdminSession();
   const user = sessionQuery.data ?? null;
 
   useEffect(() => {

@@ -3,11 +3,14 @@ import { hashWithSHA256 } from "@backend/lib/hash";
 import { adminSessions } from "@infra/drizzle/schema";
 import { and, eq, gt, isNull } from "drizzle-orm";
 
+import { createOpaqueToken } from "./adminOpaqueToken";
+
 export type AdminSession = {
   id: string;
   email: string;
   name: string;
   expiresAt: Date;
+  issuedForCli: boolean;
 };
 
 export type AdminSessionRepository = {
@@ -15,6 +18,7 @@ export type AdminSessionRepository = {
     email: string,
     name: string,
     expiresAt: Date,
+    options?: { issuedForCli: boolean },
   ) => Promise<{ token: string; session: AdminSession }>;
   findActiveAdminSessionByToken: (
     token: string,
@@ -22,26 +26,22 @@ export type AdminSessionRepository = {
   revokeAdminSessionByToken: (token: string) => Promise<void>;
 };
 
-function createOpaqueToken(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(32));
-  let binary = "";
-  for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary)
-    .replaceAll("+", "-")
-    .replaceAll("/", "_")
-    .replace(/=+$/, "");
-}
-
 export function newAdminSessionRepository(
   db: QueryExecutor,
 ): AdminSessionRepository {
   return {
-    async createAdminSession(email, name, expiresAt) {
+    async createAdminSession(email, name, expiresAt, options) {
       const token = createOpaqueToken();
       const tokenHash = await hashWithSHA256(token);
       const [row] = await db
         .insert(adminSessions)
-        .values({ tokenHash, email, name, expiresAt })
+        .values({
+          tokenHash,
+          email,
+          name,
+          expiresAt,
+          issuedForCli: options?.issuedForCli ?? false,
+        })
         .returning();
       return {
         token,
@@ -50,6 +50,7 @@ export function newAdminSessionRepository(
           email: row.email,
           name: row.name,
           expiresAt: row.expiresAt,
+          issuedForCli: row.issuedForCli,
         },
       };
     },
@@ -69,6 +70,7 @@ export function newAdminSessionRepository(
             email: row.email,
             name: row.name,
             expiresAt: row.expiresAt,
+            issuedForCli: row.issuedForCli,
           }
         : undefined;
     },

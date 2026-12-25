@@ -17,6 +17,14 @@ export type CliDeps = {
   cwd: string;
   env: NodeJS.ProcessEnv;
   run: RunCommand;
+  fetch: typeof fetch;
+  openBrowser: (url: string) => void;
   out: (line: string) => void;
   err: (line: string) => void;
 };
+
+/** admin のコマンドが使う依存。外部コマンドの実行は含めない */
+export type AdminDeps = Pick<
+  CliDeps,
+  "repoRoot" | "env" | "fetch" | "openBrowser" | "out"
+>;

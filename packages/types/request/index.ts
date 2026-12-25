@@ -1,4 +1,5 @@
 export * from "./ActivityIconUploadRequest";
+export * from "./AdminCliAuthRequest";
 export * from "./AdminGoogleAuthRequest";
 export * from "./AppleLoginRequest";
 export * from "./BatchRequest";
