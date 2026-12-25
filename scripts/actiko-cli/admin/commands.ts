@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { CliError, UsageError } from "../errors";
 import type { AdminDeps } from "../types";
-import { createAdminApiClient, loginRequiredError } from "./apiClient";
+import { requireAdminApiClient } from "./apiClient";
 import {
   type AdminEnvironment,
   parseEnvironment,
@@ -13,12 +13,8 @@ import {
 } from "./environment";
 import { loginWithBrowser, loginWithDevBypass } from "./login";
 import { type ReadCommand, parseReadCommand } from "./readCommands";
-import {
-  deleteSession,
-  loadSession,
-  saveSession,
-  sessionFilePath,
-} from "./sessionStore";
+import { deleteSession, saveSession, sessionFilePath } from "./sessionStore";
+import { USERS_USAGE, USER_WRITE_COMMANDS } from "./users";
 
 export const ADMIN_USAGE = `使い方:
   pnpm actiko admin login  --env <local|stg|production>  管理者としてログインする
@@ -33,8 +29,10 @@ export const ADMIN_USAGE = `使い方:
   pnpm actiko admin errors client <web|ios|android>      直近 24 時間のクライアントエラー
   pnpm actiko admin errors api <5xx|400>                 直近 24 時間の API エラー
 
-参照系 (dashboard / users / contacts / errors) にも --env が必要です。--json を付けると
+参照系 (dashboard / users list / users show / contacts / errors) にも --env が必要です。--json を付けると
 API の応答を JSON で出します。パイプに渡すときは pnpm --silent actiko ... で実行してください。
+
+${USERS_USAGE}
 
 --env は省略できません。接続先の設定は docs/ops/actiko-cli.md を参照してください。`;
 
@@ -55,24 +53,6 @@ async function login(
     token,
   });
   deps.out(`${environment} に ${email} としてログインしました`);
-}
-
-/** 保存済みのセッションで API を呼ぶ。未ログインなら再ログインを案内する */
-export async function requireAdminApiClient(
-  environment: AdminEnvironment,
-  deps: AdminDeps,
-) {
-  const session = await loadSession(sessionFilePath(environment, deps.env));
-  if (!session) {
-    throw loginRequiredError(environment, "ログインしていません");
-  }
-  if (session.apiUrl !== resolveApiUrl(environment, deps)) {
-    throw loginRequiredError(
-      environment,
-      `保存済みのセッションは別の接続先 (${session.apiUrl}) のものです`,
-    );
-  }
-  return createAdminApiClient(deps, environment, session);
 }
 
 async function whoami(
@@ -166,11 +146,17 @@ function resolveCommand({ values, positionals }: CommandLine) {
 }
 
 export async function runAdmin(argv: string[], deps: AdminDeps): Promise<void> {
-  const commandLine = parseCommandLine(argv);
-  const command = resolveCommand(commandLine);
-  const environment = parseEnvironment(commandLine.values.env);
   try {
-    await command(environment, deps);
+    // 変更系は固有のオプションを持つため、引数を自分で解釈する
+    const writeCommand =
+      argv[0] === "users" ? USER_WRITE_COMMANDS.get(argv[1] ?? "") : undefined;
+    if (writeCommand) {
+      await writeCommand(argv.slice(2), deps);
+      return;
+    }
+    const commandLine = parseCommandLine(argv);
+    const command = resolveCommand(commandLine);
+    await command(parseEnvironment(commandLine.values.env), deps);
   } catch (error) {
     if (error instanceof CliError || error instanceof UsageError) throw error;
     // 想定外のエラーの本文には要求の内容が混じりうるため、種類だけを出す

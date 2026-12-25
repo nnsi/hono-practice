@@ -1,9 +1,13 @@
 import type { z } from "zod";
 
-import { CliError } from "../errors";
+import { CliError, RequestRejectedError } from "../errors";
 import type { AdminDeps } from "../types";
-import type { AdminEnvironment } from "./environment";
-import type { StoredSession } from "./sessionStore";
+import { type AdminEnvironment, resolveApiUrl } from "./environment";
+import {
+  type StoredSession,
+  loadSession,
+  sessionFilePath,
+} from "./sessionStore";
 
 const EXIT_UNAUTHENTICATED = 3;
 const REQUEST_TIMEOUT_MS = 30_000;
@@ -12,7 +16,7 @@ export function loginRequiredError(
   environment: AdminEnvironment,
   reason: string,
 ): CliError {
-  return new CliError(
+  return new RequestRejectedError(
     `${reason}。pnpm actiko admin login --env ${environment} でログインしてください`,
     EXIT_UNAUTHENTICATED,
   );
@@ -69,7 +73,9 @@ export async function apiError(response: Response): Promise<CliError> {
     typeof body.message === "string"
       ? `: ${body.message}`
       : "";
-  return new CliError(`API エラー (${response.status})${message}`);
+  // 5xx は処理の途中で失敗した可能性があるため、断られたとはみなさない
+  const ErrorType = response.status < 500 ? RequestRejectedError : CliError;
+  return new ErrorType(`API エラー (${response.status})${message}`);
 }
 
 /** 管理者セッションつきの API 呼び出し。admin のコマンドはこれを使う */
@@ -95,4 +101,22 @@ export function createAdminApiClient(
       return readJson(response, schema);
     },
   };
+}
+
+/** 保存済みのセッションで API を呼ぶ。未ログインなら再ログインを案内する */
+export async function requireAdminApiClient(
+  environment: AdminEnvironment,
+  deps: AdminDeps,
+) {
+  const session = await loadSession(sessionFilePath(environment, deps.env));
+  if (!session) {
+    throw loginRequiredError(environment, "ログインしていません");
+  }
+  if (session.apiUrl !== resolveApiUrl(environment, deps)) {
+    throw loginRequiredError(
+      environment,
+      `保存済みのセッションは別の接続先 (${session.apiUrl}) のものです`,
+    );
+  }
+  return createAdminApiClient(deps, environment, session);
 }
