@@ -146,11 +146,10 @@ pnpm eas build --profile production --platform android
 
 ### OTA Update（JS バンドルのみ更新）
 
-ネイティブコードの変更がない場合、EAS Update で即時配信できる。
+ネイティブコードの変更がない場合、EAS Update で即時配信できる。リポジトリのルートで実行する（詳細は `docs/ops/mobile-ota.md`）。
 
 ```bash
-cd apps/mobile
-pnpm eas update --channel preview --message "変更内容の説明"
+pnpm actiko ota stg --platform ios --message "変更内容の説明"
 ```
 
 ## ビルドプロファイル一覧

@@ -3,59 +3,48 @@
 ## 前提
 
 - EAS Update は JS バンドルのみを差し替える（ネイティブ変更は含められない）
-- `EXPO_PUBLIC_*` 環境変数は Metro のバンドル時に JS に焼き込まれる
-- EAS クラウドビルドでは `eas env` に登録された変数が自動注入されるが、**ローカルからの `eas update` では自動注入されない**
-- `app.config.ts` が `BUNDLE_ID`, `EAS_PROJECT_ID`, `EAS_OWNER` を `process.env` から読むため、**ローカルで `eas` コマンドを実行する際はこれらも環境変数として渡す必要がある**（EAS クラウドビルドでは `eas env` に登録済みなので不要）
+- `EXPO_PUBLIC_*` 環境変数は Metro のバンドル時に JS に焼き込まれる。`eas update --environment preview` は、EAS の preview environment に登録された値を取得してバンドルに使う
+- `app.config.ts` は `BUNDLE_ID`, `EAS_PROJECT_ID`, `EAS_OWNER`, `APPLE_TEAM_ID` を `process.env` から読む。ローカルではこれらを `apps/mobile/.env` に置く（キーの例は `apps/mobile/.env.example`）
 
-## ローカルから OTA Update を配信する手順
+## stg (preview) へ OTA Update を配信する手順
 
-### 1. app.config.ts 用の環境変数をセット
-
-`eas` コマンドが `app.config.ts` を読み込むために必要。必要なキー一覧は `apps/mobile/.env.example` に記載されている。
+リポジトリのルートで、`pnpm install` 済みかつ EAS にログイン済みの状態で実行する。iOS と Android は 1 回ずつ分けて配信する。
 
 ```bash
-cd apps/mobile
-set -a && source .env && set +a
+# 確認だけ行い、配信しない
+pnpm actiko ota stg --platform ios --message "変更の要約" --dry-run
+
+# 配信する
+pnpm actiko ota stg --platform ios --message "変更の要約"
+pnpm actiko ota stg --platform android --message "変更の要約"
 ```
 
-`set -a` は以降の変数代入を自動で `export` するシェルオプション。`source .env` だけだとシェル変数にはなるが子プロセス（`eas-cli`）に渡らない。
+| オプション | 内容 |
+|---|---|
+| `--build <EAS build ID>` | 基準にする build。省略時は preview の最新の完了 build。端末に入っている build が最新でない場合に指定する |
+| `--env-file <path>` | 環境変数ファイル。省略時は `apps/mobile/.env`、無ければ本体の作業ツリーの同じファイル |
+| `--dry-run` | 確認結果を表示して終わる |
 
-### 2. EXPO_PUBLIC 環境変数を取得
+このコマンドは次を順に確かめ、どれかで止まれば理由を出して配信せずに終わる。
 
-```bash
-cd apps/mobile
-npx eas-cli env:list --environment preview
-```
+1. 環境変数ファイルを読める
+2. 配信に入る場所（`apps/mobile`、`packages`、`patches`、ルートの依存・設定）に未コミットの変更がない
+3. 基準 build と、その commit を特定できる
+4. 基準 build と `app.config.ts` の `runtimeVersion` が一致する
+5. 基準 build の commit から HEAD までに native 変更がない（判定は `scripts/mobile-ota-safety.js`）
+6. EAS Update の利用枠が上限に達しておらず、超過もない
 
-preview 以外の環境に配信する場合は `--environment` を変更する。
+すべて通ると `eas update` を `--clear-cache` 付きで 1 回だけ実行し、Update ID と Dashboard URL を表示する。失敗しても自動では再実行しない。配信が済んでいる可能性もあるので、Dashboard で確認してから再実行する。
 
-### 3. 環境変数を付けて配信
+native 変更か `runtimeVersion` の不一致で止まった場合、OTA では配信できない。新しい native build が必要になる（`docs/ops/mobile.md`）。
 
-手順2で取得した変数を環境変数としてセットして実行する（手順1の変数も必要）。
+環境変数の値は表示しない。ただし Dashboard URL には、EAS が返したアカウント名（`EAS_OWNER` と同じ）が含まれる。
 
-```bash
-# Android
-EXPO_PUBLIC_API_URL=<取得した値> \
-EXPO_PUBLIC_CONTACT_EMAIL=<取得した値> \
-EXPO_PUBLIC_GOOGLE_CLIENT_ID=<取得した値> \
-EXPO_PUBLIC_GOOGLE_CLIENT_ID_ANDROID=<取得した値> \
-EXPO_PUBLIC_GOOGLE_CLIENT_ID_IOS=<取得した値> \
-npx eas-cli update --channel preview --platform android --message "変更内容" --clear-cache
+このコマンドは production、web、`--platform all`、`eas build`、`eas submit` を扱わない。
 
-# iOS
-EXPO_PUBLIC_API_URL=<取得した値> \
-EXPO_PUBLIC_CONTACT_EMAIL=<取得した値> \
-EXPO_PUBLIC_GOOGLE_CLIENT_ID=<取得した値> \
-EXPO_PUBLIC_GOOGLE_CLIENT_ID_ANDROID=<取得した値> \
-EXPO_PUBLIC_GOOGLE_CLIENT_ID_IOS=<取得した値> \
-npx eas-cli update --channel preview --platform ios --message "変更内容"
-```
+## 反映確認
 
-**`--clear-cache` は初回または環境変数を変更した場合に必須（1回目の配信で付ければ2回目は不要）。** Metro キャッシュに環境変数なしのバンドルが残っていると、変数が焼き込まれないまま配信される。
-
-> **なぜ2回に分けるのか:** `--platform` は `android` / `ios` / `all` のいずれかしか受け付けない（カンマ区切り `android,ios` は非対応）。`all` を指定すると web バンドルも生成され、`assets/favicon.png` が空ファイルの場合に Jimp の MIME 判定エラーで失敗する。
-
-### 4. 反映確認
+コマンドは端末への反映までは確かめない。端末で確認する。
 
 `_layout.tsx` で `fetchUpdateAsync()` 成功後に `reloadAsync()` を呼んでいるため、**1回のコールドスタートで反映される**。起動中に update のダウンロード → 自動リロードが走る。
 
@@ -63,7 +52,7 @@ npx eas-cli update --channel preview --platform ios --message "変更内容"
 
 ## `--platform` を個別指定する理由
 
-`eas update` はデフォルトで全プラットフォーム（web/ios/android）のバンドルをエクスポートする。`assets/favicon.png` が空ファイルの場合、web 向けエクスポートで Jimp の MIME 判定エラーが出る。`--platform android` と `--platform ios` を個別に実行して web を除外する。
+`eas update` はデフォルトで全プラットフォーム（web/ios/android）のバンドルをエクスポートする。`assets/favicon.png` が空ファイルの場合、web 向けエクスポートで Jimp の MIME 判定エラーが出る。`--platform android` と `--platform ios` を個別に実行して web を除外する。`--platform` はカンマ区切りの複数指定もできない。
 
 ## トラブルシューティング
 
@@ -76,7 +65,7 @@ npx eas-cli update --channel preview --platform ios --message "変更内容"
 | `isEnabled: false` | expo-updates が無効 | app.json の plugins に `expo-updates` があるか確認、ネイティブリビルド |
 | `reason: "updatePreviouslyFailed"` | 過去の update 適用でクラッシュしたため、以降の同一 update をスキップ | アプリのデータを消去（設定 → アプリ → Actiko → ストレージ → データを消去）してから再試行。新しい update ID で配信すれば別 update として扱われる |
 | `reason: "noUpdateAvailableOnServer"` | サーバーに新しい update がない | 正常。最新の update が適用済み |
-| `EXPO_PUBLIC_API_URL is not set` | 環境変数なしでバンドルされた | 環境変数を付けて `--clear-cache` で再配信 |
+| `EXPO_PUBLIC_API_URL is not set` | 環境変数なしでバンドルされた | EAS の preview environment に変数が登録されているか `eas env:list --environment preview` で確認し、上の手順で再配信 |
 
 ### `updatePreviouslyFailed` のメカニズム
 
