@@ -47,13 +47,17 @@ export async function sendRequest(
   }
 }
 
+export function parseBody<T>(body: unknown, schema: z.ZodType<T>): T {
+  const parsed = schema.safeParse(body);
+  if (!parsed.success) throw new CliError("API の応答の形式が想定と違います");
+  return parsed.data;
+}
+
 export async function readJson<T>(
   response: Response,
   schema: z.ZodType<T>,
 ): Promise<T> {
-  const parsed = schema.safeParse(await response.json().catch(() => undefined));
-  if (!parsed.success) throw new CliError("API の応答の形式が想定と違います");
-  return parsed.data;
+  return parseBody(await response.json().catch(() => undefined), schema);
 }
 
 export async function apiError(response: Response): Promise<CliError> {
