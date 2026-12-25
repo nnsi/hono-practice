@@ -10,14 +10,54 @@
 pnpm actiko admin login  --env <local|stg|production>
 pnpm actiko admin whoami --env <local|stg|production>
 pnpm actiko admin logout --env <local|stg|production>
+
+pnpm actiko admin dashboard --env <env>
+pnpm actiko admin users list [--limit <1-100>] [--offset <0-10000>] --env <env>
+pnpm actiko admin users show <id> --env <env>
+pnpm actiko admin contacts list [--limit <1-100>] [--offset <0-10000>] --env <env>
+pnpm actiko admin contacts show <id> --env <env>
+pnpm actiko admin errors client <web|ios|android> --env <env>
+pnpm actiko admin errors api <5xx|400> --env <env>
 ```
 
-`--env` は必須で、既定値はない。
+`--env` は全コマンドで必須で、既定値はない。
+
+## ログイン
 
 - `local`: backend の dev-login を使う。`NODE_ENV=development` の backend を先に起動しておく。
 - `stg` / `production`: ブラウザで管理画面が開く。環境とアカウントを確かめて「CLI に許可」を押す。ブラウザは CLI と同じ端末で開く (戻り先が `127.0.0.1` のため)。
 
-セッションは 1 時間で切れる。切れたら `admin login` をやり直す。
+セッションは 1 時間で切れる。切れたら `admin login` をやり直す。`whoami` でログイン中のメールを確かめ、`logout` で失効させる。
+
+## 参照系のコマンド
+
+先に `admin login` を済ませておく。どれも読み取りだけで、データは変えない。
+
+| コマンド | 表示するもの | API |
+|---|---|---|
+| `dashboard` | 利用状況の件数、直近 24 時間の API とクライアントエラーの集計 | `GET /admin/dashboard` |
+| `users list` | ユーザーの ID・登録日・ログイン ID・名前 | `GET /admin/users` |
+| `users show <id>` | ユーザー、サブスクリプション、その変更履歴 | `GET /admin/users/:id` |
+| `contacts list` | 問い合わせの ID・受信日・メール・カテゴリ・内容の先頭 | `GET /admin/contacts` |
+| `contacts show <id>` | 問い合わせの全文、IP アドレス、ユーザー ID | `GET /admin/contacts/:id` |
+| `errors client <platform>` | 直近 24 時間のクライアントエラー (新しい順に 50 件まで) | `GET /admin/client-errors/:platform` |
+| `errors api <kind>` | 直近 24 時間の API エラー (新しい順に 50 件まで) | `GET /admin/api-errors/:kind` |
+
+- `<id>` は一覧に出る UUID。
+- 一覧は既定で先頭の 20 件。末尾に総件数と範囲を出し、続きがあれば次の `--offset` を標準エラーに案内する。
+- 日時は端末のタイムゾーンで表示する。
+- エラーの集計が取れないとき (backend に `CF_WORKERS_TOKEN` が無い、Analytics Engine の問い合わせに失敗した) も、API は 0 件として返す。`errors` の「エラーはありません」だけでは、エラーが無かったとは言い切れない。
+- 表示には利用者のメールアドレスや IP アドレスが含まれる。出力を共有・保存するときは扱いに注意する。
+
+### JSON で受け取る
+
+`--json` を付けると、API の応答を整形した JSON だけを標準出力に出す。案内とエラーは標準エラーに出る。
+
+pnpm は実行するコマンドの見出しを標準出力に出すため、パイプやファイルに渡すときは `--silent` を `actiko` の前に付ける。
+
+```sh
+pnpm --silent actiko admin users list --limit 100 --env stg --json | jq -r '.items[].loginId'
+```
 
 ## 接続先の設定
 
@@ -56,3 +96,5 @@ GitHub Actions の変数は `gh variable get VITE_API_URL_STG` で確認でき�
 ## コマンドを足すとき
 
 `scripts/actiko-cli/admin/commands.ts` の `requireAdminApiClient(environment, context)` で API クライアントを得て、`request(path, zodSchema, options)` を呼ぶ。cookie の付与、401 の案内、エラーの終了コードはここで処理される。
+
+参照系は `readCommands.ts` にパスと引数、`readSchemas.ts` に応答の形、`readViews.ts` に表示を足す。利用者が書いた文字列は `format.ts` の関数を通し、端末の制御文字を取り除いてから表示する。

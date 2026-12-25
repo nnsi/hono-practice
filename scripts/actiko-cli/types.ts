@@ -26,5 +26,5 @@ export type CliDeps = {
 /** admin のコマンドが使う依存。外部コマンドの実行は含めない */
 export type AdminDeps = Pick<
   CliDeps,
-  "repoRoot" | "env" | "fetch" | "openBrowser" | "out"
+  "repoRoot" | "env" | "fetch" | "openBrowser" | "out" | "err"
 >;
