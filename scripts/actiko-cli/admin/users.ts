@@ -296,16 +296,8 @@ async function deleteUser(argv: string[], deps: AdminDeps): Promise<void> {
   }
 }
 
-const COMMANDS = new Map([
+/** データを変えるコマンド。参照系の list / show は readCommands.ts にある */
+export const USER_WRITE_COMMANDS = new Map([
   ["set-subscription", setSubscription],
   ["delete", deleteUser],
 ]);
-
-export async function runUsers(argv: string[], deps: AdminDeps): Promise<void> {
-  const [name = "", ...args] = argv;
-  const command = COMMANDS.get(name);
-  if (!command) {
-    throw new UsageError(`不明なコマンドです: admin users ${name}`);
-  }
-  await command(args, deps);
-}
