@@ -1,10 +1,18 @@
 import { Hono } from "hono";
 
 import type { AppContext } from "@backend/context";
+import {
+  applyRateLimit,
+  loginRateLimitConfig,
+} from "@backend/middleware/rateLimitMiddleware";
 import { zValidator } from "@hono/zod-validator";
-import { AdminGoogleAuthRequestSchema } from "@packages/types/request";
+import {
+  AdminCliCodeRequestSchema,
+  AdminCliTokenRequestSchema,
+  AdminGoogleAuthRequestSchema,
+} from "@packages/types/request";
 
-import { assertAdminOrigin } from "./adminAccessPolicy";
+import { assertAdminOrigin, requireAdminOrigin } from "./adminAccessPolicy";
 import {
   type AdminAuthDependencies,
   resolveAdminAuthHandler,
@@ -31,6 +39,8 @@ export function createAdminAuthRoute(deps: AdminAuthDependencies = {}) {
     c.set("adminAuthHandler", resolveAdminAuthHandler(c.env, deps));
     return next();
   });
+
+  app.use("/cli-token", applyRateLimit(loginRateLimitConfig));
 
   return app
     .post(
@@ -65,7 +75,36 @@ export function createAdminAuthRoute(deps: AdminAuthDependencies = {}) {
       await c.var.adminAuthHandler.logout(token);
       clearAdminSessionCookie(c);
       return c.json({ ok: true });
-    });
+    })
+    .post(
+      "/cli-code",
+      zValidator("json", AdminCliCodeRequestSchema),
+      async (c) => {
+        requireAdminOrigin(
+          c.req.header("Origin"),
+          resolveAdminOriginConfig(c.env),
+        );
+        const result = await c.var.adminAuthHandler.issueCliCode(
+          getAdminSessionToken(c),
+          c.req.valid("json").codeChallenge,
+        );
+        c.header("Cache-Control", "no-store");
+        return c.json(result);
+      },
+    )
+    .post(
+      "/cli-token",
+      zValidator("json", AdminCliTokenRequestSchema),
+      async (c) => {
+        const { code, codeVerifier } = c.req.valid("json");
+        const result = await c.var.adminAuthHandler.exchangeCliCode(
+          code,
+          codeVerifier,
+        );
+        c.header("Cache-Control", "no-store");
+        return c.json(result);
+      },
+    );
 }
 
 export const adminAuthRoute = createAdminAuthRoute();

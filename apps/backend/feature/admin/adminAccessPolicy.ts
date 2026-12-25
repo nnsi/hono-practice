@@ -57,3 +57,12 @@ export function assertAdminOrigin(
     throw new AppError("Origin not allowed", 403);
   }
 }
+
+// Origin を送らないクライアントも拒否する。ブラウザでの操作だけを受け付ける endpoint 用
+export function requireAdminOrigin(
+  origin: string | undefined,
+  config: AdminOriginConfig,
+): void {
+  if (!origin) throw new AppError("Origin not allowed", 403);
+  assertAdminOrigin(origin, config);
+}

@@ -3,7 +3,7 @@ import { hc } from "hono/client";
 // biome-ignore lint/style/noRestrictedImports: Hono adapter boundary intentionally depends on AppType.
 import type { AppType } from "@backend/app";
 
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3456";
+export const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3456";
 
 let onUnauthorized: (() => void) | null = null;
 

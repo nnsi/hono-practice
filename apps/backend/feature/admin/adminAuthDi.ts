@@ -9,6 +9,7 @@ import {
 } from "./adminAccessPolicy";
 import { type AdminAuthHandler, newAdminAuthHandler } from "./adminAuthHandler";
 import { newAdminAuthUsecase } from "./adminAuthUsecase";
+import { newAdminCliLoginCodeRepository } from "./adminCliLoginCodeRepository";
 import {
   type AdminSessionRepository,
   newAdminSessionRepository,
@@ -45,6 +46,7 @@ export function resolveAdminAuthHandler(
   return newAdminAuthHandler(
     newAdminAuthUsecase(
       repository,
+      newAdminCliLoginCodeRepository(env.DB),
       dependencies.verifyGoogle ?? googleVerify,
       resolveAdminAuthConfig(env),
     ),
