@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { CliError, UsageError } from "../errors";
 import type { AdminDeps } from "../types";
-import { createAdminApiClient, loginRequiredError } from "./apiClient";
+import { requireAdminApiClient } from "./apiClient";
 import {
   type AdminEnvironment,
   parseEnvironment,
@@ -12,17 +12,15 @@ import {
   resolveApiUrl,
 } from "./environment";
 import { loginWithBrowser, loginWithDevBypass } from "./login";
-import {
-  deleteSession,
-  loadSession,
-  saveSession,
-  sessionFilePath,
-} from "./sessionStore";
+import { deleteSession, saveSession, sessionFilePath } from "./sessionStore";
+import { USERS_USAGE, runUsers } from "./users";
 
 export const ADMIN_USAGE = `使い方:
   pnpm actiko admin login  --env <local|stg|production>  管理者としてログインする
   pnpm actiko admin whoami --env <local|stg|production>  ログイン中の管理者を表示する
   pnpm actiko admin logout --env <local|stg|production>  セッションを失効させて削除する
+
+${USERS_USAGE}
 
 --env は省略できません。接続先の設定は docs/ops/actiko-cli.md を参照してください。`;
 
@@ -43,24 +41,6 @@ async function login(
     token,
   });
   deps.out(`${environment} に ${email} としてログインしました`);
-}
-
-/** 保存済みのセッションで API を呼ぶ。未ログインなら再ログインを案内する */
-export async function requireAdminApiClient(
-  environment: AdminEnvironment,
-  deps: AdminDeps,
-) {
-  const session = await loadSession(sessionFilePath(environment, deps.env));
-  if (!session) {
-    throw loginRequiredError(environment, "ログインしていません");
-  }
-  if (session.apiUrl !== resolveApiUrl(environment, deps)) {
-    throw loginRequiredError(
-      environment,
-      `保存済みのセッションは別の接続先 (${session.apiUrl}) のものです`,
-    );
-  }
-  return createAdminApiClient(deps, environment, session);
 }
 
 async function whoami(
@@ -110,16 +90,23 @@ function parseCommandLine(argv: string[]) {
   }
 }
 
-export async function runAdmin(argv: string[], deps: AdminDeps): Promise<void> {
+async function runSessionCommand(
+  argv: string[],
+  deps: AdminDeps,
+): Promise<void> {
   const { values, positionals } = parseCommandLine(argv);
   const [name = "", ...extra] = positionals;
   const command = COMMANDS.get(name);
   if (!command || extra.length > 0) {
     throw new UsageError(`不明なコマンドです: admin ${positionals.join(" ")}`);
   }
-  const environment = parseEnvironment(values.env);
+  await command(parseEnvironment(values.env), deps);
+}
+
+export async function runAdmin(argv: string[], deps: AdminDeps): Promise<void> {
   try {
-    await command(environment, deps);
+    if (argv[0] === "users") await runUsers(argv.slice(1), deps);
+    else await runSessionCommand(argv, deps);
   } catch (error) {
     if (error instanceof CliError || error instanceof UsageError) throw error;
     // 想定外のエラーの本文には要求の内容が混じりうるため、種類だけを出す
